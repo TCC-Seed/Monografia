@@ -16,7 +16,7 @@ A arquitetura segue o modelo Cliente-Servidor, sendo o \textit{frontend} o clien
 
 O MVC é um padrão arquitetural que permite isolar completamente as camadas de negócio e visualização através de uma camada intermediária chamada controlador. Um problema recorrente que o MVC visa solucionar é o alto acoplamento do código, logo, a implementação do mesmo produz código com menos dependências, maior qualidade e testabilidade \cite{weissmann2014vire}. Isso ocorre pois as camadas são independentes entre si, ou seja, as camadas não possuem acesso direto entre si, o que torna a implementação da substituição das mesmas mais fácil.
 
-Sendo assim, podemos descrever as funcionalidades das camadas da seguinte maneira. \textit{View} é a camada de apresentação para o usuário, onde o mesmo irá interagir com o sistema. No caso desse projeto, será o \textit{frontend}. As próximas duas camadas fazem parte do \textit{backend}, o \textit{Model} é a camada responsável por aplicar regras de negócios e consulta ao banco de dados. Por fim, o \textit{Controller} é responsável por intermediar a \textit{View} e \textit{Model}.
+As funcionalidades das camadas podem ser descritas da seguinte maneira. A \textit{View} é a camada de apresentação com a qual o usuário interage. Neste projeto, essa camada corresponde ao \textit{frontend}. As camadas seguintes fazem parte do \textit{backend}: o \textit{Model} aplica regras de negócio e realiza consultas ao banco de dados; por fim, o \textit{Controller} intermedeia a \textit{View} e o \textit{Model}.
 
 
 \subsection{\textit{Backend}}  
