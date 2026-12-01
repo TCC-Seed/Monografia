@@ -8,7 +8,7 @@ Modelos de linguagem de grande porte (\textit{Large Language Models}, LLMs) prod
 
 Além da variabilidade, observa-se nas LLMs a tendência de modelos a concordar com as premissas apresentadas pelo usuário, fenômeno designado na literatura como \textit{sycophancy}. Na prática, perguntar a um modelo se um texto contém erros e perguntar se ele está perfeito pode produzir respostas de teor oposto \cite{akita2026vibecoding}. Essa tendência justifica uma regra do processo proposto, no qual o agente não decide requisitos nem arquitetura, e as ambiguidades são devolvidas ao engenheiro por meio da etapa de esclarecimento descrita na Subseção~\ref{subsec:sdd}.
 
-Essas limitações adquirem maior relevância quando o modelo deixa de apenas sugerir e passa a agir. Segundo \citeonline{anthropic_academy}, o uso convencional de um LLM consiste em fornecer-lhe insumos por meio de \textit{prompts} e receber sugestões, cabendo ao usuário aplicá-las. Os agentes de IA, por sua vez, têm acesso para ler, modificar e pesquisar arquivos do ambiente de desenvolvimento e, mediante autorização, executar código diretamente, como ocorre com o Claude Code instalado na máquina do desenvolvedor.
+Essas limitações adquirem maior relevância quando o modelo deixa de apenas sugerir e passa a agir. Segundo \citeonline{anthropic_academy}, o uso convencional de um LLM consiste em fornecer-lhe insumos por meio de \textit{prompts} e receber sugestões, cabendo ao usuário aplicá-las. Os agentes de IA, por sua vez, têm acesso para ler, modificar e pesquisar arquivos do ambiente de desenvolvimento e, mediante autorização, executar código diretamente, como ocorre com o \textit{Claude Code} instalado na máquina do desenvolvedor.
 
 A qualidade do código gerado também constitui motivo de preocupação. \citeonline{perry_2022} constataram, em estudo com participantes, que aqueles que utilizaram um assistente de IA escreveram código menos seguro e, ao mesmo tempo, demonstraram maior confiança na segurança do que produziram. Esses resultados sustentam duas escolhas do processo proposto. A primeira é que o engenheiro continua responsável pelas decisões e a segunda é que a verificação de segurança é automatizada e independente do agente. Para isso, o processo adota ferramentas de análise estática (\textit{Static Application Security Testing}, SAST) e dinâmica (\textit{Dynamic Application Security Testing}, DAST), que buscam vulnerabilidades, e o SonarQube, que avalia a qualidade do código.
 
@@ -31,7 +31,7 @@ No desenvolvimento convencional, a especificação costuma orientar a escrita do
 O \textit{Spec Kit}, kit de código aberto do GitHub, estrutura o desenvolvimento em quatro etapas principais, \textit{specify}, \textit{plan}, \textit{tasks} e \textit{implement}, com etapas opcionais de esclarecimento (\textit{clarify}) e análise \cite{github_speckit}. Os insumos do desenvolvimento são as histórias de usuário e os requisitos funcionais reunidos na especificação (\textit{feature specification}). A etapa \textit{clarify} esclarece as lacunas dessa especificação por meio de perguntas ao engenheiro, antes do planejamento \cite{github_speckit}. O plano (\textit{plan}) reúne as decisões técnicas, como tabelas, bibliotecas e contratos de interface, e a lista de tarefas (\textit{tasks}) divide o trabalho em unidades pequenas e revisáveis. Como os artefatos de cada \textit{feature} seguem uma estrutura padronizada, a revisão é facilitada e torna-se possível rastrear as histórias de usuário, os requisitos funcionais, as tarefas e os testes. A Tabela~\ref{tab:requisitosfunc} apresenta os requisitos funcionais do Seed que servem de insumo para o desenvolvimento orientado por especificação.
 
 
-\citeonline{bockeler_sdd_2025} observa que um fluxo único de SDD pode ser desproporcional para problemas pequenos e que a revisão de muitos arquivos \textit{markdown} é trabalhosa. A autora defende que o controle sobre o que se constrói vem de passos pequenos e iterativos, e não de uma especificação extensa elaborada de antemão. O projeto proposto atende a essa recomendação ao aplicar o fluxo em ciclos curtos, uma história de usuário por vez, de modo que o sistema se forma pela entrega sucessiva de histórias de escopo reduzido, em consonância com o Scrum e o Kanban adotados. Em cada ciclo, a etapa de esclarecimento define os critérios de aceitação e os limites numéricos das tarefas, valores que fundamentam os testes (Subseção~\ref{subsec:subagentes}).
+\citeonline{bockeler_sdd_2025} observa que um fluxo único de SDD pode ser desproporcional para problemas pequenos e que a revisão de muitos arquivos \textit{markdown} é trabalhosa. A autora defende que o controle sobre o que se constrói vem de passos pequenos e iterativos, e não de uma especificação extensa elaborada de antemão. O projeto proposto atende a essa recomendação ao aplicar o fluxo em ciclos curtos, uma história de usuário por vez, de modo que o sistema se forma pela entrega sucessiva de histórias de escopo reduzido, em consonância com o \textit{Scrum} e o \textit{Kanban} adotados. Em cada ciclo, a etapa de esclarecimento define os critérios de aceitação e os limites numéricos das tarefas, valores que fundamentam os testes (Subseção~\ref{subsec:subagentes}).
 %
 %%----------------------------------------------------------------------------
 \subsection{Ambiente de agentes}
@@ -46,17 +46,17 @@ O \textit{Spec Kit}, kit de código aberto do GitHub, estrutura o desenvolviment
 %
 %Neste trabalho, o orquestrador é a sessão principal do agente (Claude Code), que conduz o esclarecimento com o engenheiro e delega tarefas a subagentes. Subagentes possuem contexto próprio e são definidos em arquivos com \textit{frontmatter} YAML delimitado por \texttt{---}: \texttt{name} identifica o subagente; \texttt{description} orienta a delegação; \texttt{model} seleciona o modelo; \texttt{tools} enumera as ferramentas; \texttt{skills} indica habilidades pré-carregadas; e \texttt{hooks} associa verificações ao ciclo de execução \cite{anthropic_subagents}. O desenho não depende de subagentes que criem outros subagentes. [VERIFICAR: confirmar essa possibilidade na documentação.] O Seed define dois subagentes, \texttt{tester} e \texttt{dev}, detalhados na Subseção~\ref{subsec:subagentes}. As ferramentas e os formatos de definição de agentes variam entre fornecedores, e o Spec Kit é concebido para funcionar com vários agentes \cite{github_speckit}, o que reduz a dependência de uma única ferramenta nas especificações, embora não nos arquivos de agente. [VERIFICAR: confirmar a lista de agentes compatíveis.]
 
-\subsubsection{Skills}
+\subsubsection{\textit{Skills}}
 \label{subsubsec:skills}
 
 %Skills são pastas de instruções, descritas em arquivos \texttt{SKILL.md}, que o agente utiliza para tarefas específicas, como revisão de código, mensagens de \textit{commit} ou geração de testes \cite{anthropic_skills}. O agente consulta primeiro a descrição de cada skill e carrega o conteúdo completo apenas quando a tarefa corresponde a ela, o que evita ocupar o contexto com instruções desnecessárias. [VERIFICAR: confirmar esse carregamento progressivo na documentação.] Por isso, a descrição deve informar o que a skill faz e o que provoca seu uso. Skills de leitura e análise podem ter as ferramentas limitadas por meio do campo \texttt{allowed-tools}, reduzindo pedidos de permissão e o risco de alterações indevidas. Skills podem ainda ser associadas a subagentes por meio do campo \texttt{skills}, e a possibilidade de encadeá-las entre si deve ser verificada na documentação [VERIFICAR].
 
-A Tabela~\ref{tab:skills-propostas} lista as skills propostas para o Seed.
+A Tabela~\ref{tab:skills-propostas} lista as \textit{skills} propostas para o Seed.
 
 \renewcommand{\arraystretch}{1.5}
 \begin{table}[H]
     \centering
-    \caption{Skills propostas para o processo de desenvolvimento.}
+    \caption{\textit{Skills} propostas para o processo de desenvolvimento.}
     \label{tab:skills-propostas}
     \small
 
@@ -68,7 +68,7 @@ A Tabela~\ref{tab:skills-propostas} lista as skills propostas para o Seed.
         \hline
         \texttt{unit-\allowbreak tests-\allowbreak boundary} & \texttt{Tester} & Gerar testes unitários (JUnit~5 ou Jest) com partição de equivalência e valores de borda a partir da especificação. \\
         \hline
-        \texttt{implement-\allowbreak and-\allowbreak refactor} & \texttt{Dev} & Implementar o mínimo para passar nos testes e refatorar com os testes verdes, seguindo as camadas Controller, Service, Model e Repository. \\
+        \texttt{implement-\allowbreak and-\allowbreak refactor} & \texttt{Dev} & Implementar o mínimo para passar nos testes e refatorar com os testes verdes, seguindo as camadas \textit{Controller}, \textit{Service}, \textit{Model} e \textit{Repository}. \\
         \hline
     \end{tabularx}
 
@@ -77,7 +77,7 @@ A Tabela~\ref{tab:skills-propostas} lista as skills propostas para o Seed.
 \end{table}
 
 
-\subsubsection{Hooks}
+\subsubsection{\textit{Hooks}}
 \label{subsubsec:hooks}
 
 Como o modelo de linguagem é um instrumento probabilístico, mesmo uma ordem explícita no \textit{prompt} ou em uma \textit{skill} pode não ser seguida, conforme discutido na Subseção~\ref{subsec:llm-limites}. Os \textit{hooks} mitigam esse risco ao transferir a garantia para \textit{scripts} de execução determinística, de modo que o que precisa ocorrer sempre é implementado como \textit{hook}, e não como pedido no \textit{prompt} \cite{anthropic_academy}.
@@ -103,7 +103,7 @@ A Tabela~\ref{tab:hooks-propostos} apresenta a relação dos \textit{hooks} adot
 \renewcommand{\arraystretch}{1.5}
 \begin{table}[H]
     \centering
-    \caption{Hooks adotados no processo de desenvolvimento.}
+    \caption{\textit{Hooks} adotados no processo de desenvolvimento.}
     \label{tab:hooks-propostos}
     \small
 

@@ -1,10 +1,10 @@
 
 
-As metodologias de software proporcionam um conjunto de práticas e plano de trabalho que se alinha com as demandas do projeto permitindo que impulsionem a produtividade e proporcione o desenvolvimento de um produto de maior valor \cite{kent_2004}. Sendo assim, a metodologia de desenvolvimento deste trabalho segue princípios de práticas ágeis e une características do Extreme Programming (XP) ao Scrum, Kanban e Lean Inception. 
+As metodologias de software proporcionam um conjunto de práticas e plano de trabalho que se alinha com as demandas do projeto permitindo que impulsionem a produtividade e proporcione o desenvolvimento de um produto de maior valor \cite{kent_2004}. Sendo assim, a metodologia de desenvolvimento deste trabalho segue princípios de práticas ágeis e une características do \textit{Extreme Programming} (XP) ao \textit{Scrum}, \textit{Kanban} e \textit{Lean Inception}. 
 
-No que diz respeito a metodologias ágeis, os atributos de programação em pares, aplicação de testes automatizados com TDD e a refatoração foram aproveitados da metodologia XP \cite{highsmith_2000}. Já as características extraídas da metodologia Scrum foram os conceitos de sprints iterativas e incrementais, junto das reuniões diárias \cite{schwaber_scrum_2013}. Vale destacar que esta última metodologia coube adaptações no contexto de uma equipe reduzida. 
+No que diz respeito a metodologias ágeis, os atributos de programação em pares, aplicação de testes automatizados com TDD e a refatoração foram aproveitados da metodologia XP \cite{highsmith_2000}. Já as características extraídas da metodologia \textit{Scrum} foram os conceitos de sprints iterativas e incrementais, junto das reuniões diárias \cite{schwaber_scrum_2013}. Vale destacar que esta última metodologia coube adaptações no contexto de uma equipe reduzida. 
 
-O Kanban, por sua vez, foi adotado como uma ferramenta de gestão visual para acompanhar o andamento das tarefas. Por fim, o Lean Inception estruturou a definição e priorização do Mínimo Produto Viável (MVP), que possibilitou a conformidade entre os envolvidos sobre a ideia do produto final.
+O \textit{Kanban}, por sua vez, foi adotado como uma ferramenta de gestão visual para acompanhar o andamento das tarefas. Por fim, o \textit{Lean Inception} estruturou a definição e priorização do Mínimo Produto Viável (MVP), que possibilitou a conformidade entre os envolvidos sobre a ideia do produto final.
 
 %--------------------------------------------------------------------------
 
@@ -20,13 +20,13 @@ Dessa forma, o projeto proposto busca adotar metodologias ágeis como maneira de
 %--------------------------------------------------------------------------
 
 
-\subsection{Extreme Programming (XP)}
+\subsection{\textit{Extreme Programming} (XP)}
 
-O objetivo do Extreme Programming é o desenvolvimento de um software robusto. Com o uso dessa metodologia de desenvolvimento, é possível desenvolver softwares com menos defeitos, com menor custo e com maior produtividade \cite{kent_2004}. Sendo assim, a utilidade dessa metodologia é justificada pela ênfase na qualidade do código e eficiência das práticas de programação.
+O objetivo do \textit{Extreme Programming} é o desenvolvimento de um software robusto. Com o uso dessa metodologia de desenvolvimento, é possível desenvolver softwares com menos defeitos, com menor custo e com maior produtividade \cite{kent_2004}. Sendo assim, a utilidade dessa metodologia é justificada pela ênfase na qualidade do código e eficiência das práticas de programação.
 
-O XP segue quatro valores fundamentais: a \textbf{comunicação}, onde o time deve ser capaz de expressar suas opiniões e se comunicar de maneira eficaz; \textbf{simplicidade}, priorizando soluções simples para atingir objetivos propostos; \textbf{coragem}, onde o desenvolvedor deve ter a disposição para refatorar e implementar sem receio; por fim, \textbf{feedback}, a fim de receber retorno construtivo \cite{kent_2004}. Sendo assim, a junção desses valores favorece o desenvolvimento eficaz, abrindo espaço para inovação e novas soluções.
+O XP segue quatro valores fundamentais: a \textbf{comunicação}, onde o time deve ser capaz de expressar suas opiniões e se comunicar de maneira eficaz; \textbf{simplicidade}, priorizando soluções simples para atingir objetivos propostos; \textbf{coragem}, onde o desenvolvedor deve ter a disposição para refatorar e implementar sem receio; por fim, \textbf{\textit{feedback}}, a fim de receber retorno construtivo \cite{kent_2004}. Sendo assim, a junção desses valores favorece o desenvolvimento eficaz, abrindo espaço para inovação e novas soluções.
 
-Segundo \citeonline{highsmith_2000}, o  Extreme Programming possui 12 práticas desejaveis, sendo elas:
+Segundo \citeonline{highsmith_2000}, o  \textit{Extreme Programming} possui 12 práticas desejaveis, sendo elas:
 
 \begin{enumerate}
     \item Planejamento;
@@ -45,14 +45,14 @@ Segundo \citeonline{highsmith_2000}, o  Extreme Programming possui 12 práticas 
 
 Entretanto, devido ao escopo do projeto, não é viável adotar todas as 12 práticas. As práticas consideradas mais adequadas para este projeto são: programação em pares, testes, com ênfase em TDD e refatoração.
 
-\subsubsection{Test-Driven Development (TDD)}
+\subsubsection{\textit{Test-Driven Development} (TDD)}
 \label{subsec:tdd}
 
-Com o intuito de promover o desenvolvimento e melhorar a qualidade do código, é utilizado o Test-Driven Development (TDD). Essa abordagem consiste em escrever testes automatizados antes de implementar novas funcionalidades. O ciclo segue o seguinte fluxo: primeiramente, se escreve um teste que irá falhar, em seguida é implementado o código para satisfazer o teste e depois a refatoração, conforme a Figura~\ref{ttdcicle}. Essa abordagem garante que o código satisfaça todos os requisitos desde o início \cite{aniche_2014}.
+Com o intuito de promover o desenvolvimento e melhorar a qualidade do código, é utilizado o \textit{Test-Driven Development} (TDD). Essa abordagem consiste em escrever testes automatizados antes de implementar novas funcionalidades. O ciclo segue o seguinte fluxo: primeiramente, se escreve um teste que irá falhar, em seguida é implementado o código para satisfazer o teste e depois a refatoração, conforme a Figura~\ref{ttdcicle}. Essa abordagem garante que o código satisfaça todos os requisitos desde o início \cite{aniche_2014}.
 
 \begin{figure}[H]
     \centering
-    \caption{Ciclo do Test-Driven Development.}
+    \caption{Ciclo do \textit{Test-Driven Development}.}
     \includegraphics[width=0.8\textwidth]{figuras/ciclotdd.png}
     \par
     Fonte: \citeonline{aniche_2014}.
@@ -68,9 +68,9 @@ Entretanto, o TDD exige um esforço inical no ínicio do desenvolvimento, segund
 %--------------------------------------------------------------------------
 
 
-\subsection{Scrum}
+\subsection{\textit{Scrum}}
 
-De certo, um dos principais \textit{frameworks} para organização e desenvolvimento é o Scrum, o mesmo é utilizado por equipes que usam \textit{sprints} iterativas a fim de enfrentar projetos de forma incremental, ou seja, a fim de solucionar um problema geral, o Scrum divide partes desse problema em \textit{sprints}, com esse processo, é gerado o artefato "Sprint Backlog" \cite{schwaber_scrum_2013}. Sendo assim, a Figura~\ref{bpmnsprint} apresenta a esquematização das \textit{sprints} utilizada neste projeto.
+De certo, um dos principais \textit{frameworks} para organização e desenvolvimento é o \textit{Scrum}, o mesmo é utilizado por equipes que usam \textit{sprints} iterativas a fim de enfrentar projetos de forma incremental, ou seja, a fim de solucionar um problema geral, o \textit{Scrum} divide partes desse problema em \textit{sprints}, com esse processo, é gerado o artefato "Sprint Backlog" \cite{schwaber_scrum_2013}. Sendo assim, a Figura~\ref{bpmnsprint} apresenta a esquematização das \textit{sprints} utilizada neste projeto.
 
 \begin{figure}[H]
     \centering
@@ -82,7 +82,7 @@ De certo, um dos principais \textit{frameworks} para organização e desenvolvim
     \label{bpmnsprint}
 \end{figure}
 
-Além disso, o Scrum se baseia em três importantes pilares, sendo eles a transparência, adaptação e inspeção. A transparência é o fator que garante que os integrantes do time saibam o que está sendo feito, para isso, durante as \textit{sprints}, é realizado um processo chamado \textit{daily}, conforme visualizado na Figura~\ref{bpmndaily}, no qual os membros compartilham seus progressos, impedimentos e planos \cite{schwaber_scrum_2013}.
+Além disso, o \textit{Scrum} se baseia em três importantes pilares, sendo eles a transparência, adaptação e inspeção. A transparência é o fator que garante que os integrantes do time saibam o que está sendo feito, para isso, durante as \textit{sprints}, é realizado um processo chamado \textit{daily}, conforme visualizado na Figura~\ref{bpmndaily}, no qual os membros compartilham seus progressos, impedimentos e planos \cite{schwaber_scrum_2013}.
 
 \begin{figure}[H]
     \centering
@@ -94,23 +94,23 @@ Além disso, o Scrum se baseia em três importantes pilares, sendo eles a transp
     \label{bpmndaily}
 \end{figure}
 
-A adaptação é outro fator fundamental para o Scrum, o mesmo pode ser adaptado em diversos cenários, idealmente a metodologia Scrum é realizada em um time com 3 a 10 pessoas. Entretanto, devido ao grande número de empresas com somente um único desenvolvedor, foi criado o Scrum Solo, uma adaptação do Scrum e do Personal Software Process, com o objetivo de obter os benefícios do Scrum para equipes com uma única pessoa \cite{pagotto_2016}. 
+A adaptação é outro fator fundamental para o \textit{Scrum}, o mesmo pode ser adaptado em diversos cenários, idealmente a metodologia \textit{Scrum} é realizada em um time com 3 a 10 pessoas. Entretanto, devido ao grande número de empresas com somente um único desenvolvedor, foi criado o \textit{Scrum} Solo, uma adaptação do \textit{Scrum} e do Personal Software Process, com o objetivo de obter os benefícios do \textit{Scrum} para equipes com uma única pessoa \cite{pagotto_2016}. 
 
-Sendo assim, é possível adaptar elementos do Scrum para desenvolvimento em dupla, se baseando no conceito de Scrum Solo. O mínimo de membros para o Scrum se deve aos três principais papéis que o mesmo possui: o \textit{product owner}, \textit{scrum master} e \textit{dev team}. Logo, a fim de ocupar todos os papéis, é necessário que ambos da dupla ocupem a posição de \textit{dev team} e outra arbitrária \cite{schwaber_scrum_2013}.
+Sendo assim, é possível adaptar elementos do \textit{Scrum} para desenvolvimento em dupla, se baseando no conceito de \textit{Scrum} Solo. O mínimo de membros para o \textit{Scrum} se deve aos três principais papéis que o mesmo possui: o \textit{product owner}, \textit{scrum master} e \textit{dev team}. Logo, a fim de ocupar todos os papéis, é necessário que ambos da dupla ocupem a posição de \textit{dev team} e outra arbitrária \cite{schwaber_scrum_2013}.
 
 
 %--------------------------------------------------------------------------
 
 
-\subsection{Kanban}
+\subsection{\textit{Kanban}}
 
-A fim de favorecer a inspeção, um dos pilares do Scrum, é recomendado o uso do Kanban, devido à sua capacidade de fornecer uma visão clara sobre as tarefas em andamento. O Kanban é um sistema de gestão visual que utiliza cartões para exibir a situação geral das tarefas. Ainda mais, o Kanban melhora o desempenho em 50% de tarefas devido à sua capacidade de indicar e limitar o fluxo de trabalho em andamento \cite{skarin2015}.
+A fim de favorecer a inspeção, um dos pilares do \textit{Scrum}, é recomendado o uso do \textit{Kanban}, devido à sua capacidade de fornecer uma visão clara sobre as tarefas em andamento. O \textit{Kanban} é um sistema de gestão visual que utiliza cartões para exibir a situação geral das tarefas. Ainda mais, o \textit{Kanban} melhora o desempenho em 50% de tarefas devido à sua capacidade de indicar e limitar o fluxo de trabalho em andamento \cite{skarin2015}.
 
-Sendo assim, é possível definir o Kanban em três tipos principais: produção, movimentação e E-Kanban. O Kanban de Produção, que possui o intuito central de mostrar o quadro de desenvolvimento de um projeto em três baias: \textit{todo}, \textit{doing} e \textit{done}, que representam as tarefas a fazer, em desenvolvimento e feitas respectivamente, cuja lógica pode ser visualizada na figura~\ref{bpmnkanban}.
+Sendo assim, é possível definir o \textit{Kanban} em três tipos principais: produção, movimentação e E-\textit{Kanban}. O \textit{Kanban} de Produção, que possui o intuito central de mostrar o quadro de desenvolvimento de um projeto em três baias: \textit{todo}, \textit{doing} e \textit{done}, que representam as tarefas a fazer, em desenvolvimento e feitas respectivamente, cuja lógica pode ser visualizada na figura~\ref{bpmnkanban}.
 
 \begin{figure}[H]
     \centering
-    \caption{BPMN Kanban.}
+    \caption{BPMN \textit{Kanban}.}
     \includegraphics[width=1\textwidth]{figuras/kanban.jpeg}
     \par
     Fonte: autoria própria.
@@ -118,26 +118,26 @@ Sendo assim, é possível definir o Kanban em três tipos principais: produção
     \label{bpmnkanban}
 \end{figure}
 
-Ademais, existe o Kanban de Movimentação para gerenciar processos em produção e, por fim, o E-Kanban, que é uma versão online do Kanban de produção, utilizando softwares para auxiliar a visualização do quadro de tarefas.
+Ademais, existe o \textit{Kanban} de Movimentação para gerenciar processos em produção e, por fim, o E-\textit{Kanban}, que é uma versão \textit{online} do \textit{Kanban} de produção, utilizando softwares para auxiliar a visualização do quadro de tarefas.
 
-Em suma, as tarefas a serem disponibilizadas no Quadro Kanban encontram-se no Backlog do Produto, no qual estão todas as tarefas previstas para o desenvolvimento do projeto proposto. Dessa forma, o uso combinado do Kankan com ferramentas de \textit{sprints} contribuirá para a organização e acompanhamento das tarefas \cite{skarin2015}. 
+Em suma, as tarefas a serem disponibilizadas no Quadro \textit{Kanban} encontram-se no Backlog do Produto, no qual estão todas as tarefas previstas para o desenvolvimento do projeto proposto. Dessa forma, o uso combinado do Kankan com ferramentas de \textit{sprints} contribuirá para a organização e acompanhamento das tarefas \cite{skarin2015}. 
 
 
 %--------------------------------------------------------------------------
 
 
-\subsection{Lean Inception}
+\subsection{\textit{Lean Inception}}
 \label{subsec:lean_inception}
 
-É necessário um método para a definição do mínimo produto viável (MVP). Nesse sentido, a metodologia Lean Inception se adequa a esse propósito, tendo sido desenvolvida por Paulo Caroli em 2017, conhecido por sua grande influência nas metodologias ágeis. A metodologia é amplamente utilizada para maximizar o tempo dedicado à elicitação de requisitos, partindo do mapeamento de jornadas e personas para, em seguida, priorizar as funcionalidades essenciais e definir a versão mínima do produto \cite{caroli2017lean}.
+É necessário um método para a definição do mínimo produto viável (MVP). Nesse sentido, a metodologia \textit{Lean Inception} se adequa a esse propósito, tendo sido desenvolvida por Paulo Caroli em 2017, conhecido por sua grande influência nas metodologias ágeis. A metodologia é amplamente utilizada para maximizar o tempo dedicado à elicitação de requisitos, partindo do mapeamento de jornadas e personas para, em seguida, priorizar as funcionalidades essenciais e definir a versão mínima do produto \cite{caroli2017lean}.
 
-A metodologia consiste em quatro etapas distintas, que garantem que o time terá uma visão compartilhada para o produto ao longo do processo: visão de produto, identificação de usuários e necessidades, priorização de funcionalidades e, por fim, organização das funcionalidades mínimas do produto por meio dos artefatos ``Sequenciador'' e ``Canvas MVP'' \cite{caroli2017lean}. A aplicação desta metodologia exige um ambiente colaborativo e, com esse propósito, foi utilizado um template desenvolvido na plataforma Miro por \citeonline{miro_lean}.
+A metodologia consiste em quatro etapas distintas, que garantem que o time terá uma visão compartilhada para o produto ao longo do processo: visão de produto, identificação de usuários e necessidades, priorização de funcionalidades e, por fim, organização das funcionalidades mínimas do produto por meio dos artefatos ``Sequenciador'' e ``Canvas MVP'' \cite{caroli2017lean}. A aplicação desta metodologia exige um ambiente colaborativo e, com esse propósito, foi utilizado um \textit{template} desenvolvido na plataforma Miro por \citeonline{miro_lean}.
 
 %Logo, com as necessidades prontas, é feita a terceira fase, na qual é realizada a priorização das funcionalidades e é desenvolvido o artefato "Revisão", onde é agregado a dificuldade de cada funcionalidade. Enfim, na última fase é feito o "Sequenciador" e "Canvas do MVP" que organizam as funcionalidades mínimas para o produto \cite{caroli2017lean}.
 %
 %Por fim, a aplicação desta metodologia exige um ambiente colaborativo, e, com esse propósito foi desenvolvido um template na plataforma Miro por \citeonline{miro_lean}, com o intuito de viabilizar a realização dessa dinâmica.
 
-Como resultado da primeira etapa, foi definida a visão geral do produto: uma PWA, gratuita e \textit{open source}, voltada a estudantes que carecem de assistência à saúde no meio universitário e a profissionais das Instituições de Ensino Superior (IES) que precisam monitorar seus alunos. O produto, denominado Seed, tem como diferencial auxiliar os indivíduos em questões de saúde mental por meio da coleta de dados e da oferta de informações condizentes, além de fomentar a prática de hábitos saudáveis e conectar os estudantes aos pontos de apoio disponíveis em suas IES. Esse último aspecto o diferencia de aplicativos como o Daylio, que atuam apenas na adoção de hábitos saudáveis, sem oferecer suporte institucional aos usuários.
+Como resultado da primeira etapa, foi definida a visão geral do produto: uma PWA, gratuita e \textit{open source}, voltada a estudantes que carecem de assistência à saúde no meio universitário e a profissionais das Instituições de Ensino Superior (IES) que precisam monitorar seus alunos. O produto, denominado Seed, tem como diferencial auxiliar os indivíduos em questões de saúde mental por meio da coleta de dados e da oferta de informações condizentes, além de fomentar a prática de hábitos saudáveis e conectar os estudantes aos pontos de apoio disponíveis em suas IES. Esse último aspecto o diferencia de aplicativos como o \textit{Daylio}, que atuam apenas na adoção de hábitos saudáveis, sem oferecer suporte institucional aos usuários.
 
 Ao final da metodologia, é elaborado o Canvas MVP, que consolida as principais definições do produto mínimo viável em sete blocos: proposta do MVP, personas segmentadas, jornadas, funcionalidades, resultado esperado, métricas para validar as hipóteses de negócio, e custos e cronograma \cite{caroli2017lean}. A Figura \ref{canvamvpf} apresenta o Canvas MVP elaborado para o projeto.
 
@@ -151,7 +151,7 @@ Ao final da metodologia, é elaborado o Canvas MVP, que consolida as principais 
     \label{canvamvpf}
 \end{figure}
 
-Os demais artefatos produzidos durante a aplicação da metodologia, Visão de Produto, É - Não É - Faz - Não Faz, Objetivos do Negócio, Personas, Jornadas de Usuário, Brainstorming de Funcionalidades, Revisão e Sequenciador, encontram-se detalhados no Apêndice \ref{apendice:lean_inception}.
+Os demais artefatos produzidos durante a aplicação da metodologia, Visão de Produto, É - Não É - Faz - Não Faz, Objetivos do Negócio, Personas, Jornadas de Usuário, \textit{Brainstorming} de Funcionalidades, Revisão e Sequenciador, encontram-se detalhados no Apêndice \ref{apendice:lean_inception}.
 
 %--------------------------------------------------------------------------
 

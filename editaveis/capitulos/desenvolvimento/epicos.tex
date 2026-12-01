@@ -1,4 +1,4 @@
-Esta seção retoma o escopo dos cinco épicos definidos na Seção~\ref{sec:requisitos} e descreve o que deve ser desenvolvido em cada camada do sistema. As funcionalidades correspondem às histórias de usuário especificadas no Capítulo~\ref{cap:metodologia}. As tabelas do backend relacionam essas histórias às operações atualmente documentadas no Swagger da API Seed. O mapeamento é feito pela finalidade descrita para cada operação.
+Esta seção retoma o escopo dos cinco épicos definidos na Seção~\ref{sec:requisitos} e descreve o que deve ser desenvolvido em cada camada do sistema. As funcionalidades correspondem às histórias de usuário especificadas no Capítulo~\ref{cap:metodologia}. As tabelas do \textit{backend} relacionam essas histórias às operações atualmente documentadas no \textit{Swagger} da API Seed. O mapeamento é feito pela finalidade descrita para cada operação.
 
 \subsection{Épico 1 -- Gerenciamento de Registro do Usuário}
 
@@ -10,7 +10,7 @@ Devem ser disponibilizadas telas responsivas para que usuários e funcionários 
 
 \subsubsection{\textit{Backend}}
 
-As operações abaixo foram localizadas no Swagger e associadas às histórias conforme sua finalidade. Com exceção das rotas de cadastro de estudante, cadastro de funcionário e \textit{login}, as demais rotas da API exigem um token JWT. O \textit{login} é realizado por meio de \textit{POST} em \texttt{/auth/login} e, quando bem-sucedido, retorna o token que será enviado nas requisições seguintes para autenticar e autorizar o usuário. O token carrega três informações:
+As operações abaixo foram localizadas no \textit{Swagger} e associadas às histórias conforme sua finalidade. Com exceção das rotas de cadastro de estudante, cadastro de funcionário e \textit{login}, as demais rotas da API exigem um token JWT. O \textit{login} é realizado por meio de \textit{POST} em \texttt{/auth/login} e, quando bem-sucedido, retorna o token que será enviado nas requisições seguintes para autenticar e autorizar o usuário. O token carrega três informações:
 
 \begin{itemize}
     \item \texttt{UUID}: identificador único que permite localizar os dados pessoais do usuário;
@@ -230,7 +230,7 @@ As operações documentadas para criação, edição, exclusão e consulta de pu
 \setlength{\LTleft}{\fill}
 \setlength{\LTright}{\fill}
 \begin{longtable}{|>{\centering\arraybackslash}p{1.2cm}|>{\centering\arraybackslash}p{1.7cm}|>{\raggedright\arraybackslash}p{5.7cm}|>{\raggedright\arraybackslash}p{5.2cm}|}
-\caption{\textit{Endpoints} do feed.}\label{tab:endpoints-feed}\\
+\caption{\textit{Endpoints} do \textit{feed}.}\label{tab:endpoints-feed}\\
 \hline
 \textbf{US} & \textbf{Método} & \textbf{Rota} & \textbf{Operação} \\
 \hline
