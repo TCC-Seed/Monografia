@@ -1,0 +1,131 @@
+
+Esta seção foi incorporada à metodologia no TCC2 e apresenta o processo de desenvolvimento assistido por agentes de IA adotado como método para a implementação do software Seed. O processo combina especificações explícitas, agentes com permissões restritas, desenvolvimento orientado a testes e verificações de segurança, mantendo as decisões de arquitetura e de requisitos sob responsabilidade do engenheiro.
+
+\subsection{Fundamentos e Limitações dos Modelos de Linguagem}
+\label{subsec:llm-limites}
+
+Modelos de linguagem de grande porte (\textit{Large Language Models}, LLMs) produzem texto de forma sequencial, ou seja, a cada passo, escolhem a próxima unidade, denominada \textit{token}, a partir de uma distribuição de probabilidades condicionada ao contexto já existente. Como essa seleção envolve amostragem, o mesmo \textit{prompt} pode resultar em respostas diferentes, o que torna os resultados pouco padronizados \cite{akita2026vibecoding}.
+
+Além da variabilidade, observa-se nas LLMs a tendência de modelos a concordar com as premissas apresentadas pelo usuário, fenômeno designado na literatura como \textit{sycophancy}. Na prática, perguntar a um modelo se um texto contém erros e perguntar se ele está perfeito pode produzir respostas de teor oposto \cite{akita2026vibecoding}. Essa tendência justifica uma regra do processo proposto, no qual o agente não decide requisitos nem arquitetura, e as ambiguidades são devolvidas ao engenheiro por meio da etapa de esclarecimento descrita na Subseção~\ref{subsec:sdd}.
+
+Essas limitações adquirem maior relevância quando o modelo deixa de apenas sugerir e passa a agir. Segundo \citeonline{anthropic_academy}, o uso convencional de um LLM consiste em fornecer-lhe insumos por meio de \textit{prompts} e receber sugestões, cabendo ao usuário aplicá-las. Os agentes de IA, por sua vez, têm acesso para ler, modificar e pesquisar arquivos do ambiente de desenvolvimento e, mediante autorização, executar código diretamente, como ocorre com o \textit{Claude Code} instalado na máquina do desenvolvedor.
+
+A qualidade do código gerado também constitui motivo de preocupação. \citeonline{perry_2022} constataram, em estudo com participantes, que aqueles que utilizaram um assistente de IA escreveram código menos seguro e, ao mesmo tempo, demonstraram maior confiança na segurança do que produziram. Esses resultados sustentam duas escolhas do processo proposto. A primeira é que o engenheiro continua responsável pelas decisões e a segunda é que a verificação de segurança é automatizada e independente do agente. Para isso, o processo adota ferramentas de análise estática (\textit{Static Application Security Testing}, SAST) e dinâmica (\textit{Dynamic Application Security Testing}, DAST), que buscam vulnerabilidades, e o SonarQube, que avalia a qualidade do código.
+
+
+\subsection{\textit{Vibe Coding} x Codificação Agêntica}
+\label{subsec:agentic}
+
+O termo \textit{vibe coding} refere-se a programar delegando à IA a escrita do código e dispensando a sua leitura. A literatura recente tem insistido que usar um LLM, por si só, não basta para caracterizar a prática. Segundo a fronteira traçada por Simon Willison, o código gerado por um modelo, mas revisado, testado e compreendido, equivale a empregar o LLM como assistente de digitação, e não o \textit{vibe coding} \cite{vibe_review_2026}.
+
+A postura oposta é chamada por \citeonline{beck_augmented_2025} de \textit{augmented coding} que mantem os valores da engenharia de software tradicional, como testes, código limpo e \textit{commits} pequenos, e se difere somente quando digitado manualmente. \citeonline{sapkota_2025} separam o \textit{vibe coding}, de caráter interativo e exploratório, da \textit{agentic coding}, em que agentes planejam, executam, testam e iteram com pouca intervenção humana, e sugerem que os dois paradigmas sejam combinados em um ciclo centrado no humano.
+
+Segundo \citeonline{ge_vibe_2025}, as práticas de desenvolvimento com agentes de código podem ser agrupadas em cinco modelos: (I) automação irrestrita, em que o agente atua com mínima restrição; (II) colaboração conversacional iterativa, baseada no diálogo contínuo entre desenvolvedor e agente; (III) desenvolvimento orientado a planejamento, em que o trabalho parte de um plano previamente definido; (IV) desenvolvimento orientado a testes; e (V) desenvolvimento aprimorado por contexto, no qual se fornece ao agente informação estruturada sobre o projeto. Sendo assim, o êxito da prática não decorre apenas da capacidade do agente, mas sim, depende da engenharia de contexto, de ambientes de desenvolvimento consolidados e da colaboração entre humano e agente. Nesse cenário é proposto o termo \textbf{codificação agêntica}, que designa o uso de agentes sob práticas de TDD e refatoração contínua.
+
+
+\subsection{Spec-Driven Development}
+\label{subsec:sdd}
+
+No desenvolvimento convencional, a especificação costuma orientar a escrita do código e é descartada depois, o desenvolvimento orientado por especificações (\textit{Spec-Driven Development}, SDD) inverte essa lógica \cite{github_speckit}. A especificação é escrita antes de o código ser gerado com IA e passa a ser a fonte de verdade tanto para o humano quanto para o modelo \cite{bockeler_sdd_2025}. Como o termo ainda não tem definição estável, \citeonline{bockeler_sdd_2025} distingue três níveis de adoção: \textit{spec-first}, em que a especificação é escrita antes e guia a tarefa em curso; \textit{spec-anchored}, em que é mantida após a entrega para apoiar a evolução da funcionalidade; e \textit{spec-as-source}, em que é o único artefato editado pelo humano e o código é gerado a partir dela.
+
+O \textit{Spec Kit}, kit de código aberto do GitHub, estrutura o desenvolvimento em quatro etapas principais, \textit{specify}, \textit{plan}, \textit{tasks} e \textit{implement}, com etapas opcionais de esclarecimento (\textit{clarify}) e análise \cite{github_speckit}. Os insumos do desenvolvimento são as histórias de usuário e os requisitos funcionais reunidos na especificação (\textit{feature specification}). A etapa \textit{clarify} esclarece as lacunas dessa especificação por meio de perguntas ao engenheiro, antes do planejamento \cite{github_speckit}. O plano (\textit{plan}) reúne as decisões técnicas, como tabelas, bibliotecas e contratos de interface, e a lista de tarefas (\textit{tasks}) divide o trabalho em unidades pequenas e revisáveis. Como os artefatos de cada \textit{feature} seguem uma estrutura padronizada, a revisão é facilitada e torna-se possível rastrear as histórias de usuário, os requisitos funcionais, as tarefas e os testes. A Tabela~\ref{tab:requisitosfunc} apresenta os requisitos funcionais do Seed que servem de insumo para o desenvolvimento orientado por especificação.
+
+\citeonline{bockeler_sdd_2025} observa que um fluxo único de SDD pode ser desproporcional para problemas pequenos e que a revisão de muitos arquivos \textit{markdown} é trabalhosa. Ademais, é defendido que o controle sobre o que se constrói vem de passos pequenos e iterativos, e não de uma especificação extensa elaborada de antemão. O projeto proposto atende a essa recomendação ao aplicar o fluxo em ciclos curtos, uma história de usuário por vez, de modo que o sistema se forma pela entrega sucessiva de histórias de escopo reduzido, em consonância com o \textit{Scrum} e o \textit{Kanban} adotados. Em cada ciclo, a etapa de esclarecimento define os critérios de aceitação e os limites numéricos das tarefas, valores que fundamentam os testes.
+
+
+\subsection{Ambiente de agentes}
+\label{subsec:ambiente}
+
+A fim de melhorar os resultados da codificação agentica o processo de utilização da IA utiliza alguns recursos que
+
+\subsubsection{\textit{Skills}}
+\label{subsubsec:skills}
+
+As \textit{skills} constituem módulos de instruções reutilizáveis que orientam a atuação do agente na execução de tarefas específicas. Estruturalmente, cada \textit{skill} corresponde a um diretório composto por um arquivo \texttt{SKILL.md}, no qual são especificados, em linguagem natural, os procedimentos para atividades como revisão de código, escrita de mensagens de \textit{commit} ou geração de testes \cite{anthropic_academy}. Essa abordagem elimina a necessidade de reinserir as mesmas diretrizes a cada nova interação, permitindo que o desenvolvedor formalize o comportamento esperado uma única vez para que o agente o aplique de forma recorrente.
+
+A execução desse mecanismo ocorre de maneira progressiva, visando à otimização da janela de contexto. Inicialmente, o agente processa apenas os metadados de identificação de cada \textit{skill} disponível, e o carregamento integral das instruções ocorre somente quando a demanda atual apresenta correspondência semântica com a descrição registrada \cite{anthropic_academy}. Dessa forma, evita-se a sobrecarga do contexto com diretrizes irrelevantes para o momento. Consequentemente, a eficácia do acionamento depende diretamente da clareza e da precisão com que a descrição delimita o escopo e as condições de ativação da \textit{skill}. Sendo assim, a Tabela~\ref{tab:skills-propostas} lista as \textit{skills} propostas para o Seed.
+
+\renewcommand{\arraystretch}{1.5}
+\begin{table}[H]
+    \centering
+    \caption{\textit{Skills} propostas para o processo de desenvolvimento.}
+    \label{tab:skills-propostas}
+    \small
+
+    \begin{tabularx}{\textwidth}{|>{\hsize=0.5\hsize\raggedright\arraybackslash}X|>{\hsize=1.5\hsize\raggedright\arraybackslash}X|}
+        \hline
+        \textbf{Skill} & \textbf{Função} \\
+        \hline
+        \texttt{grill-\allowbreak me} & Conduzir perguntas ao engenheiro até fechar critérios de aceitação, limites numéricos e decisões técnicas, sem que o agente decida por conta própria. \\
+        \hline
+        \texttt{unit-\allowbreak tests-\allowbreak boundary} & Gerar testes unitários (JUnit~5 ou Jest) com partição de equivalência e valores de borda a partir da especificação. \\
+        \hline
+    \end{tabularx}
+
+    \vspace{0.5em}
+    \small Fonte: autoria própria.
+\end{table}
+
+
+\subsubsection{\textit{Hooks}}
+\label{subsubsec:hooks}
+
+Como o modelo de linguagem é um instrumento probabilístico, mesmo uma ordem explícita no \textit{prompt} ou em uma \textit{skill} pode não ser seguida, conforme discutido na Subseção~\ref{subsec:llm-limites}. Os \textit{hooks} mitigam esse risco ao transferir a garantia para \textit{scripts} de execução determinística, de modo que o que precisa ocorrer sempre é implementado como \textit{hook}, e não como pedido no \textit{prompt} \cite{anthropic_academy}.
+
+Sendo assim, cada \textit{hook} é vinculado a um evento específico do ciclo de vida e a um seletor (\textit{matcher}), responsável por filtrar as ferramentas aplicáveis. Neste trabalho, utilizam-se os seguintes eventos de disparo:
+
+\begin{itemize}[label=-]
+    \item \textbf{\texttt{PreToolUse}:} executado antes da chamada de uma ferramenta, permitindo a intercepção e recusa da operação;
+    \item \textbf{\texttt{PostToolUse}:} acionado imediatamente após a conclusão da ferramenta;
+    \item \textbf{Eventos de \textit{bash}:} acionados durante a invocação do agente.
+\end{itemize}
+
+Além disso, no ambiente de desenvolvimento, os \textit{hooks} desempenham três funções fundamentais:
+
+\begin{enumerate}
+    \item \textbf{Segurança:} impedem a execução de comandos destrutivos e a exposição de dados sensíveis;
+    \item \textbf{Qualidade:} executam a formatação e a análise estática do código Java a cada alteração;
+    \item \textbf{Rastreabilidade:} registram as ações do agente para fins de auditoria do processo.
+\end{enumerate}
+
+A Tabela~\ref{tab:hooks-propostos} apresenta a relação dos \textit{hooks} adotados acompanhada de suas respectivas justificativas.
+
+\renewcommand{\arraystretch}{1.5}
+\begin{table}[H]
+    \centering
+    \caption{\textit{Hooks} adotados no processo de desenvolvimento.}
+    \label{tab:hooks-propostos}
+    \small
+
+    \begin{tabularx}{\textwidth}{|>{\hsize=0.65\hsize\raggedright\arraybackslash}X|>{\hsize=0.85\hsize\raggedright\arraybackslash}X|>{\hsize=1.1\hsize\raggedright\arraybackslash}X|>{\hsize=1.4\hsize\raggedright\arraybackslash}X|}
+        \hline
+        \textbf{Evento} & \textbf{Seletor} & \textbf{Script} & \textbf{Função e justificativa} \\
+        \hline
+        PreToolUse & \texttt{Bash} & \texttt{block-\allowbreak destructive.sh} & Bloquear comandos destrutivos, como remoção recursiva, \textit{push} forçado, \textit{reset} rígido e \texttt{DROP}, cujos efeitos são difíceis ou impossíveis de reverter. \\
+        \hline
+        PreToolUse & \texttt{Read|\allowbreak Edit|\allowbreak Write|\allowbreak MultiEdit|\allowbreak Glob|\allowbreak Grep|\allowbreak Bash} & \texttt{block-\allowbreak secrets.sh} & Impedir o acesso a arquivos de variáveis de ambiente, chaves e credenciais por qualquer ferramenta de leitura, escrita. \\
+        \hline
+        PostToolUse & \texttt{Edit|\allowbreak Write|\allowbreak MultiEdit} & \texttt{format-\allowbreak java.sh} & Formatar automaticamente o arquivo Java alterado, garantindo padronização sem depender de instrução no \textit{prompt}. \\
+        \hline
+        PostToolUse & \texttt{Edit|\allowbreak Write|\allowbreak MultiEdit} & \texttt{lint-\allowbreak java.sh} & Executa a análise estática nos arquivos alterados para identificar variáveis não utilizadas e inconformidades de nomenclatura. \\
+        \hline
+        PostToolUse & \texttt{*} & \texttt{log-\allowbreak actions.sh} & Registrar ferramenta, caminho e horário de cada ação, sem registrar o conteúdo dos arquivos, para fins de auditoria do processo. \\
+        \hline
+    \end{tabularx}
+
+    \vspace{0.5em}
+    \small Fonte: autoria própria, com base em \citeonline{anthropic_academy}.
+\end{table}
+
+\subsection{Fluxo proposto}
+\label{subsec:fluxo-ia}
+
+O processo proposto organiza a utilização do agente de IA em um ciclo composto por etapas de esclarecimento, validação, implementação orientada a testes e verificação, mantendo as decisões de requisitos e de arquitetura sob responsabilidade do engenheiro.
+
+Inicialmente, cada história de usuário é encaminhada ao agente, que conduz uma sessão de esclarecimento (\textit{grilling}), por meio da \textit{skill} \texttt{grill-me}, na qual questiona o engenheiro sobre todo o contexto necessário antes de qualquer implementação. Essa etapa busca reduzir o efeito da tendência de concordância (\textit{sycophancy}) discutida na Subseção~\ref{subsec:llm-limites}, uma vez que as ambiguidades são devolvidas ao engenheiro em vez de serem resolvidas pelo próprio modelo \cite{akita2026vibecoding}. Em consonância com a etapa \textit{clarify} do \textit{Spec Kit}, as respostas definem os critérios de aceitação e os limites numéricos que fundamentam os testes \cite{github_speckit}. Em seguida, o agente consulta as especificações existentes (\textit{specs}) para verificar se já há regras de negócio definidas para a funcionalidade proposta, o que reforça a especificação como fonte de verdade do desenvolvimento \cite{bockeler_sdd_2025}.
+
+Concluída a consulta, realiza-se uma etapa de validação, na qual o agente apresenta as funcionalidades que serão implementadas e a abordagem que pretende adotar, e a implementação somente é iniciada após a aprovação explícita do engenheiro. Dessa forma, o agente atua como executor de um plano previamente aprovado, característica do desenvolvimento orientado a planejamento descrito por \citeonline{ge_vibe_2025}.
+
+Nas primeiras histórias, a definição da arquitetura é conduzida pelo engenheiro, uma vez que essas decisões estruturais orientam as implementações posteriores. À medida que o \textit{software} evolui e a estrutura se consolida, a adição de novas funcionalidades tende a se tornar mais simples. Na etapa de implementação, o agente aplica o desenvolvimento orientado a testes (\textit{Test-Driven Development}, TDD).
+
+Durante todo o ciclo, a cada ação do agente, os \textit{hooks} descritos na Subseção~\ref{subsubsec:hooks} são executados de forma determinística, bloqueando acessos indevidos, formatando o código e registrando as ações para fins de auditoria \cite{anthropic_academy}. Por fim, concluída a implementação, é realizado o \textit{commit} e o código é submetido à verificação automatizada de segurança e qualidade com o SonarQube, de modo independente do agente, o que atende à preocupação com a segurança do código gerado por assistentes de IA \cite{perry_2022}. Caso sejam identificadas vulnerabilidades, o engenheiro retorna à etapa de implementação para corrigir todos os pontos apontados, repetindo-se a verificação até a aprovação.
