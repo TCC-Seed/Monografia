@@ -1,0 +1,70 @@
+
+
+Esta seção retoma a questão de pesquisa e os objetivos definidos no Capítulo~\ref{cap:introducao} e os confronta com o que foi produzido ao longo do TCC1 e do TCC2. Para cada item, indica-se se o resultado foi plenamente atingido ou se foi atingido parcialmente, com a respectiva justificativa.
+
+\subsection{Questões de Pesquisa}
+
+A questão de pesquisa que norteou este trabalho foi: \textit{como promover intervenções personalizadas na saúde mental de estudantes universitários por meio de uma PWA baseada na análise de dados sobre hábitos de vida e estados emocionais?}
+
+A resposta a essa questão foi construída em quatro frentes complementares. A primeira é o embasamento teórico, apresentado na Seção~\ref{sec:saude-bem-estar}. A partir do Relatório de Lalonde e do conceito ampliado de saúde da OMS, os determinantes estilo de vida e ambiente foram definidos como foco do monitoramento, por serem os mais suscetíveis à ação das Instituições de Ensino Superior (IES), conforme a Subseção~\ref{sec:estilo-ambiente}. A saúde mental recebeu tratamento em seção própria, em razão de sua natureza subjetiva e de sua relevância no contexto universitário conforme a Subseção~\ref{sec:saude-mental}.
+
+A segunda frente é o levantamento de necessidades junto ao público-alvo. A aplicação da Lean Inception (visão de produto, personas, jornadas, brainstorming de funcionalidades, sequenciador e Canvas MVP), descrita na Subseção~\ref{subsec:lean_inception} e detalhada no Apêndice~\ref{apendice:lean_inception}, e do questionário destinado à comunidade acadêmica (Subseção~\ref{subsec:questionario} e Apêndice~\ref{apendice:questionario}) evidenciou que 58\% dos respondentes consideram que sua instituição não oferece serviços de apoio à saúde mental ou de fomento a bons hábitos e que 58\% utilizariam um aplicativo institucional com essa finalidade. O questionário apresentou Alfa de Cronbach de 0,6949, valor aceitável para uma pesquisa exploratória, e a matriz de correlação indicou relação entre o bem-estar físico e o psicológico, como entre saúde mental e avaliação geral da saúde, conforme a Subseção~\ref{subsec:confiabilidade}. Os requisitos funcionais e não funcionais decorrentes desse levantamento estão na Seção~\ref{sec:requisitos}.
+
+A terceira frente é a solução tecnológica. O Seed foi implementado como uma PWA, com frontend em React e Vite e backend em Spring Boot, composto por uma API RESTful com autenticação via JWT e banco de dados PostgreSQL, conforme as Seções~\ref{sec:suporte-tecnologico} e~\ref{sec:arquitetura}. A solução contempla formulários diários de autoavaliação por seção do bem-estar, com previsão de preenchimento offline, anotações livres, formulários personalizados criados por funcionários, feed de conteúdos por seção, calendário de eventos e comunicações por e-mail, cujo desenvolvimento é detalhado no Capítulo~\ref{cap:desenvolvimento}.
+
+A quarta frente é o processo de desenvolvimento, conduzido com apoio de agentes de inteligência artificial segundo o fluxo de Spec-Driven Development, com TDD, \textit{hooks} de segurança e verificação independente de qualidade, descrito na Seção~\ref{sec:dev-ia}.
+
+Assim, a questão de pesquisa foi respondida por meio da proposição e da implementação de um mecanismo de duas vias. Para o estudante, o Seed coleta dados de hábitos e humor e retorna conteúdos orientativos organizados por seção do bem-estar, além de eventos e pontos de apoio da própria instituição. Para a instituição, o sistema disponibiliza aos funcionários os dados coletados, os formulários personalizáveis e as ferramentas de publicação de conteúdo, que subsidiam ações direcionadas de promoção da saúde.
+
+Entretanto, ressalta-se uma limitação. A estrutura do sistema (seções, feed, eventos e formulários) viabiliza a personalização das intervenções, mas a eficácia dessas intervenções sobre a saúde mental dos estudantes não foi avaliada empiricamente, pois essa avaliação exige período de uso real por membros da comunidade universitária. Tal validação constitui trabalho futuro, conforme a Seção~\ref{sec:trabalhos-futuros}.
+
+\subsection{Objetivo Geral}
+
+O objetivo geral deste trabalho foi o desenvolvimento de uma PWA que visa à promoção da saúde entre os membros da comunidade universitária, por meio da coleta e análise de dados sobre seus hábitos de vida e estados de saúde mental.
+
+Esse objetivo foi atingido quanto à entrega do produto. O Seed está implantado em ambiente de produção, com todos os deploys, repositórios e documentos disponíveis no Capítulo~\ref{cap:desenvolvimento}. O sistema abrange os cinco épicos priorizados no MVP: gerenciamento de registro do usuário, de formulários, de comunicação, de eventos e do feed.
+
+A escolha pela PWA se justificou na prática. O sistema é acessado por endereço web, sem passar por lojas de aplicativos, e uma única base de código atende celulares e computadores. O frontend inclui \textit{Web App Manifest} e \textit{Service Worker}, o que permite a instalação e o uso parcial sem conexão. Em relação à infraestrutura, os serviços foram hospedados com os benefícios do GitHub Student Pack, a comunicação usa TLS, o DNS passa pelo proxy da Cloudflare.
+
+Quanto à coleta e à análise de dados, a coleta está implementada por meio dos formulários base e personalizados, com registro das respostas e das anotações associadas. A análise é viabilizada pela consulta das respostas pelos funcionários de cada IES e pela integração com o Power BI, destinada a estatísticas e painéis. Dessa forma, o objetivo geral foi cumprido nas dimensões de construção da ferramenta e de habilitação da coleta e da análise de dados. A avaliação do efeito do uso do sistema sobre a saúde da comunidade, que depende de adoção em larga escala, não foi realizada no período do trabalho.
+
+\subsection{Objetivos Específicos}
+
+Essa seção descorre cada objetivo e se ele foi atingido plenamente ou parcialmente, com a respectiva justificativa.
+
+\subsubsection*{Contribuir para a identificação de obstáculos no bem-estar dos indivíduos de determinada instituição}
+
+\textbf{Situação: atingido.} O questionário aplicado à comunidade acadêmica levantou aspectos como alimentação, hidratação, saúde mental, convívio social, exercício físico, uso de substâncias, moradia e acesso à saúde, além de temas como acessibilidade, vida financeira, acesso à cultura e vida amorosa. As respostas indicaram uma avaliação mediana da saúde geral e um quadro preocupante da saúde mental dos participantes. Na plataforma, essa investigação passou a ser contínua, já que o estudante registra diariamente sua situação em cada seção do bem-estar e o funcionário acompanha as respostas dos estudantes da sua IES, o que permite perceber em quais seções estão as maiores dificuldades.
+
+\subsubsection*{Coletar dados relevantes que subsidiem a elaboração de projetos sociais e de saúde pela instituição}
+
+\textbf{Situação: atingido.} A coleta foi implementada por meio do formulário base de bem-estar, preenchido pelos estudantes, e de formulários personalizados, criados e editados pelos funcionários conforme a necessidade da instituição, conforme descrito na Subseção~\ref{subsec:epico2}. As respostas, incluindo as anotações livres, podem ser consultadas pelos funcionários, com escopo restrito à IES a que estão vinculados, a partir do UUID presente no token JWT. Esse controle impede que uma instituição acesse dados de outra. A conformidade com a LGPD foi tratada como requisito não funcional, e a modelagem de dados e a infraestrutura foram definidas de acordo com esse requisito.
+
+\subsubsection*{Disponibilizar gráficos de progressos individuais para os usuários da plataforma}
+
+\textbf{Situação: atingido.} A consulta do estudante às próprias respostas foi implementada, por meio da listagem e do detalhamento das respostas do formulário base e das tentativas de formulários personalizados, o que fornece a base de dados do histórico individual. A geração de gráficos de progresso individuais são gerados diretamente no frontend, a partir dos dados retornados pelas rotas de consulta do estudante, conforme descrito na Subseção~\ref{subsec:epico2}.
+
+
+\subsubsection*{Oferecer orientações personalizadas de acordo com o progresso individual para melhoria de aspectos que apresentem evolução insatisfatória}
+
+\textbf{Situação: parcialmente atingido.} A infraestrutura de conteúdo orientativo foi implementada, de modo que os funcionários publicam, editam e excluem postagens no feed de cada seção do bem-estar (rotas em \path{/publicacoes}) e os estudantes visualizam o feed correspondente a cada seção. Também foram implementados lembretes por e-mail para o preenchimento dos formulários diários, com pequenos recados gerados automaticamente para motivar e orientar os estudantes conforme descrito na Subseção~\ref{subsec:epico3}. A parcela que ainda não foi contemplada é a que diferenciaria o Seed de aplicativos como Habitica e Daylio, isto é, a exibição automática ao estudante dos conteúdos das seções em que seu desempenho é pior.
+
+\subsubsection*{Disponibilizar um recurso passível de ser utilizado de forma ampla pela comunidade acadêmica para a aplicação de questionários relacionados à saúde da comunidade universitária}
+
+\textbf{Situação: atingido.} A funcionalidade de formulários personalizados permite que os funcionários criem formulários para a sua IES, reutilizem perguntas já cadastradas e editem os formulários à medida que analisam as respostas. O sistema comporta várias IES ao mesmo tempo, e a arquitetura isola os dados de cada instituição, de modo que a atuação de uma não interfere nas demais, conforme descrito na Subseção~\ref{subsec:epico1}. Os estudantes, por sua vez, respondem aos formulários e consultam suas tentativas. Por ser uma PWA gratuita e de código aberto, acessível pelo navegador em celulares e computadores, o recurso está disponível a toda a comunidade acadêmica, sem necessidade de instalação por lojas de aplicativos.
+
+\subsubsection*{Servir como uma ferramenta para disseminação de informações relevantes sobre o tema de saúde entre os indivíduos do campo universitário}
+
+\textbf{Situação: atingido.} A disseminação de informações foi contemplada por três meios. O primeiro é o feed de publicações de cada seção do bem-estar. O segundo é o calendário de eventos, que permite criar, editar, excluir e consultar eventos por meio das rotas em \path{/eventos}. O terceiro é o serviço de notificação por e-mail, acionado por eventos internos da aplicação, como os lembretes de preenchimento dos formulários, a confirmação de troca de senha e os avisos sobre o status do sistema e sobre eventos, conforme descrito nas Subseções~\ref{subsec:epico3}, ~\ref{subsec:epico4} e ~\ref{subsec:epico5}. Com isso, a instituição dispõe de canais para divulgar dicas, ações e eventos de promoção da saúde diretamente ao público interessado.
+
+\subsubsection*{Propor uma estratégia de Promoção da Saúde aos estudantes e funcionários universitários}
+
+\textbf{Situação: atingido.} A estratégia proposta fundamenta-se no conceito de Universidades Promotoras de Saúde, no Relatório de Lalonde e na vigilância participativa. Ela consiste em um ciclo no qual o membro da comunidade registra periodicamente seus hábitos e estados emocionais, recebe retorno e conteúdos orientativos e é conectado a eventos e pontos de apoio da instituição. Paralelamente, a IES acompanha os dados agregados e utiliza formulários, eventos e publicações para planejar e executar ações direcionadas. Essa estratégia foi concretizada ao longo do Capítulo~\ref{cap:desenvolvimento}, que descreve o desenvolvimento dos formulários, dos eventos e das publicações que a sustentam.
+
+\subsubsection*{Criar indicadores institucionais que avaliem o impacto de ações de promoção da saúde implementadas na comunidade universitária}
+
+\textbf{Situação: parcialmente atingido.} Foram estabelecidas as condições para a produção de indicadores, uma vez que os dados são coletados de forma padronizada, vinculados à instituição e organizados por seção do bem-estar, e que a análise estatística e a construção de painéis foram previstas com o Power BI, conforme descrito nas Subseção~\ref{subsec:epico2}. A análise de confiabilidade do instrumento de coleta (Alfa de Cronbach) e a análise de correlação entre variáveis, aplicadas ao questionário exploratório, servem de modelo para as análises institucionais. Entretanto, a avaliação do \textit{impacto} de ações de promoção da saúde requer comparações ao longo do tempo, com dados acumulados após a adoção da plataforma e a realização de ações pela IES, o que não foi possível no período deste trabalho e permanece como trabalho futuro.
+
+\subsubsection*{Síntese}
+
+Dos oito objetivos específicos, seis foram plenamente atingidos e dois foram atingidos parcialmente. No caso das orientações personalizadas, a estrutura de publicação de conteúdo e os lembretes por e-mail estão implementados, mas a exibição automática dos conteúdos conforme o desempenho do estudante ainda depende de regras de recomendação baseadas no histórico de respostas. No caso dos indicadores institucionais de impacto, os dados necessários já são coletados de forma padronizada, mas sua avaliação requer o acompanhamento de usuários reais ao longo do tempo. Como não houve possibilidade de realizar testes com usuários da comunidade universitária no período deste trabalho, essas duas parcelas permanecem como trabalhos futuros.

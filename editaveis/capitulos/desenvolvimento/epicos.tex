@@ -1,6 +1,7 @@
 Esta seção retoma o escopo dos cinco épicos definidos na Seção~\ref{sec:requisitos} e descreve o que deve ser desenvolvido em cada camada do sistema. As funcionalidades correspondem às histórias de usuário especificadas no Capítulo~\ref{cap:metodologia}. As tabelas do \textit{backend} relacionam essas histórias às operações atualmente documentadas no \textit{Swagger} da API Seed. O mapeamento é feito pela finalidade descrita para cada operação.
 
 \subsection{Épico 1 -- Gerenciamento de Registro do Usuário}
+\label{subsec:epico1}
 
 Este épico reúne as funcionalidades de cadastro e manutenção dos dados de usuários e funcionários, previstas nas histórias US1 a US4.
 
@@ -62,6 +63,7 @@ US4 & \textit{DELETE} & \texttt{/funcionario} & Excluir a própria conta de func
 \end{longtable}
 
 \subsection{Épico 2 -- Gerenciamento de Formulários}
+\label{subsec:epico2}
 
 Este épico abrange o registro diário das avaliações de bem-estar, a consulta das respostas, sua apresentação em estatísticas e o gerenciamento de formulários e anotações, conforme as histórias US5 a US11.
 
@@ -118,6 +120,7 @@ US10 & \textit{PUT} & \texttt{/api/\allowbreak funcionario/\allowbreak formulari
 
 
 \subsection{Épico 3 -- Gerenciamento de Comunicação}
+\label{subsec:epico3}
 
 Este épico reúne as comunicações previstas nas histórias US12 a US15, como lembretes para preenchimento dos formulários, confirmação de troca de senha, avisos sobre o \textit{status} do sistema e avisos de eventos.
 
@@ -172,6 +175,7 @@ US15 & Evento do calendário que, conforme as regras da aplicação, deva gerar 
 \end{longtable}
 
 \subsection{Épico 4 -- Gerenciamento de Eventos}
+\label{subsec:epico4}
 
 Este épico compreende o gerenciamento de eventos do calendário pelo funcionário e a visualização desses eventos pelo usuário, conforme as histórias US17 a US20.
 
@@ -215,6 +219,7 @@ US20 & \textit{GET} & \texttt{/eventos/\allowbreak \{id\}} & Consultar evento po
 \end{longtable}
 
 \subsection{Épico 5 -- Gerenciamento do \textit{Feed}}
+\label{subsec:epico5}
 
 Este épico prevê a publicação e a consulta de conteúdo no \textit{feed} de cada seção de bem-estar, conforme as histórias US21 a US24.
 
