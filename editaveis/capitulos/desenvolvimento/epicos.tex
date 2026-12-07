@@ -1,4 +1,4 @@
-Esta seção retoma o escopo dos cinco épicos definidos na Seção~\ref{sec:requisitos} e descreve o que deve ser desenvolvido em cada camada do sistema. As funcionalidades correspondem às histórias de usuário especificadas no Capítulo~\ref{cap:metodologia}. As tabelas do \textit{backend} relacionam essas histórias às operações atualmente documentadas no \textit{Swagger} da API Seed. O mapeamento é feito pela finalidade descrita para cada operação.
+Esta seção retoma o escopo dos cinco épicos definidos na Seção~\ref{sec:requisitos} e descreve o que deve ser desenvolvido em cada camada do sistema. As funcionalidades correspondem às histórias de usuário especificadas no Capítulo~\ref{cap:metodologia}. As tabelas do \textit{backend} relacionam essas histórias às operações implementadas na API Seed, agrupadas conforme a finalidade de cada rota.
 
 \subsection{Épico 1 -- Gerenciamento de Registro do Usuário}
 \label{subsec:epico1}
@@ -11,7 +11,7 @@ Devem ser disponibilizadas telas responsivas para que usuários e funcionários 
 
 \subsubsection{\textit{Backend}}
 
-As operações abaixo foram localizadas no \textit{Swagger} e associadas às histórias conforme sua finalidade. Com exceção das rotas de cadastro de estudante, cadastro de funcionário e \textit{login}, as demais rotas da API exigem um token JWT. O \textit{login} é realizado por meio de \textit{POST} em \texttt{/auth/login} e, quando bem-sucedido, retorna o token que será enviado nas requisições seguintes para autenticar e autorizar o usuário. O token carrega três informações:
+Foram implementadas as rotas de cadastro, autenticação, consulta, edição e exclusão de contas relacionadas às histórias deste épico, conforme apresentadas na Tabela~\ref{tab:endpoints-autenticacao}. O cadastro e o \textit{login} são públicos; as demais rotas deste épico exigem autenticação. O \textit{login} é realizado por meio de \textit{POST} em \texttt{/auth/login} e retorna o token JWT. O encerramento da sessão é feito por \textit{POST} em \texttt{/auth/logout}. Nas requisições autenticadas, o token JWT carrega três informações:
 
 \begin{itemize}
     \item \texttt{UUID}: identificador único que permite localizar os dados pessoais do usuário;
@@ -32,7 +32,6 @@ A Tabela~\ref{tab:endpoints-autenticacao} relaciona as histórias de usuário co
 \textbf{US} & \textbf{Método} & \textbf{Rota} & \textbf{Operação} \\
 \hline
 \endfirsthead
-\multicolumn{4}{c}{\tablename\ \thetable{} -- continuação}\\
 \hline
 \textbf{US} & \textbf{Método} & \textbf{Rota} & \textbf{Operação} \\
 \hline
@@ -46,7 +45,11 @@ US1 & \textit{POST} & \texttt{/auth/\allowbreak cadastro/\allowbreak estudante} 
 \hline
 US2 & \textit{POST} & \texttt{/auth/\allowbreak cadastro/\allowbreak funcionario} & Cadastrar funcionário. \\
 \hline
--- & \textit{POST} & \texttt{/auth/login} & Autenticar usuário e retornar o token JWT. \\
+US1/2 & \textit{GET} & \texttt{/IES} & Listar IES para seleção no cadastro. \\
+\hline
+-- & \textit{POST} & \texttt{/auth/login} & Autenticar usuário. \\
+\hline
+-- & \textit{POST} & \texttt{/auth/logout} & Encerrar a sessão autenticada. \\
 \hline
 US3 & \textit{GET} & \texttt{/estudante} & Consultar os próprios dados de estudante. \\
 \hline
@@ -62,6 +65,18 @@ US4 & \textit{DELETE} & \texttt{/funcionario} & Excluir a própria conta de func
 \hline
 \end{longtable}
 
+Além da troca de senha autenticada, foi implementado o fluxo de recuperação por e-mail, relacionado à Feature F11 e à US13. Nesse fluxo, a solicitação é iniciada por uma requisição \textit{POST} para \texttt{/auth/forgot-password}. O \textit{backend} utiliza o servidor SMTP do Gmail para enviar ao endereço cadastrado do usuário uma mensagem com o link de redefinição. Após acessar o link, o usuário conclui a operação por meio de uma requisição \textit{POST} para \texttt{/auth/reset-password}. Assim, a primeira rota solicita o envio do link e a segunda efetiva a redefinição da senha. A Figura~\ref{fig:forgot-password} apresenta o e-mail enviado nesse processo.
+
+\begin{figure}[H]
+    \centering
+    \caption{E-mail de redefinição de senha}
+    \includegraphics[width=0.65\textheight]{figuras/forgot-password.png}
+    \par
+    Fonte: autoria própria.
+    \par
+    \label{fig:forgot-password}
+\end{figure}
+
 \subsection{Épico 2 -- Gerenciamento de Formulários}
 \label{subsec:epico2}
 
@@ -73,7 +88,7 @@ Devem ser criadas telas responsivas para o usuário registrar sua avaliação di
 
 \subsubsection{\textit{Backend}}
 
-As rotas documentadas para formulários base e personalizados estão relacionadas na Tabela~\ref{tab:endpoints-formularios}. As histórias US8 e US11 não possuem rotas próprias, pois a análise estatística será realizada pelo \textit{Power BI}, e as anotações serão enviadas junto com as respostas durante o preenchimento do formulário prevista na US5.
+Foram implementadas rotas para preencher e consultar formulários base, gerenciar formulários personalizados e acessar as respostas dos estudantes, conforme relacionadas na Tabela~\ref{tab:endpoints-formularios}. Também é possível editar e excluir respostas próprias do formulário base e criar, editar e excluir tentativas de resposta de formulários personalizados. As histórias US8 e US11 não possuem rotas próprias: a análise estatística será realizada pelo \textit{Power BI}, e as anotações são enviadas junto com as respostas do formulário base.
 
 \renewcommand{\arraystretch}{1.5}
 \setlength{\LTleft}{\fill}
@@ -84,7 +99,6 @@ As rotas documentadas para formulários base e personalizados estão relacionada
 \textbf{US} & \textbf{Método} & \textbf{Rota} & \textbf{Operação} \\
 \hline
 \endfirsthead
-\multicolumn{4}{c}{\tablename\ \thetable{} -- continuação}\\
 \hline
 \textbf{US} & \textbf{Método} & \textbf{Rota} & \textbf{Operação} \\
 \hline
@@ -94,27 +108,45 @@ As rotas documentadas para formulários base e personalizados estão relacionada
 \hline
 \multicolumn{4}{c}{\small Fonte: autoria própria.}\\
 \endlastfoot
-US5 & \textit{POST} & \texttt{/api/\allowbreak estudante/\allowbreak formularios-base/\allowbreak respostas} & Preencher o formulário base. \\
+US5 & \textit{POST} & \texttt{/estudante/\allowbreak formularios-\allowbreak base/\allowbreak respostas} & Preencher o formulário base. \\
 \hline
-US6 & \textit{GET} & \texttt{/api/\allowbreak funcionario/\allowbreak formularios-base/\allowbreak respostas} & Listar respostas dos estudantes da IES do funcionário. \\
+US6 & \textit{GET} & \texttt{/funcionario/\allowbreak formularios-\allowbreak base/\allowbreak respostas} & Listar respostas dos estudantes da IES do funcionário. \\
 \hline
-US6 & \textit{GET} & \texttt{/api/\allowbreak funcionario/\allowbreak formularios-personalizados/\allowbreak \{id\}/\allowbreak respostas} & Listar respostas dos estudantes para um formulário personalizado. \\
+US6 & \textit{GET} & \texttt{/funcionario/\allowbreak formularios-\allowbreak personalizados/\allowbreak \{id\}/\allowbreak respostas} & Listar respostas dos estudantes da IES para um formulário personalizado. \\
 \hline
-US6 & \textit{GET} & \texttt{/api/\allowbreak funcionario/\allowbreak formularios-base/\allowbreak respostas/\allowbreak anotacoes} & Consultar as anotações das respostas dos estudantes da IES. \\
+US6 & \textit{GET} & \texttt{/funcionario/\allowbreak formularios-\allowbreak base/\allowbreak respostas/\allowbreak anotacoes} & Listar anotações das respostas dos estudantes da IES. \\
 \hline
-US7 & \textit{GET} & \texttt{/api/\allowbreak estudante/\allowbreak formularios-base/\allowbreak respostas} & Listar as próprias respostas do formulário base. \\
+US7 & \textit{GET} & \texttt{/estudante/\allowbreak formularios-\allowbreak base/\allowbreak respostas} & Listar as próprias respostas do formulário base. \\
 \hline
-US7 & \textit{GET} & \texttt{/api/\allowbreak estudante/\allowbreak formularios-base/\allowbreak respostas/\allowbreak \{id\}} & Consultar uma resposta própria do formulário base. \\
+US7 & \textit{GET} & \texttt{/estudante/\allowbreak formularios-base/\allowbreak respostas/\allowbreak \{id\}} & Consultar uma resposta própria do formulário base. \\
 \hline
-US7 & \textit{GET} & \texttt{/api/\allowbreak estudante/\allowbreak formularios-personalizados/\allowbreak \{id\}/\allowbreak respostas} & Listar as próprias tentativas de resposta de um formulário personalizado. \\
+US7 & \textit{PUT} & \texttt{/estudante/\allowbreak formularios-base/\allowbreak respostas/\allowbreak \{id\}} & Editar uma resposta própria do formulário base. \\
 \hline
-US9 & \textit{POST} & \texttt{/api/\allowbreak funcionario/\allowbreak formularios-personalizados} & Criar formulário personalizado para a IES do funcionário. \\
+US7 & \textit{DELETE} & \texttt{/estudante/\allowbreak formularios-base/\allowbreak respostas/\allowbreak \{id\}} & Excluir uma resposta própria do formulário base. \\
 \hline
-US9 & \textit{GET} & \texttt{/api/\allowbreak funcionario/\allowbreak perguntas-\allowbreak formularios-\allowbreak personalizados} & Pesquisar perguntas reutilizáveis para os formulários. \\
+US7 & \textit{GET} & \texttt{/estudante/\allowbreak formularios-\allowbreak personalizados} & Listar formulários personalizados disponíveis. \\
 \hline
-US10 & \textit{GET} & \texttt{/api/\allowbreak funcionario/\allowbreak formularios-personalizados/\allowbreak \{id\}} & Consultar formulário e perguntas. \\
+US7 & \textit{GET} & \texttt{/estudante/\allowbreak formularios-\allowbreak personalizados/\allowbreak \{id\}} & Consultar formulário personalizado e perguntas. \\
 \hline
-US10 & \textit{PUT} & \texttt{/api/\allowbreak funcionario/\allowbreak formularios-personalizados/\allowbreak \{id\}} & Editar formulário personalizado. \\
+US7 & \textit{GET} & \texttt{/estudante/\allowbreak formularios-\allowbreak personalizados/\allowbreak \{id\}/\allowbreak respostas} & Listar tentativas próprias da mais recente à mais antiga. \\
+\hline
+US7 & \textit{POST} & \texttt{/estudante/\allowbreak formularios-\allowbreak personalizados/\allowbreak \{id\}/\allowbreak respostas} & Criar tentativa de resposta. \\
+\hline
+US7 & \textit{PUT} & \texttt{/estudante/\allowbreak formularios-\allowbreak personalizados/\allowbreak \{id\}/\allowbreak respostas/\allowbreak \{idResposta\}} & Substituir os itens de uma tentativa própria. \\
+\hline
+US7 & \textit{DELETE} & \texttt{/estudante/\allowbreak formularios-\allowbreak personalizados/\allowbreak \{id\}/\allowbreak respostas/\allowbreak \{idResposta\}} & Excluir uma tentativa própria. \\
+\hline
+US9 & \textit{POST} & \texttt{/funcionario/\allowbreak formularios-\allowbreak personalizados} & Criar formulário personalizado para a IES do funcionário. \\
+\hline
+US9 & \textit{GET} & \texttt{/funcionario/\allowbreak formularios-\allowbreak personalizados} & Listar formulários personalizados da IES do funcionário. \\
+\hline
+US9 & \textit{GET} & \texttt{/funcionario/\allowbreak perguntas-\allowbreak formularios-\allowbreak personalizados} & Pesquisar perguntas reutilizáveis para os formulários. \\
+\hline
+US10 & \textit{GET} & \texttt{/funcionario/\allowbreak formularios-\allowbreak personalizados/\allowbreak \{id\}} & Consultar formulário e perguntas. \\
+\hline
+US10 & \textit{PUT} & \texttt{/funcionario/\allowbreak formularios-\allowbreak personalizados/\allowbreak \{id\}} & Editar formulário personalizado. \\
+\hline
+US10 & \textit{DELETE} & \texttt{/funcionario/\allowbreak formularios-\allowbreak personalizados/\allowbreak \{id\}} & Excluir formulário personalizado. \\
 \hline
 \end{longtable}
 
@@ -130,49 +162,49 @@ Devem ser contempladas as interações necessárias para que o usuário solicite
 
 \subsubsection{\textit{Backend}}
 
-%O serviço de notificação por e-mail deve ser acionado por eventos internos da aplicação, sem criar rotas específicas para cada tipo de aviso. Para a US12, o disparo ocorre na execução diária programada quando o formulário do dia ainda estiver pendente. Para a US13, a confirmação é enviada após a troca de senha ser concluída com sucesso. Para a US14, uma alteração de \textit{status} que deva ser comunicada aciona o envio do aviso correspondente. Para a US15, um evento do calendário que deva gerar comunicação aciona o envio aos usuários destinatários. A periodicidade e as condições exatas de envio devem seguir as regras definidas para cada funcionalidade.
-
-O serviço de notificação por e-mail deve ser acionado por eventos internos da aplicação, sem criar rotas específicas para cada tipo de aviso. O disparo ocorre da seguinte forma:
-
-\begin{itemize}
-    \item \textbf{US12:} na execução diária programada, quando o formulário do dia ainda estiver pendente;
-    \item \textbf{US13:} após a conclusão bem-sucedida da troca de senha, com o envio da confirmação;
-    \item \textbf{US14:} quando houver uma alteração de \textit{status} que deva ser comunicada, o que aciona o envio do aviso correspondente;
-    \item \textbf{US15:} quando um evento do calendário deva gerar comunicação, o que aciona o envio aos usuários destinatários.
-\end{itemize}
-
-%A periodicidade e as condições exatas de envio devem seguir as regras definidas para cada funcionalidade.
-
-As únicas rotas da API relacionadas a esse fluxo são as de alteração de senha. Elas iniciam a operação solicitada pelo usuário; já o envio do e-mail de confirmação é uma ação interna, disparada após a conclusão bem-sucedida da troca, sem uma rota própria de notificação. Assim, a Tabela~\ref{tab:gatilhos-comunicacao} apresenta as rotas desenvolvidas para o Épico 3.
+Foram implementadas rotas para recuperação e troca de senha e para o envio de comunicados aos estudantes de uma IES, relacionadas na Tabela~\ref{tab:gatilhos-comunicacao}. O lembrete diário da US12 e os avisos de eventos da US15 não possuem rotas próprias e são acionados internamente. A operação relacionada à US14 permite que o funcionário envie um comunicado aos estudantes da instituição.
 
 \renewcommand{\arraystretch}{1.5}
 \setlength{\LTleft}{\fill}
 \setlength{\LTright}{\fill}
-\begin{longtable}{|>{\centering\arraybackslash}p{1.2cm}|>{\raggedright\arraybackslash}p{5.4cm}|>{\raggedright\arraybackslash}p{6.5cm}|}
-\caption{Gatilhos de comunicação por e-mail.}\label{tab:gatilhos-comunicacao}\\
+\begin{longtable}{|>{\centering\arraybackslash}p{1.2cm}|>{\centering\arraybackslash}p{1.7cm}|>{\raggedright\arraybackslash}p{5.7cm}|>{\raggedright\arraybackslash}p{5.2cm}|}
+\caption{Rotas relacionadas à comunicação.}\label{tab:gatilhos-comunicacao}\\
 \hline
-\textbf{US} & \textbf{Gatilho} & \textbf{Ação do serviço de e-mail} \\
+\textbf{US} & \textbf{Método} & \textbf{Rota} & \textbf{Operação} \\
 \hline
 \endfirsthead
-\multicolumn{3}{c}{\tablename\ \thetable{} -- continuação}\\
 \hline
-\textbf{US} & \textbf{Gatilho} & \textbf{Ação do serviço de e-mail} \\
+\textbf{US} & \textbf{Método} & \textbf{Rota} & \textbf{Operação} \\
 \hline
 \endhead
 \hline
 \endfoot
 \hline
-\multicolumn{3}{c}{\small Fonte: autoria própria.}\\
+\multicolumn{4}{c}{\small Fonte: autoria própria.}\\
 \endlastfoot
-US12 & Execução diária programada, quando o formulário do dia estiver pendente. & Enviar ao usuário um lembrete por e-mail para preencher os formulários diários. \\
+US13 & \textit{POST} & \texttt{/auth/\allowbreak forgot-\allowbreak password} & Solicitar recuperação de senha. \\
 \hline
-US13 & Conclusão bem-sucedida de \textit{PATCH} \texttt{/estudante/\allowbreak senha} ou \textit{PATCH} \texttt{/funcionario/\allowbreak senha}. & Enviar ao usuário a confirmação da troca de senha por e-mail. \\
+US13 & \textit{POST} & \texttt{/auth/\allowbreak reset-\allowbreak password} & Redefinir senha com os dados de recuperação. \\
 \hline
-US14 & Alteração do \textit{status} do sistema que deva ser comunicada. & Enviar por e-mail um aviso com a informação atualizada sobre o sistema. \\
+US13 & \textit{PATCH} & \texttt{/estudante/\allowbreak senha} & Trocar a própria senha de estudante. \\
 \hline
-US15 & Evento do calendário que, conforme as regras da aplicação, deva gerar uma comunicação. & Enviar por e-mail um aviso sobre o evento aos usuários destinatários. \\
+US13 & \textit{PATCH} & \texttt{/funcionario/\allowbreak senha} & Trocar a própria senha de funcionário. \\
+\hline
+US14 & \textit{POST} & \texttt{/comunicados} & Enviar comunicado aos estudantes da IES do funcionário. \\
 \hline
 \end{longtable}
+
+Além das rotas de recuperação de senha, o sistema também permite que o funcionário envie comunicados aos estudantes de sua instituição por meio de \textit{POST} em \texttt{/comunicados}. Após a chamada, o \textit{backend} distribui a mensagem em lotes para os estudantes vinculados à IES. A Figura~\ref{fig:comunicacao} apresenta um exemplo de e-mail enviado por esse fluxo: o assunto é “Teste de mensagem” e o corpo contém o texto do comunicado redigido pelo funcionário.
+
+\begin{figure}[H]
+    \centering
+    \caption{E-mail de notificação}
+    \includegraphics[width=0.65\textheight]{figuras/comunicacao.png}
+    \par
+    Fonte: autoria própria.
+    \par
+    \label{fig:comunicacao}
+\end{figure}
 
 \subsection{Épico 4 -- Gerenciamento de Eventos}
 \label{subsec:epico4}
@@ -185,7 +217,7 @@ Devem ser disponibilizadas telas responsivas para que o funcionário registre, e
 
 \subsubsection{\textit{Backend}}
 
-As operações documentadas para criação, edição, exclusão e consulta de eventos são relacionadas às histórias correspondentes na Tabela~\ref{tab:endpoints-eventos}.
+Foram implementadas rotas para criar, editar, excluir e consultar eventos, conforme as histórias correspondentes e a Tabela~\ref{tab:endpoints-eventos}. Essas operações estão disponíveis sob \texttt{/eventos}.
 
 \renewcommand{\arraystretch}{1.5}
 \setlength{\LTleft}{\fill}
@@ -196,7 +228,6 @@ As operações documentadas para criação, edição, exclusão e consulta de ev
 \textbf{US} & \textbf{Método} & \textbf{Rota} & \textbf{Operação} \\
 \hline
 \endfirsthead
-\multicolumn{4}{c}{\tablename\ \thetable{} -- continuação}\\
 \hline
 \textbf{US} & \textbf{Método} & \textbf{Rota} & \textbf{Operação} \\
 \hline
@@ -229,7 +260,7 @@ Devem ser disponibilizadas telas responsivas para que o funcionário registre, e
 
 \subsubsection{\textit{Backend}}
 
-As operações documentadas para criação, edição, exclusão e consulta de publicações são relacionadas às histórias correspondentes na Tabela~\ref{tab:endpoints-feed}.
+Foram implementadas rotas para criar, editar, excluir e consultar publicações, conforme as histórias correspondentes e a Tabela~\ref{tab:endpoints-feed}. Essas operações estão disponíveis sob \texttt{/publicacoes}.
 
 \renewcommand{\arraystretch}{1.5}
 \setlength{\LTleft}{\fill}
@@ -240,7 +271,6 @@ As operações documentadas para criação, edição, exclusão e consulta de pu
 \textbf{US} & \textbf{Método} & \textbf{Rota} & \textbf{Operação} \\
 \hline
 \endfirsthead
-\multicolumn{4}{c}{\tablename\ \thetable{} -- continuação}\\
 \hline
 \textbf{US} & \textbf{Método} & \textbf{Rota} & \textbf{Operação} \\
 \hline
