@@ -19,24 +19,24 @@ O MVC é um padrão arquitetural que permite isolar completamente as camadas de 
 As funcionalidades das camadas podem ser descritas da seguinte maneira. A \textit{View} é a camada de apresentação com a qual o usuário interage. Neste projeto, essa camada corresponde ao \textit{frontend}. As camadas seguintes fazem parte do \textit{backend}: o \textit{Model} aplica regras de negócio e realiza consultas ao banco de dados; por fim, o \textit{Controller} intermedeia a \textit{View} e o \textit{Model}.
 
 
-\subsection{\textit{Backend}}  
+\subsection{\textit{Backend}}
 
-O \textit{backend} representa o núcleo do sistema, sendo responsável por intemerdiar a comunicação entre o \textit{frontend} e o banco de dados. O mesmo, processa requisições, aplica regras de negócio, realiza validações e retorna a resposta para o usuário, garantindo operações de forma segura e autenticada no banco de dados. 
+O \textit{backend} representa o núcleo do sistema, sendo responsável por intemerdiar a comunicação entre o \textit{frontend} e o banco de dados. O mesmo, processa requisições, aplica regras de negócio, realiza validações e retorna a resposta para o usuário, garantindo operações de forma segura e autenticada no banco de dados.
 
 Ademais, para a organização de pastas, optou-se por adotar a separação entre camadas \textit{Controller}, \textit{Service}, \textit{Model} e \textit{Repository}, uma vez que, por convenção, projetos utilizando o \textit{Spring Framework} costumam seguir essa estrutura, facilitando a integração com rcursos como Beans e ORMs, além de favorecer a manutenção e coesão \cite{weissmann2014vire}.
 
 \begin{itemize}
-    \item \textit{Controller} - Controle de requisições da API RESTful.
+    \item \textit{Controller} - Controle de requisições da API \textit{RESTful}.
     \item \textit{Service} - Implementação de regras de negócio do sistema.
     \item \textit{Model} - Entidades mapeadas do SGBDR.
     \item \textit{Repository} - Interfaces de manipulação do SGBDR.
 \end{itemize}
 
-\subsubsection{API RESTful}
+\subsubsection{API \textit{RESTful}}
 
-A comunicação do \textit{backend} com o \textit{frontend} será por meio das chamas \textit{Application Programming Interfaces Representational State Transfer} (APIs RESTful), especificamente as APIs RESTful utilizam o protocolo HTTP/1.1 como base para a comunicação entre cliente e servidor, utilizando o padrão de métodos \textit{get}, \textit{post}, \textit{delete} e \textit{put}, além disso, a troca de dados padrão envolve JSON (\textit{JavaScript Object Notation}).
+A comunicação do \textit{backend} com o \textit{frontend} será por meio das chamas \textit{Application Programming Interfaces Representational State Transfer} (APIs \textit{RESTful}), especificamente as APIs \textit{RESTful} utilizam o protocolo HTTP/1.1 como base para a comunicação entre cliente e servidor, utilizando o padrão de métodos \textit{get}, \textit{post}, \textit{delete} e \textit{put}, além disso, a troca de dados padrão envolve JSON (\textit{JavaScript Object Notation}).
 
-Essa comunicação deve ser criptografada e autenticada, logo é importante a utilização do \textit{Transport Layer Security} (TSL) para criptografia e para a autorização é conveniente a utilização do \textit{Spring Security} com suporte ao OAuth 2.0, visto que o mesmo permite a integração com provedores de identidade externos como Google, Facebook, entre outros. Também, é necessário a utilização do \textit{JSON Web Token} (JWT) para transferir tokens, de forma segura e compacta, contendo as informações de autorização e autenticação entre os sistemas \cite{nascimento_2017}. 
+Essa comunicação deve ser criptografada e autenticada, logo é importante a utilização do \textit{Transport Layer Security} (TSL) para criptografia e para a autorização é conveniente a utilização do \textit{Spring Security} com suporte ao OAuth 2.0, visto que o mesmo permite a integração com provedores de identidade externos como Google, Facebook, entre outros. Também, é necessário a utilização do \textit{JSON Web Token} (JWT) para transferir \textit{tokens}, de forma segura e compacta, contendo as informações de autorização e autenticação entre os sistemas \cite{nascimento_2017}.
 
 \subsubsection{\textit{Hibernate}}
 
@@ -48,10 +48,10 @@ Ademais, um aspecto fundamental para manipulação de dados é a utilização de
 
 O \textit{frontend} é a camada de visualização e interação com o usuário. Por isso, é essencial que essa interface seja clara, intuitiva e eficiente. Para garantir isso, o modelo proposto segue as 10 heurísticas de usabilidade de Nielsen.
 
-Em especial, é necessário que o sistema seja padronizado e acessível em diferentes tamanhos de tela. O \textit{frontend} do Seed é uma aplicação web responsiva, executada no navegador em celulares e computadores, desenvolvida com \textit{React} e \textit{Vite}.
+Em especial, é necessário que o sistema seja padronizado e acessível em diferentes tamanhos de tela. O \textit{frontend} do Seed é uma aplicação \textit{web} responsiva, executada no navegador em celulares e computadores, desenvolvida com \textit{React} e \textit{Vite}.
 
 \subsubsection{\textit{React} e \textit{Vite}}
 
-\textit{React} é uma biblioteca \textit{JavaScript} baseada em componentes reutilizáveis, utilizada para construir a interface do usuário \cite{boduch2017react}. \textit{Vite} é a ferramenta de desenvolvimento e geração da aplicação web utilizada pelo \textit{frontend} do Seed.
+\textit{React} é uma biblioteca \textit{JavaScript} baseada em componentes reutilizáveis, utilizada para construir a interface do usuário \cite{boduch2017react}. \textit{Vite} é a ferramenta de desenvolvimento e geração da aplicação \textit{web} utilizada pelo \textit{frontend} do Seed.
 
-O \textit{frontend} inclui um \textit{Web App Manifest}, que descreve os dados usados pelo navegador para apresentar e instalar a PWA, e um \textit{Service Worker}, registrado para controlar requisições e disponibilizar recursos armazenados em cache. A aplicação é distribuída como conteúdo web, sem compilação de componentes para elementos nativos Android ou iOS.
+O \textit{frontend} inclui um \textit{Web App Manifest}, que descreve os dados usados pelo navegador para apresentar e instalar a PWA, e um \textit{Service Worker}, registrado para controlar requisições e disponibilizar recursos armazenados em \textit{cache}. A aplicação é distribuída como conteúdo \textit{web}, sem compilação de componentes para elementos nativos Android ou iOS.

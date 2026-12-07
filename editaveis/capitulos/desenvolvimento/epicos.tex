@@ -11,15 +11,15 @@ Devem ser disponibilizadas telas responsivas para que usuários e funcionários 
 
 \subsubsection{\textit{Backend}}
 
-Foram implementadas as rotas de cadastro, autenticação, consulta, edição e exclusão de contas relacionadas às histórias deste épico, conforme apresentadas na Tabela~\ref{tab:endpoints-autenticacao}. O cadastro e o \textit{login} são públicos; as demais rotas deste épico exigem autenticação. O \textit{login} é realizado por meio de \textit{POST} em \texttt{/auth/login} e retorna o token JWT. O encerramento da sessão é feito por \textit{POST} em \texttt{/auth/logout}. Nas requisições autenticadas, o token JWT carrega três informações:
+Foram implementadas as rotas de cadastro, autenticação, consulta, edição e exclusão de contas relacionadas às histórias deste épico, conforme apresentadas na Tabela~\ref{tab:endpoints-autenticacao}. O cadastro e o \textit{login} são públicos; as demais rotas deste épico exigem autenticação. O \textit{login} é realizado por meio de \textit{POST} em \texttt{/auth/login} e retorna o \textit{token} JWT. O encerramento da sessão é feito por \textit{POST} em \texttt{/auth/logout}. Nas requisições autenticadas, o \textit{token} JWT carrega três informações:
 
 \begin{itemize}
     \item \texttt{UUID}: identificador único que permite localizar os dados pessoais do usuário;
     \item \texttt{ROLE}: define o papel e as permissões dele;
-    \item \texttt{EXPIRATION}: data de expiração do token.
+    \item \texttt{EXPIRATION}: data de expiração do \textit{token}.
 \end{itemize}
 
-Quando a operação envolve dados pessoais, o UUID indica quem é o titular e restringe consultas e alterações aos dados do próprio usuário, de modo que ninguém consiga mexer nas informações de outra pessoa. A cada requisição, o \textit{backend} confere se o token ainda é válido e verifica se o UUID tem a permissão que aquela operação exige, no banco de dados, sendo assim, quem não tem a permissão registrada não consegue entrar no painel administrativo de uma IES. Já nas consultas e alterações de dados de uma IES, o \textit{backend} usa o UUID para descobrir a qual instituição o usuário está vinculado e limita a operação a ela, evitando que alguém acesse ou altere dados de outras IES.
+Quando a operação envolve dados pessoais, o UUID indica quem é o titular e restringe consultas e alterações aos dados do próprio usuário, de modo que ninguém consiga mexer nas informações de outra pessoa. A cada requisição, o \textit{backend} confere se o \textit{token} ainda é válido e verifica se o UUID tem a permissão que aquela operação exige, no banco de dados, sendo assim, quem não tem a permissão registrada não consegue entrar no painel administrativo de uma IES. Já nas consultas e alterações de dados de uma IES, o \textit{backend} usa o UUID para descobrir a qual instituição o usuário está vinculado e limita a operação a ela, evitando que alguém acesse ou altere dados de outras IES.
 
 A Tabela~\ref{tab:endpoints-autenticacao} relaciona as histórias de usuário com as operações da API.
 
@@ -65,7 +65,7 @@ US4 & \textit{DELETE} & \texttt{/funcionario} & Excluir a própria conta de func
 \hline
 \end{longtable}
 
-Além da troca de senha autenticada, foi implementado o fluxo de recuperação por e-mail, relacionado à Feature F11 e à US13. Nesse fluxo, a solicitação é iniciada por uma requisição \textit{POST} para \texttt{/auth/forgot-password}. O \textit{backend} utiliza o servidor SMTP do Gmail para enviar ao endereço cadastrado do usuário uma mensagem com o link de redefinição. Após acessar o link, o usuário conclui a operação por meio de uma requisição \textit{POST} para \texttt{/auth/reset-password}. Assim, a primeira rota solicita o envio do link e a segunda efetiva a redefinição da senha. A Figura~\ref{fig:forgot-password} apresenta o e-mail enviado nesse processo.
+Além da troca de senha autenticada, foi implementado o fluxo de recuperação por e-mail, relacionado à \textit{Feature} F11 e à US13. Nesse fluxo, a solicitação é iniciada por uma requisição \textit{POST} para \texttt{/auth/forgot-password}. O \textit{backend} utiliza o servidor SMTP do Gmail para enviar ao endereço cadastrado do usuário uma mensagem com o \textit{link} de redefinição. Após acessar o \textit{link}, o usuário conclui a operação por meio de uma requisição \textit{POST} para \texttt{/auth/reset-password}. Assim, a primeira rota solicita o envio do \textit{link} e a segunda efetiva a redefinição da senha. A Figura~\ref{fig:forgot-password} apresenta o e-mail enviado nesse processo.
 
 \begin{figure}[H]
     \centering

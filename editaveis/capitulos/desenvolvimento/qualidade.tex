@@ -1,14 +1,62 @@
 
-Essa seção é direcionada aos aspectos de qualidade do software desenvolvido, abordando as práticas adotadas para garantir a confiabilidade, eficiência e manutenibilidade do sistema. Serão discutidos os testes realizados, métricas de qualidade aplicadas e estratégias de melhoria contínua implementadas ao longo do desenvolvimento.
 
-\subsection{Testes de Software}
+Esta seção descreve as práticas empregadas na avaliação da qualidade do Seed. A estratégia combina testes automatizados, desenvolvidos com apoio de \textit{Test-Driven Development}e organizados segundo a pirâmide de testes, análise estática de segurança e qualidade do código, por meio de \textit{Static Application Security Testing} (SAST), e avaliação da usabilidade. Também são apresentados os limites da verificação realizada, em particular a ausência de testes com usuários reais.
 
-Cobertura minima, métricas e coisas do genero
+\subsection{Testes de \textit{Software}}
+\label{subsec:testes-impl}
 
-\subsection{SAST e DAST}
+A estratégia de testes seguiu o planejamento da Seção~\ref{sec:testes-software} e a organização em níveis proposta pela pirâmide de testes de \citeonline{cohn_2010}. No fluxo de TDD descrito na Seção~\ref{sec:dev-ia}, os testes são elaborados antes da implementação, inicialmente falham, orientam a produção do código necessário e, por fim, apoiam sua refatoração. Os critérios de aceitação e os limites numéricos definidos durante a etapa de esclarecimento (\textit{grilling}) foram convertidos em casos de teste, estabelecendo rastreabilidade entre histórias de usuário, requisitos funcionais e verificações automatizadas.
 
-Mecanismos de encontrar bug e vulnerabilidades
+No \textit{backend}, os testes unitários foram escritos com JUnit~5 e concentram-se na camada \textit{Service}, responsável pelas regras de negócio. Entre os aspectos verificados estão o isolamento dos dados por instituição, a validação dos cadastros e as regras de edição e exclusão de respostas. Dependências externas, como repositórios e o serviço de envio de e-mail, são substituídas por \textit{mocks}. Os testes de integração exercitam os \textit{endpoints} da API REST, incluindo a autenticação por JWT e as restrições de acesso associadas aos papéis (\textit{ROLE}). No \textit{frontend}, utiliza-se Jest para testar componentes de interface, formulários e a lógica de registro de respostas. Quando adequado, também é empregado \textit{snapshot testing}.
+
+Como a PWA é executada em navegadores e dispositivos distintos, não foi possível verificar todas as combinações de ambiente. A avaliação manual restringiu-se, portanto, a uma amostra de navegadores e tamanhos de tela, conforme previsto na Seção~\ref{sec:testes-software}.
+
+A cobertura mínima definida como objetivo para os testes automatizados foi de 80\%. No \textit{backend}, a cobertura registrada pelo SonarCloud é de 85,3\%, acima do limite estabelecido. Para o \textit{frontend}, a plataforma não apresenta dados de cobertura, de modo que não é possível confirmar o atendimento à meta nesse repositório.
+
+\subsection{Análise Estática de Segurança (SAST)}
+\label{subsec:sast}
+
+A verificação de segurança foi automatizada e conduzida de forma independente do agente de IA. Essa escolha responde à evidência de que assistentes de código podem produzir código menos seguro e, simultaneamente, elevar a confiança do desenvolvedor no resultado \cite{perry_2022}. Para isso, adotou-se o \textit{Static Application Security Testing} (SAST), técnica que examina o código-fonte sem executar a aplicação e busca padrões associados a problemas de segurança e qualidade.
+
+No primeiro nível, os repositórios foram analisados pelo SonarQube Cloud (SonarCloud), que reúne indicadores de segurança, confiabilidade, manutenibilidade, cobertura, duplicação e avaliação de \textit{Security Hotspots}. Para os dois repositórios, foram estabelecidos como objetivos obter avaliação A em segurança, confiabilidade e manutenibilidade, manter o \textit{Quality Gate} aprovado, limitar a duplicação de código a menos de 2\% e revisar 100\% dos \textit{Security Hotspots}. Para a cobertura, adotou-se a meta mínima de 80\%. Os valores atuais registrados para o projeto \textit{Service}, correspondente ao \textit{backend}, e para o projeto \textit{Front}, correspondente ao \textit{frontend}, estão apresentados na Tabela~\ref{tab:sast}. Os painéis dos projetos podem ser acessados nos seguintes endereços. O projeto \textit{Service} está disponível em \url{https://sonarcloud.io/project/overview?id=TCC-Seed_Service}, e o projeto \textit{Front} em \url{https://sonarcloud.io/project/overview?id=TCC-Seed_Front}.
+
+No segundo nível, os \textit{hooks} descritos na Subseção~\ref{subsubsec:hooks} executam verificações locais a cada alteração feita pelo agente. Eles formatam o código Java, identificam variáveis não utilizadas e inconformidades de nomenclatura e bloqueiam o acesso a arquivos de credenciais. Essa camada fornece retorno imediato durante a codificação, enquanto o SonarQube Cloud oferece uma análise agregada dos repositórios.
+
+
+\begin{table}[H]
+    \centering
+    \caption{Resultados da análise estática no SonarQube Cloud.}
+    \label{tab:sast}
+    \begin{tabular}{|p{5.6cm}|>{\centering\arraybackslash}p{2.6cm}|>{\centering\arraybackslash}p{2.6cm}|>{\centering\arraybackslash}p{2.6cm}|}
+        \hline
+        \textbf{Indicador} & \textbf{Meta} & \textbf{\textit{Backend}} & \textbf{\textit{Frontend}} \\
+        \hline
+        Avaliação de segurança (nota e ocorrências) & A & A, 0 & D, 2 \\
+        \hline
+        Avaliação de confiabilidade (nota e ocorrências) & A & A, 0 & A, 1 \\
+        \hline
+        Avaliação de manutenibilidade (nota e ocorrências) & A & A, 0 & A, 0 \\
+        \hline
+        \textit{Security Hotspots} revisados & 100\% & 100\% & 100\% \\
+        \hline
+        Cobertura de código & $\geq$ 80\% & 85,3\% & Sem dados \\
+        \hline
+        Duplicação de código & $<$ 2\% & 1,0\% & 1,1\% \\
+        \hline
+        \textit{Quality Gate} & Aprovado & Aprovado & Aprovado \\
+        \hline
+    \end{tabular}
+    \par
+    Fonte: autoria própria.
+\end{table}
+
+Além da análise estática, a infraestrutura adota medidas de proteção descritas na Seção~\ref{sec:deploy}, como a comunicação por TLS, o \textit{proxy} da Cloudflare contra ataques de negação de serviço e o isolamento do banco de dados, que contribuem para os requisitos de confiabilidade e de conformidade com a LGPD (CONF02).
+
+Vale ressaltar que o SAST não detecta falhas que só se manifestam com a aplicação em execução, como configurações incorretas de cabeçalhos HTTP ou falhas de controle de acesso em tempo de execução, que são o alvo do \textit{Dynamic Application Security Testing} (DAST). Como esta técnica não foi aplicada neste trabalho, a análise de segurança restringiu-se ao código-fonte, o que constitui uma limitação.
 
 \subsection{Testes com Usuários}
+\label{subsec:testes-usuarios}
 
-Documentar a interface que preve seguir as heurísticas de Nielsen, mas que não houve oportunidade para validação com usuários reais e que isso foi uma limitação do projeto, que discutida na seção de trabalhos futuros.
+A interface do Seed foi projetada para seguir as dez heurísticas de usabilidade de \citeonline{nielsen_1994}, apresentadas na Seção~\ref{sec:nielsen}, em especial a consistência e os padrões, o \textit{feedback} sobre o estado do sistema e a prevenção de erros, que correspondem aos requisitos USAB03, USAB04 e USAB05. A responsividade da interface (SUPO02) foi verificada manualmente em diferentes tamanhos de tela.
+
+Entretanto, não houve oportunidade de realizar testes de usabilidade e de aceitação com usuários reais da comunidade universitária durante o período deste trabalho. Assim, a aderência às heurísticas de Nielsen e a adequação das funcionalidades às necessidades das personas definidas na Lean Inception não foram validadas empiricamente. Essa é uma limitação do projeto, pois a avaliação da usabilidade e da efetividade do sistema depende de um período de uso real por estudantes e funcionários. A realização desses testes, com amostras de diferentes perfis, cursos e campi, está prevista como trabalho futuro na Seção~\ref{sec:trabalhos-futuros}.

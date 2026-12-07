@@ -1,5 +1,5 @@
 
-Esta seção foi incorporada à metodologia na etapa de implementação e validação e apresenta o processo de desenvolvimento assistido por agentes de IA adotado como método para a implementação do software Seed. O processo combina especificações explícitas, agentes com permissões restritas, desenvolvimento orientado a testes e verificações de segurança, mantendo as decisões de arquitetura e de requisitos sob responsabilidade do engenheiro.
+Esta seção foi incorporada à metodologia na etapa de implementação e validação e apresenta o processo de desenvolvimento assistido por agentes de IA adotado como método para a implementação do \textit{software} Seed. O processo combina especificações explícitas, agentes com permissões restritas, desenvolvimento orientado a testes e verificações de segurança, mantendo as decisões de arquitetura e de requisitos sob responsabilidade do engenheiro.
 
 \subsection{Fundamentos e Limitações dos Modelos de Linguagem}
 \label{subsec:llm-limites}
@@ -10,7 +10,7 @@ Além da variabilidade, observa-se nas LLMs a tendência de modelos a concordar 
 
 Essas limitações adquirem maior relevância quando o modelo deixa de apenas sugerir e passa a agir. Segundo \citeonline{anthropic_academy}, o uso convencional de um LLM consiste em fornecer-lhe insumos por meio de \textit{prompts} e receber sugestões, cabendo ao usuário aplicá-las. Os agentes de IA, por sua vez, têm acesso para ler, modificar e pesquisar arquivos do ambiente de desenvolvimento e, mediante autorização, executar código diretamente, como ocorre com o \textit{Claude Code} instalado na máquina do desenvolvedor.
 
-A qualidade do código gerado também constitui motivo de preocupação. \citeonline{perry_2022} constataram, em estudo com participantes, que aqueles que utilizaram um assistente de IA escreveram código menos seguro e, ao mesmo tempo, demonstraram maior confiança na segurança do que produziram. Esses resultados sustentam duas escolhas do processo proposto. A primeira é que o engenheiro continua responsável pelas decisões e a segunda é que a verificação de segurança é automatizada e independente do agente. Para isso, o processo adota ferramentas de análise estática (\textit{Static Application Security Testing}, SAST) e dinâmica (\textit{Dynamic Application Security Testing}, DAST), que buscam vulnerabilidades, e o SonarQube, que avalia a qualidade do código.
+A qualidade do código gerado também constitui motivo de preocupação. \citeonline{perry_2022} constataram, em estudo com participantes, que aqueles que utilizaram um assistente de IA escreveram código menos seguro e, ao mesmo tempo, demonstraram maior confiança na segurança do que produziram. Esses resultados sustentam duas escolhas do processo proposto. A primeira é que o engenheiro continua responsável pelas decisões e a segunda é que a verificação de segurança é automatizada e independente do agente. Para isso, o processo adota ferramentas de análise estática (\textit{Static Application Security Testing}, SAST) SonarQube, que avalia a qualidade do código.
 
 
 \subsection{\textit{Vibe Coding} x Codificação Agêntica}
@@ -18,12 +18,12 @@ A qualidade do código gerado também constitui motivo de preocupação. \citeon
 
 O termo \textit{vibe coding} refere-se a programar delegando à IA a escrita do código e dispensando a sua leitura. A literatura recente tem insistido que usar um LLM, por si só, não basta para caracterizar a prática. Segundo a fronteira traçada por Simon Willison, o código gerado por um modelo, mas revisado, testado e compreendido, equivale a empregar o LLM como assistente de digitação, e não o \textit{vibe coding} \cite{vibe_review_2026}.
 
-A postura oposta é chamada por \citeonline{beck_augmented_2025} de \textit{augmented coding} que mantem os valores da engenharia de software tradicional, como testes, código limpo e \textit{commits} pequenos, e se difere somente quando digitado manualmente. \citeonline{sapkota_2025} separam o \textit{vibe coding}, de caráter interativo e exploratório, da \textit{agentic coding}, em que agentes planejam, executam, testam e iteram com pouca intervenção humana, e sugerem que os dois paradigmas sejam combinados em um ciclo centrado no humano.
+A postura oposta é chamada por \citeonline{beck_augmented_2025} de \textit{augmented coding} que mantem os valores da engenharia de \textit{software} tradicional, como testes, código limpo e \textit{commits} pequenos, e se difere somente quando digitado manualmente. \citeonline{sapkota_2025} separam o \textit{vibe coding}, de caráter interativo e exploratório, da \textit{agentic coding}, em que agentes planejam, executam, testam e iteram com pouca intervenção humana, e sugerem que os dois paradigmas sejam combinados em um ciclo centrado no humano.
 
 Segundo \citeonline{ge_vibe_2025}, as práticas de desenvolvimento com agentes de código podem ser agrupadas em cinco modelos: (I) automação irrestrita, em que o agente atua com mínima restrição; (II) colaboração conversacional iterativa, baseada no diálogo contínuo entre desenvolvedor e agente; (III) desenvolvimento orientado a planejamento, em que o trabalho parte de um plano previamente definido; (IV) desenvolvimento orientado a testes; e (V) desenvolvimento aprimorado por contexto, no qual se fornece ao agente informação estruturada sobre o projeto. Sendo assim, o êxito da prática não decorre apenas da capacidade do agente, mas sim, depende da engenharia de contexto, de ambientes de desenvolvimento consolidados e da colaboração entre humano e agente. Nesse cenário é proposto o termo \textbf{codificação agêntica}, que designa o uso de agentes sob práticas de TDD e refatoração contínua.
 
 
-\subsection{Spec-Driven Development}
+\subsection{\textit{Spec-Driven Development}}
 \label{subsec:sdd}
 
 No desenvolvimento convencional, a especificação costuma orientar a escrita do código e é descartada depois, o desenvolvimento orientado por especificações (\textit{Spec-Driven Development}, SDD) inverte essa lógica \cite{github_speckit}. A especificação é escrita antes de o código ser gerado com IA e passa a ser a fonte de verdade tanto para o humano quanto para o modelo \cite{bockeler_sdd_2025}. Como o termo ainda não tem definição estável, \citeonline{bockeler_sdd_2025} distingue três níveis de adoção: \textit{spec-first}, em que a especificação é escrita antes e guia a tarefa em curso; \textit{spec-anchored}, em que é mantida após a entrega para apoiar a evolução da funcionalidade; e \textit{spec-as-source}, em que é o único artefato editado pelo humano e o código é gerado a partir dela.
@@ -101,11 +101,11 @@ A Tabela~\ref{tab:hooks-propostos} apresenta a relação dos \textit{hooks} adot
 \caption{\textit{Hooks} adotados no processo de desenvolvimento.}
 \label{tab:hooks-propostos}\\
 \hline
-\textbf{Evento} & \textbf{Seletor} & \textbf{Script} & \textbf{Função e justificativa} \\
+\textbf{Evento} & \textbf{Seletor} & \textbf{\textit{Script}} & \textbf{Função e justificativa} \\
 \hline
 \endfirsthead
 \hline
-\textbf{Evento} & \textbf{Seletor} & \textbf{Script} & \textbf{Função e justificativa} \\
+\textbf{Evento} & \textbf{Seletor} & \textbf{\textit{Script}} & \textbf{Função e justificativa} \\
 \hline
 \endhead
 \hline
