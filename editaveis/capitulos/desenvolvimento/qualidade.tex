@@ -11,21 +11,21 @@ No \textit{backend}, os testes unitários foram escritos com JUnit~5 e concentra
 
 Como a PWA é executada em navegadores e dispositivos distintos, não foi possível verificar todas as combinações de ambiente. A avaliação manual restringiu-se, portanto, a uma amostra de navegadores e tamanhos de tela, conforme previsto na Seção~\ref{sec:testes-software}.
 
-A cobertura mínima definida como objetivo para os testes automatizados foi de 80\%. No \textit{backend}, a cobertura registrada pelo SonarCloud é de 85,3\%, acima do limite estabelecido. Para o \textit{frontend}, a plataforma não apresenta dados de cobertura, de modo que não é possível confirmar o atendimento à meta nesse repositório.
+A cobertura mínima definida como objetivo para os testes automatizados foi de 80\%. No \textit{backend}, a cobertura registrada pelo \textit{SonarCloud} é de 85,3\%, acima do limite estabelecido. Para o \textit{frontend}, a plataforma não apresenta dados de cobertura, de modo que não é possível confirmar o atendimento à meta nesse repositório.
 
 \subsection{Análise Estática de Segurança (SAST)}
 \label{subsec:sast}
 
 A verificação de segurança foi automatizada e conduzida de forma independente do agente de IA. Essa escolha responde à evidência de que assistentes de código podem produzir código menos seguro e, simultaneamente, elevar a confiança do desenvolvedor no resultado \cite{perry_2022}. Para isso, adotou-se o \textit{Static Application Security Testing} (SAST), técnica que examina o código-fonte sem executar a aplicação e busca padrões associados a problemas de segurança e qualidade.
 
-No primeiro nível, os repositórios foram analisados pelo SonarQube Cloud (SonarCloud), que reúne indicadores de segurança, confiabilidade, manutenibilidade, cobertura, duplicação e avaliação de \textit{Security Hotspots}. Para os dois repositórios, foram estabelecidos como objetivos obter avaliação A em segurança, confiabilidade e manutenibilidade, manter o \textit{Quality Gate} aprovado, limitar a duplicação de código a menos de 2\% e revisar 100\% dos \textit{Security Hotspots}. Para a cobertura, adotou-se a meta mínima de 80\%. Os valores atuais registrados para o projeto \textit{Service}, correspondente ao \textit{backend}, e para o projeto \textit{Front}, correspondente ao \textit{frontend}, estão apresentados na Tabela~\ref{tab:sast}. Os painéis dos projetos podem ser acessados nos seguintes endereços. O projeto \textit{Service} está disponível em \url{https://sonarcloud.io/project/overview?id=TCC-Seed_Service}, e o projeto \textit{Front} em \url{https://sonarcloud.io/project/overview?id=TCC-Seed_Front}.
+No primeiro nível, os repositórios foram analisados pelo \textit{SonarQube Cloud} (\textit{SonarCloud}), que reúne indicadores de segurança, confiabilidade, manutenibilidade, cobertura, duplicação e avaliação de \textit{Security Hotspots}. Para os dois repositórios, foram estabelecidos como objetivos obter avaliação A em segurança, confiabilidade e manutenibilidade, manter o \textit{Quality Gate} aprovado, limitar a duplicação de código a menos de 2\% e revisar 100\% dos \textit{Security Hotspots}. Para a cobertura, adotou-se a meta mínima de 80\%. Os valores atuais registrados para o projeto \textit{Service}, correspondente ao \textit{backend}, e para o projeto \textit{Front}, correspondente ao \textit{frontend}, estão apresentados na Tabela~\ref{tab:sast}. Os painéis dos projetos podem ser acessados nos seguintes endereços. O projeto \textit{Service} está disponível em \url{https://sonarcloud.io/project/overview?id=TCC-Seed_Service}, e o projeto \textit{Front} em \url{https://sonarcloud.io/project/overview?id=TCC-Seed_Front}.
 
-No segundo nível, os \textit{hooks} descritos na Subseção~\ref{subsubsec:hooks} executam verificações locais a cada alteração feita pelo agente. Eles formatam o código Java, identificam variáveis não utilizadas e inconformidades de nomenclatura e bloqueiam o acesso a arquivos de credenciais. Essa camada fornece retorno imediato durante a codificação, enquanto o SonarQube Cloud oferece uma análise agregada dos repositórios.
+No segundo nível, os \textit{hooks} descritos na Subseção~\ref{subsubsec:hooks} executam verificações locais a cada alteração feita pelo agente. Eles formatam o código Java, identificam variáveis não utilizadas e inconformidades de nomenclatura e bloqueiam o acesso a arquivos de credenciais. Essa camada fornece retorno imediato durante a codificação, enquanto o \textit{SonarQube Cloud} oferece uma análise agregada dos repositórios.
 
 
 \begin{table}[H]
     \centering
-    \caption{Resultados da análise estática no SonarQube Cloud.}
+    \caption{Resultados da análise estática no \textit{SonarQube Cloud}.}
     \label{tab:sast}
     \begin{tabular}{|p{5.6cm}|>{\centering\arraybackslash}p{2.6cm}|>{\centering\arraybackslash}p{2.6cm}|>{\centering\arraybackslash}p{2.6cm}|}
         \hline
@@ -50,7 +50,7 @@ No segundo nível, os \textit{hooks} descritos na Subseção~\ref{subsubsec:hook
     Fonte: autoria própria.
 \end{table}
 
-Além da análise estática, a infraestrutura adota medidas de proteção descritas na Seção~\ref{sec:deploy}, como a comunicação por TLS, o \textit{proxy} da Cloudflare contra ataques de negação de serviço e o isolamento do banco de dados, que contribuem para os requisitos de confiabilidade e de conformidade com a LGPD (CONF02).
+Além da análise estática, a infraestrutura adota medidas de proteção descritas na Seção~\ref{sec:deploy}, como a comunicação por TLS, o \textit{proxy} da \textit{Cloudflare} contra ataques de negação de serviço e o isolamento do banco de dados, que contribuem para os requisitos de confiabilidade e de conformidade com a LGPD (CONF02).
 
 Vale ressaltar que o SAST não detecta falhas que só se manifestam com a aplicação em execução, como configurações incorretas de cabeçalhos HTTP ou falhas de controle de acesso em tempo de execução, que são o alvo do \textit{Dynamic Application Security Testing} (DAST). Como esta técnica não foi aplicada neste trabalho, a análise de segurança restringiu-se ao código-fonte, o que constitui uma limitação.
 
