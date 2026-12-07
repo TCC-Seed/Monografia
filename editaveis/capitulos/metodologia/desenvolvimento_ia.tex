@@ -33,10 +33,11 @@ O \textit{Spec Kit}, kit de código aberto do GitHub, estrutura o desenvolviment
 \citeonline{bockeler_sdd_2025} observa que um fluxo único de SDD pode ser desproporcional para problemas pequenos e que a revisão de muitos arquivos \textit{markdown} é trabalhosa. Ademais, é defendido que o controle sobre o que se constrói vem de passos pequenos e iterativos, e não de uma especificação extensa elaborada de antemão. O projeto proposto atende a essa recomendação ao aplicar o fluxo em ciclos curtos, uma história de usuário por vez, de modo que o sistema se forma pela entrega sucessiva de histórias de escopo reduzido, em consonância com o \textit{Scrum} e o \textit{Kanban} adotados. Em cada ciclo, a etapa de esclarecimento define os critérios de aceitação e os limites numéricos das tarefas, valores que fundamentam os testes.
 
 
-\subsection{Ambiente de agentes}
+\subsection{Configuração do Agente}
 \label{subsec:ambiente}
 
-A fim de melhorar os resultados da codificação agentica o processo de utilização da IA utiliza alguns recursos que
+Para que o agente atue de forma consistente e dentro dos limites definidos pelo engenheiro, o processo proposto não depende apenas de instruções digitadas a cada interação. Em vez disso, o comportamento do agente é configurado por dois mecanismos complementares, as \textit{skills}, que orientam como determinadas tarefas devem ser executadas, e os \textit{hooks}, que garantem de forma determinística que certas ações sempre ocorram ou sejam bloqueadas.
+
 
 \subsubsection{\textit{Skills}}
 \label{subsubsec:skills}
@@ -91,31 +92,39 @@ Além disso, no ambiente de desenvolvimento, os \textit{hooks} desempenham três
 A Tabela~\ref{tab:hooks-propostos} apresenta a relação dos \textit{hooks} adotados acompanhada de suas respectivas justificativas.
 
 \renewcommand{\arraystretch}{1.5}
-\begin{table}[H]
-    \centering
-    \caption{\textit{Hooks} adotados no processo de desenvolvimento.}
-    \label{tab:hooks-propostos}
-    \small
-
-    \begin{tabularx}{\textwidth}{|>{\hsize=0.65\hsize\raggedright\arraybackslash}X|>{\hsize=0.85\hsize\raggedright\arraybackslash}X|>{\hsize=1.1\hsize\raggedright\arraybackslash}X|>{\hsize=1.4\hsize\raggedright\arraybackslash}X|}
-        \hline
-        \textbf{Evento} & \textbf{Seletor} & \textbf{Script} & \textbf{Função e justificativa} \\
-        \hline
-        PreToolUse & \texttt{Bash} & \texttt{block-\allowbreak destructive.sh} & Bloquear comandos destrutivos, como remoção recursiva, \textit{push} forçado, \textit{reset} rígido e \texttt{DROP}, cujos efeitos são difíceis ou impossíveis de reverter. \\
-        \hline
-        PreToolUse & \texttt{Read|\allowbreak Edit|\allowbreak Write|\allowbreak MultiEdit|\allowbreak Glob|\allowbreak Grep|\allowbreak Bash} & \texttt{block-\allowbreak secrets.sh} & Impedir o acesso a arquivos de variáveis de ambiente, chaves e credenciais por qualquer ferramenta de leitura, escrita. \\
-        \hline
-        PostToolUse & \texttt{Edit|\allowbreak Write|\allowbreak MultiEdit} & \texttt{format-\allowbreak java.sh} & Formatar automaticamente o arquivo Java alterado, garantindo padronização sem depender de instrução no \textit{prompt}. \\
-        \hline
-        PostToolUse & \texttt{Edit|\allowbreak Write|\allowbreak MultiEdit} & \texttt{lint-\allowbreak java.sh} & Executa a análise estática nos arquivos alterados para identificar variáveis não utilizadas e inconformidades de nomenclatura. \\
-        \hline
-        PostToolUse & \texttt{*} & \texttt{log-\allowbreak actions.sh} & Registrar ferramenta, caminho e horário de cada ação, sem registrar o conteúdo dos arquivos, para fins de auditoria do processo. \\
-        \hline
-    \end{tabularx}
-
-    \vspace{0.5em}
-    \small Fonte: autoria própria, com base em \citeonline{anthropic_academy}.
-\end{table}
+\setlength{\LTleft}{\fill}
+\setlength{\LTright}{\fill}
+\newlength{\hookstablewidth}
+\setlength{\hookstablewidth}{\dimexpr\textwidth-8\tabcolsep-5\arrayrulewidth\relax}
+\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr13\hookstablewidth/80\relax}|>{\raggedright\arraybackslash}p{\dimexpr17\hookstablewidth/80\relax}|>{\raggedright\arraybackslash}p{\dimexpr22\hookstablewidth/80\relax}|>{\raggedright\arraybackslash}p{\dimexpr28\hookstablewidth/80\relax}|}
+\caption{\textit{Hooks} adotados no processo de desenvolvimento.}
+\label{tab:hooks-propostos}\\
+\hline
+\textbf{Evento} & \textbf{Seletor} & \textbf{Script} & \textbf{Função e justificativa} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Evento} & \textbf{Seletor} & \textbf{Script} & \textbf{Função e justificativa} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\multicolumn{4}{c}{\small Fonte: autoria própria, com base em \citeonline{anthropic_academy}.}\\
+\endlastfoot
+PreToolUse & \texttt{Bash} & \texttt{block-\allowbreak destructive.sh} & Bloquear comandos destrutivos, como remoção recursiva, \textit{push} forçado, \textit{reset} rígido e \texttt{DROP}, cujos efeitos são difíceis ou impossíveis de reverter. \\
+\hline
+PreToolUse & \texttt{Read|\allowbreak Edit|\allowbreak Write|\allowbreak MultiEdit|\allowbreak Glob|\allowbreak Grep|\allowbreak Bash} & \texttt{block-\allowbreak secrets.sh} & Impedir o acesso a arquivos de variáveis de ambiente, chaves e credenciais por qualquer ferramenta de leitura, escrita. \\
+\hline
+PostToolUse & \texttt{Edit|\allowbreak Write|\allowbreak MultiEdit} & \texttt{format-\allowbreak java.sh} & Formatar automaticamente o arquivo Java alterado, garantindo padronização sem depender de instrução no \textit{prompt}. \\
+\hline
+PostToolUse & \texttt{Edit|\allowbreak Write|\allowbreak MultiEdit} & \texttt{lint-\allowbreak java.sh} & Executa a análise estática nos arquivos alterados para identificar variáveis não utilizadas e inconformidades de nomenclatura. \\
+\hline
+PostToolUse & \texttt{*} & \texttt{log-\allowbreak actions.sh} & Registrar ferramenta, caminho e horário de cada ação, sem registrar o conteúdo dos arquivos, para fins de auditoria do processo. \\
+\hline
+\end{longtable}
+\normalsize
 
 \subsection{Fluxo proposto}
 \label{subsec:fluxo-ia}
@@ -129,3 +138,9 @@ Concluída a consulta, realiza-se uma etapa de validação, na qual o agente apr
 Nas primeiras histórias, a definição da arquitetura é conduzida pelo engenheiro, uma vez que essas decisões estruturais orientam as implementações posteriores. À medida que o \textit{software} evolui e a estrutura se consolida, a adição de novas funcionalidades tende a se tornar mais simples. Na etapa de implementação, o agente aplica o desenvolvimento orientado a testes (\textit{Test-Driven Development}, TDD).
 
 Durante todo o ciclo, a cada ação do agente, os \textit{hooks} descritos na Subseção~\ref{subsubsec:hooks} são executados de forma determinística, bloqueando acessos indevidos, formatando o código e registrando as ações para fins de auditoria \cite{anthropic_academy}. Por fim, concluída a implementação, é realizado o \textit{commit} e o código é submetido à verificação automatizada de segurança e qualidade com o SonarQube, de modo independente do agente, o que atende à preocupação com a segurança do código gerado por assistentes de IA \cite{perry_2022}. Caso sejam identificadas vulnerabilidades, o engenheiro retorna à etapa de implementação para corrigir todos os pontos apontados, repetindo-se a verificação até a aprovação.
+
+\subsection{Uso de Inteligência Artificial na Monografia}
+
+A inteligência artificial foi empregada neste trabalho como ferramenta de apoio em atividades pontuais, como, revisão ortográfica, padronização de nomenclatura e formatação de texto. Ressalta-se que os autores assumem total responsabilidade pelo conteúdo apresentado, uma vez que a IA exerceu papel meramente auxiliar. Todo o conteúdo foi redigido e rigorosamente revisado pelos autores, a fim de garantir a precisão e a clareza das informações, de modo que a autoria das ideias e a responsabilidade pelo texto permanecem integralmente com eles.
+
+Adicionalmente, a IA auxiliou na documentação das rotas da aplicação. Na Seção~\ref{sec:epicos}, as tabelas foram geradas a partir da consulta à documentação \textit{Swagger} do projeto e, em seguida, ao levantamento de requisitos, o que possibilitou o mapeamento das histórias de usuário (US) às respectivas rotas. De modo semelhante, a ferramenta contribuiu para o mapeamento das funcionalidades pendentes no sistema, conforme listado na Seção~\ref{sec:estado-final}.
