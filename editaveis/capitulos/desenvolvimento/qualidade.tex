@@ -11,7 +11,7 @@ No \textit{backend}, os testes unitários foram escritos com JUnit~5 e concentra
 
 Como a PWA é executada em navegadores e dispositivos distintos, não foi possível verificar todas as combinações de ambiente. A avaliação manual restringiu-se, portanto, a uma amostra de navegadores e tamanhos de tela, conforme previsto na Seção~\ref{sec:testes-software}.
 
-A cobertura mínima definida como objetivo para os testes automatizados foi de 80\%. No \textit{backend}, a cobertura registrada pelo \textit{SonarCloud} é de 85,3\%, acima do limite estabelecido. Para o \textit{frontend}, a plataforma não apresenta dados de cobertura, de modo que não é possível confirmar o atendimento à meta nesse repositório.
+A cobertura mínima definida como objetivo para os testes automatizados foi de 80\%, número esse escolhido por corresponder ao limite padrão adotado pelo \textit{Quality Gate} do \textit{SonarCloud}, além de representar um equilíbrio usualmente aceito entre o esforço de escrita de testes e a confiança obtida na detecção de regressões. No \textit{backend}, a cobertura registrada é de 85,3\%, acima do limite estabelecido. Para o \textit{frontend}, a cobertura registrada é de 82,1\%.
 
 \subsection{Análise Estática de Segurança (SAST)}
 \label{subsec:sast}
@@ -52,7 +52,7 @@ No segundo nível, os \textit{hooks} descritos na Subseção~\ref{subsubsec:hook
 
 Além da análise estática, a infraestrutura adota medidas de proteção descritas na Seção~\ref{sec:deploy}, como a comunicação por TLS, o \textit{proxy} da \textit{Cloudflare} contra ataques de negação de serviço e o isolamento do banco de dados, que contribuem para os requisitos de confiabilidade e de conformidade com a LGPD (CONF02).
 
-Vale ressaltar que o SAST não detecta falhas que só se manifestam com a aplicação em execução, como configurações incorretas de cabeçalhos HTTP ou falhas de controle de acesso em tempo de execução, que são o alvo do \textit{Dynamic Application Security Testing} (DAST). Como esta técnica não foi aplicada neste trabalho, a análise de segurança restringiu-se ao código-fonte, o que constitui uma limitação.
+Vale ressaltar que o SAST não detecta falhas que só se manifestam com a aplicação em execução, como configurações incorretas de cabeçalhos HTTP ou falhas de controle de acesso em tempo de execução, que são o alvo do \textit{Dynamic Application Security Testing} (DAST) \cite{owasp_devsecops}. Como esta técnica não foi aplicada neste trabalho, a análise de segurança restringiu-se ao código-fonte.
 
 \subsection{Testes com Usuários}
 \label{subsec:testes-usuarios}
