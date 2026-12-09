@@ -1,4 +1,6 @@
-Esta seção retoma o escopo dos cinco épicos definidos na Seção~\ref{sec:requisitos} e descreve o que deve ser desenvolvido em cada camada do sistema. As funcionalidades correspondem às histórias de usuário especificadas no Capítulo~\ref{cap:metodologia}. As tabelas do \textit{backend} relacionam essas histórias às operações implementadas na API Seed, agrupadas conforme a finalidade de cada rota.
+
+
+Esta seção retoma os cinco épicos definidos na Seção~\ref{sec:requisitos} e descreve as funcionalidades previstas e implementadas em cada camada do sistema, considerando a prototipação apresentada no Apêndice~\ref{apendice:prototipo}. As funcionalidades estão associadas às histórias de usuário especificadas no Capítulo~\ref{cap:metodologia}. Para o \textit{backend}, as tabelas relacionam essas histórias às operações disponibilizadas pela API Seed, organizadas de acordo com a finalidade de cada rota.
 
 \subsection{Épico 1 -- Gerenciamento de Registro do Usuário}
 \label{subsec:epico1}
@@ -88,7 +90,7 @@ Devem ser criadas telas responsivas para o usuário registrar sua avaliação di
 
 \subsubsection{\textit{Backend}}
 
-Foram implementadas rotas para preencher e consultar formulários base, gerenciar formulários personalizados e acessar as respostas dos estudantes, conforme relacionadas na Tabela~\ref{tab:endpoints-formularios}. Também é possível editar e excluir respostas próprias do formulário base e criar, editar e excluir tentativas de resposta de formulários personalizados. As histórias US8 e US11 não possuem rotas próprias: a análise estatística será realizada pelo \textit{Power BI}, e as anotações são enviadas junto com as respostas do formulário base.
+Foram implementadas rotas para preencher e consultar formulários base, gerenciar formulários personalizados e acessar as respostas dos estudantes, conforme relacionadas na Tabela~\ref{tab:endpoints-formularios}. Também é possível editar e excluir respostas próprias do formulário base e criar, editar e excluir tentativas de resposta de formulários personalizados.
 
 \renewcommand{\arraystretch}{1.5}
 \setlength{\LTleft}{\fill}
@@ -149,6 +151,13 @@ US10 & \textit{PUT} & \texttt{/funcionario/\allowbreak formularios-\allowbreak p
 US10 & \textit{DELETE} & \texttt{/funcionario/\allowbreak formularios-\allowbreak personalizados/\allowbreak \{id\}} & Excluir formulário personalizado. \\
 \hline
 \end{longtable}
+
+\subsubsection{Análise dos dados e possibilidades de visualização}
+
+A US8 prevê a visualização gráfica das estatísticas dos formulários respondidos. Para explorar essa possibilidade, os dados disponibilizados pelo Seed foram analisados no Power BI, ferramenta utilizada na construção de painéis interativos. Como a integração desses painéis à aplicação não foi concluída no período do projeto, a análise é realizada externamente: a rota \texttt{/exportacao-funcionario-controller} disponibiliza um arquivo CSV com os dados necessários à elaboração dos gráficos. Ademais, a exportação respeita os critérios de acesso definidos pela aplicação e pela Lei Geral de Proteção de Dados Pessoais (LGPD), no qual, cada funcionário pode consultar somente dados associados à instituição de ensino superior (IES) à qual está vinculado.
+
+O Apêndice~\ref{apendice:dados} apresenta exemplos de gráficos elaborados com esses dados, acompanhados de explicações sobre sua interpretação e possíveis aplicações no acompanhamento do bem-estar acadêmico. Os gráficos têm caráter exploratório: como o sistema não foi extensamente validado e não houve acompanhamento prolongado de usuários reais, os padrões eventualmente observados não podem ser generalizados para a comunidade acadêmica. A análise dos dados em condições de uso real e a avaliação de indicadores institucionais são, portanto, possibilidades para trabalhos futuros, conforme discutido na Seção~\ref{sec:trabalhos-futuros}.
+
 
 
 \subsection{Épico 3 -- Gerenciamento de Comunicação}
