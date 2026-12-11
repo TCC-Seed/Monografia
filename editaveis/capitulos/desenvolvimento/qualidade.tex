@@ -11,7 +11,7 @@ No \textit{backend}, os testes unitários foram escritos com JUnit~5 e concentra
 
 Como a PWA é executada em navegadores e dispositivos distintos, não foi possível verificar todas as combinações de ambiente. A avaliação manual restringiu-se, portanto, a uma amostra de navegadores e tamanhos de tela, conforme previsto na Seção~\ref{sec:testes-software}.
 
-A cobertura mínima definida como objetivo para os testes automatizados foi de 80\%, número esse escolhido por corresponder ao limite padrão adotado pelo \textit{Quality Gate} do \textit{SonarCloud}, além de representar um equilíbrio usualmente aceito entre o esforço de escrita de testes e a confiança obtida na detecção de regressões. No \textit{backend}, a cobertura registrada é de 85,3\%, acima do limite estabelecido. Para o \textit{frontend}, a cobertura registrada é de 82,1\%.
+A cobertura mínima definida como objetivo para os testes automatizados foi de 80\%, número esse escolhido por corresponder ao limite padrão adotado pelo \textit{Quality Gate} do \textit{SonarCloud}, além de representar um equilíbrio usualmente aceito entre o esforço de escrita de testes e a confiança obtida na detecção de regressões. No \textit{backend}, a cobertura registrada é de 85,3\%, acima do limite estabelecido. Para o \textit{frontend}, a cobertura registrada é de 97,6\%.
 
 \subsection{Análise Estática de Segurança (SAST)}
 \label{subsec:sast}
@@ -31,17 +31,17 @@ No segundo nível, os \textit{hooks} descritos na Subseção~\ref{subsubsec:hook
         \hline
         \textbf{Indicador} & \textbf{Meta} & \textbf{\textit{Backend}} & \textbf{\textit{Frontend}} \\
         \hline
-        Avaliação de segurança (nota e ocorrências) & A & A, 0 & D, 2 \\
+        Avaliação de segurança (nota e ocorrências) & A & A, 0 & A, 0 \\
         \hline
-        Avaliação de confiabilidade (nota e ocorrências) & A & A, 0 & A, 1 \\
+        Avaliação de confiabilidade (nota e ocorrências) & A & A, 0 & A, 0 \\
         \hline
         Avaliação de manutenibilidade (nota e ocorrências) & A & A, 0 & A, 0 \\
         \hline
         \textit{Security Hotspots} revisados & 100\% & 100\% & 100\% \\
         \hline
-        Cobertura de código & $\geq$ 80\% & 85,3\% & Sem dados \\
+        Cobertura de código & $\geq$ 80\% & 85,3\% & 97,6\% \\
         \hline
-        Duplicação de código & $<$ 2\% & 1,0\% & 1,1\% \\
+        Duplicação de código & $<$ 2\% & 1,0\% & 0,0\% \\
         \hline
         \textit{Quality Gate} & Aprovado & Aprovado & Aprovado \\
         \hline
