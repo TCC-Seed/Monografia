@@ -1,19 +1,11 @@
 
 
-Esta seção retoma os cinco épicos definidos na Seção~\ref{sec:requisitos} e descreve as funcionalidades previstas e implementadas em cada camada do sistema, considerando a prototipação apresentada no Apêndice~\ref{apendice:prototipo}. As funcionalidades estão associadas às histórias de usuário especificadas no Capítulo~\ref{cap:metodologia}. Para o \textit{backend}, as tabelas relacionam essas histórias às operações disponibilizadas pela API Seed, organizadas de acordo com a finalidade de cada rota.
+Esta seção retoma os cinco épicos definidos na Seção~\ref{sec:requisitos} e relaciona suas funcionalidades às histórias de usuário especificadas no Capítulo~\ref{cap:metodologia}. A descrição técnica concentra-se nas regras de negócio e nos \textit{endpoints} do \textit{backend}. O \textit{frontend} foi desenvolvido com base no protótipo apresentado no Apêndice~\ref{apendice:prototipo} e está disponível em produção no endereço \url{https://www.seeds.software/}.
 
 \subsection{Épico 1 -- Gerenciamento de Registro do Usuário}
 \label{subsec:epico1}
 
-Este épico reúne as funcionalidades de cadastro e manutenção dos dados de usuários e funcionários, previstas nas histórias US1 a US4.
-
-\subsubsection{\textit{Frontend}}
-
-Devem ser disponibilizadas telas responsivas para que usuários e funcionários realizem seu cadastro e editem seus dados. Também deve ser oferecida uma interação para solicitar a exclusão dos dados. Os formulários devem permitir informar os dados necessários a cada operação e apresentar o resultado da solicitação ao usuário.
-
-\subsubsection{\textit{Backend}}
-
-Foram implementadas as rotas de cadastro, autenticação, consulta, edição e exclusão de contas relacionadas às histórias deste épico, conforme apresentadas na Tabela~\ref{tab:endpoints-autenticacao}. O cadastro e o \textit{login} são públicos; as demais rotas deste épico exigem autenticação. O \textit{login} é realizado por meio de \textit{POST} em \texttt{/auth/login} e retorna o \textit{token} JWT. O encerramento da sessão é feito por \textit{POST} em \texttt{/auth/logout}. Nas requisições autenticadas, o \textit{token} JWT carrega três informações:
+Este épico reúne as funcionalidades de cadastro e manutenção dos dados de usuários e funcionários, previstas nas histórias US1 a US4. Para atendê-las, foram implementadas as rotas de cadastro, autenticação, consulta, edição e exclusão de contas, apresentadas na Tabela~\ref{tab:endpoints-autenticacao}. O cadastro e o \textit{login} são públicos; as demais rotas deste épico exigem autenticação. O \textit{login} é realizado por meio de \textit{POST} em \texttt{/auth/login} e retorna o \textit{token} JWT. O encerramento da sessão é feito por \textit{POST} em \texttt{/auth/logout}. Nas requisições autenticadas, o \textit{token} JWT carrega três informações:
 
 \begin{itemize}
     \item \texttt{UUID}: identificador único que permite localizar os dados pessoais do usuário;
@@ -82,15 +74,7 @@ Além da troca de senha autenticada, foi implementado o fluxo de recuperação p
 \subsection{Épico 2 -- Gerenciamento de Formulários}
 \label{subsec:epico2}
 
-Este épico abrange o registro diário das avaliações de bem-estar, a consulta das respostas, sua apresentação em estatísticas e o gerenciamento de formulários e anotações, conforme as histórias US5 a US11.
-
-\subsubsection{\textit{Frontend}}
-
-Devem ser criadas telas responsivas para o usuário registrar sua avaliação diária em cada seção de bem-estar e consultar formulários já respondidos. O funcionário deve poder visualizar os dados registrados pelos usuários e criar ou editar formulários personalizados. A tela de preenchimento deve permitir que o usuário inclua uma anotação livre junto com suas respostas. Como comportamento previsto para a PWA, o formulário diário poderá ser preenchido sem conexão, mantendo as respostas pendentes localmente para envio à API após o restabelecimento da conexão.
-
-\subsubsection{\textit{Backend}}
-
-Foram implementadas rotas para preencher e consultar formulários base, gerenciar formulários personalizados e acessar as respostas dos estudantes, conforme relacionadas na Tabela~\ref{tab:endpoints-formularios}. Também é possível editar e excluir respostas próprias do formulário base e criar, editar e excluir tentativas de resposta de formulários personalizados.
+Este épico abrange o registro diário das avaliações de bem-estar, a consulta das respostas, sua apresentação em estatísticas e o gerenciamento de formulários e anotações, conforme as histórias US5 a US11. Para essas funcionalidades, foram implementadas rotas de preenchimento e consulta dos formulários base, gerenciamento de formulários personalizados e acesso às respostas dos estudantes, relacionadas na Tabela~\ref{tab:endpoints-formularios}. Também é possível editar e excluir respostas próprias do formulário base e criar, editar e excluir tentativas de resposta de formulários personalizados.
 
 \renewcommand{\arraystretch}{1.5}
 \setlength{\LTleft}{\fill}
@@ -163,15 +147,7 @@ O Apêndice~\ref{apendice:dados} apresenta exemplos de gráficos elaborados com 
 \subsection{Épico 3 -- Gerenciamento de Comunicação}
 \label{subsec:epico3}
 
-Este épico reúne as comunicações previstas nas histórias US12 a US15, como lembretes para preenchimento dos formulários, confirmação de troca de senha, avisos sobre o \textit{status} do sistema e avisos de eventos.
-
-\subsubsection{\textit{Frontend}}
-
-Devem ser contempladas as interações necessárias para que o usuário solicite a troca de senha e receba o retorno da operação. Os lembretes de formulários, os avisos sobre o \textit{status} do sistema e as comunicações sobre eventos são enviados por e-mail pelo serviço de notificação; portanto, não dependem de telas específicas para disparar cada mensagem.
-
-\subsubsection{\textit{Backend}}
-
-Foram implementadas rotas para recuperação e troca de senha e para o envio de comunicados aos estudantes de uma IES, relacionadas na Tabela~\ref{tab:gatilhos-comunicacao}. O lembrete diário da US12 e os avisos de eventos da US15 não possuem rotas próprias e são acionados internamente. A operação relacionada à US14 permite que o funcionário envie um comunicado aos estudantes da instituição.
+Este épico reúne as comunicações previstas nas histórias US12 a US15, como lembretes para preenchimento dos formulários, confirmação de troca de senha, avisos sobre o \textit{status} do sistema e avisos de eventos. Para viabilizá-las, foram implementadas rotas de recuperação e troca de senha e de envio de comunicados aos estudantes de uma IES, relacionadas na Tabela~\ref{tab:gatilhos-comunicacao}. O lembrete diário da US12 e os avisos de eventos da US15 não possuem rotas próprias e são acionados internamente. A operação da US14 permite que o funcionário envie um comunicado aos estudantes da instituição.
 
 \renewcommand{\arraystretch}{1.5}
 \setlength{\LTleft}{\fill}
@@ -218,15 +194,7 @@ Além das rotas de recuperação de senha, o sistema também permite que o funci
 \subsection{Épico 4 -- Gerenciamento de Eventos}
 \label{subsec:epico4}
 
-Este épico compreende o gerenciamento de eventos do calendário pelo funcionário e a visualização desses eventos pelo usuário, conforme as histórias US17 a US20.
-
-\subsubsection{\textit{Frontend}}
-
-Devem ser disponibilizadas telas responsivas para que o funcionário registre, edite e exclua eventos do calendário. Para o usuário, deve ser apresentada uma forma de consultar os eventos disponíveis no calendário do sistema.
-
-\subsubsection{\textit{Backend}}
-
-Foram implementadas rotas para criar, editar, excluir e consultar eventos, conforme as histórias correspondentes e a Tabela~\ref{tab:endpoints-eventos}. Essas operações estão disponíveis sob \texttt{/eventos}.
+Este épico compreende o gerenciamento de eventos do calendário pelo funcionário e a visualização desses eventos pelo usuário, conforme as histórias US17 a US20. Para essas operações, foram implementadas rotas de criação, edição, exclusão e consulta de eventos, apresentadas na Tabela~\ref{tab:endpoints-eventos} e disponíveis sob \texttt{/eventos}.
 
 \renewcommand{\arraystretch}{1.5}
 \setlength{\LTleft}{\fill}
@@ -261,15 +229,7 @@ US20 & \textit{GET} & \texttt{/eventos/\allowbreak \{id\}} & Consultar evento po
 \subsection{Épico 5 -- Gerenciamento do \textit{Feed}}
 \label{subsec:epico5}
 
-Este épico prevê a publicação e a consulta de conteúdo no \textit{feed} de cada seção de bem-estar, conforme as histórias US21 a US24.
-
-\subsubsection{\textit{Frontend}}
-
-Devem ser disponibilizadas telas responsivas para que o funcionário registre, edite e exclua publicações vinculadas às seções de bem-estar. O usuário deve poder visualizar o \textit{feed} correspondente a cada seção.
-
-\subsubsection{\textit{Backend}}
-
-Foram implementadas rotas para criar, editar, excluir e consultar publicações, conforme as histórias correspondentes e a Tabela~\ref{tab:endpoints-feed}. Essas operações estão disponíveis sob \texttt{/publicacoes}.
+Este épico prevê a publicação e a consulta de conteúdo no \textit{feed} de cada seção de bem-estar, conforme as histórias US21 a US24. Para atender a essas histórias, foram implementadas rotas de criação, edição, exclusão e consulta de publicações, apresentadas na Tabela~\ref{tab:endpoints-feed} e disponíveis sob \texttt{/publicacoes}.
 
 \renewcommand{\arraystretch}{1.5}
 \setlength{\LTleft}{\fill}
