@@ -5,7 +5,7 @@ Esta seção retoma os cinco épicos definidos na Seção~\ref{sec:requisitos} e
 \subsection{Épico 1 -- Gerenciamento de Registro do Usuário}
 \label{subsec:epico1}
 
-Este épico reúne as funcionalidades de cadastro e manutenção dos dados de usuários e funcionários, previstas nas histórias US1 a US4. Para atendê-las, foram implementadas as rotas de cadastro, autenticação, consulta, edição e exclusão de contas, apresentadas no Quadro~\ref{quadro:endpoints-autenticacao}. O cadastro e o \textit{login} são públicos; as demais rotas deste épico exigem autenticação. O \textit{login} é realizado por meio de \textit{POST} em \texttt{/auth/login} e retorna o \textit{token} JWT. O encerramento da sessão é feito por \textit{POST} em \texttt{/auth/logout}. Nas requisições autenticadas, o \textit{token} JWT carrega três informações:
+Este épico reúne as funcionalidades de cadastro e manutenção dos dados de usuários e funcionários, previstas nas histórias US1 a US4, apresentadas na Subseção~\ref{sec:requisitos}. Para atendê-las, foram implementadas as rotas de cadastro, autenticação, consulta, edição e exclusão de contas, apresentadas no Quadro~\ref{quadro:endpoints-autenticacao}. O cadastro e o \textit{login} são públicos; as demais rotas deste épico exigem autenticação. O \textit{login} é realizado por meio de \textit{POST} em \texttt{/auth/login} e retorna o \textit{token} JWT. O encerramento da sessão é feito por \textit{POST} em \texttt{/auth/logout}. Nas requisições autenticadas, o \textit{token} JWT carrega três informações:
 
 \begin{itemize}
     \item \texttt{UUID}: identificador único que permite localizar os dados pessoais do usuário;
