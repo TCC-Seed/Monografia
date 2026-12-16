@@ -4,4 +4,12 @@
 \pdfbookmark[0]{\listtablename}{lot}
 \listoftables*
 \cleardoublepage
-
+\pdfbookmark[0]{Lista de Quadros}{loq}
+\makeatletter
+\float@listhead{Lista de Quadros}
+\begingroup
+\setlength{\parskip}{\z@}%
+\@starttoc{loq}
+\endgroup
+\makeatother
+\cleardoublepage

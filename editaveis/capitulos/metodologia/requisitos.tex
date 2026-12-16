@@ -126,7 +126,7 @@ Sendo assim, os tópicos a seguir representam funcionalidades desenvolvidas usan
 \subsubsubsection{Épico - Gerenciamento de comunicação.}
 
 \begin{itemize}
-    \item \textbf{\textit{Feature} F010}: geração de notificações.
+    \item \textbf{\textit{Feature} F10}: geração de notificações.
 
     US12 Eu, como usuário, gostaria de receber notificações para preenchimento dos formulários diários.
 
@@ -164,21 +164,21 @@ Sendo assim, os tópicos a seguir representam funcionalidades desenvolvidas usan
 \subsubsubsection{Épico - Gerenciamento de eventos.}
 
 \begin{itemize}
-    \item \textbf{\textit{Feature} F014}: gerenciar evento.
+    \item \textbf{\textit{Feature} F14}: gerenciar evento.
 
-    US17 Eu, como funcionário, desejo ser capaz de registrar eventos no calendário do sistema.
-
-    \begin{itemize}
-        \item Prioridade: deveria ter.
-    \end{itemize}
-    
-    US18 Eu, como funcionário, desejo ser capaz de editar informações de eventos no calendário do sistema.
+    US16 Eu, como funcionário, desejo ser capaz de registrar eventos no calendário do sistema.
 
     \begin{itemize}
         \item Prioridade: deveria ter.
     \end{itemize}
     
-    US19 Eu, como funcionário, desejo ser capaz de excluir eventos do calendário do sistema.
+    US17 Eu, como funcionário, desejo ser capaz de editar informações de eventos no calendário do sistema.
+
+    \begin{itemize}
+        \item Prioridade: deveria ter.
+    \end{itemize}
+    
+    US18 Eu, como funcionário, desejo ser capaz de excluir eventos do calendário do sistema.
 
     \begin{itemize}
         \item Prioridade: deveria ter.
@@ -186,7 +186,7 @@ Sendo assim, os tópicos a seguir representam funcionalidades desenvolvidas usan
     
     \item \textbf{\textit{Feature} F15}: visualizar evento.
 
-    US20 Eu, como usuário, desejo visualizar eventos no calendário do sistema.
+    US19 Eu, como usuário, desejo visualizar eventos no calendário do sistema.
 
     \begin{itemize}
         \item Prioridade: deveria ter.
@@ -199,29 +199,29 @@ Sendo assim, os tópicos a seguir representam funcionalidades desenvolvidas usan
 \subsubsubsection{Épico - Gerenciamento do \textit{feed}.}
 
 \begin{itemize}
-    \item \textbf{\textit{Feature} F016}: gerenciar \textit{feed}.
+    \item \textbf{\textit{Feature} F16}: gerenciar \textit{feed}.
 
-    US21 Eu, como funcionário, desejo ser capaz de registrar publicações no \textit{feed} de cada seção do bem-estar.
-
-    \begin{itemize}
-        \item Prioridade: deveria ter.
-    \end{itemize}
-
-    US22 Eu, como funcionário, desejo ser capaz de editar publicações no \textit{feed} de cada seção do bem-estar.
+    US20 Eu, como funcionário, desejo ser capaz de registrar publicações no \textit{feed} de cada seção do bem-estar.
 
     \begin{itemize}
         \item Prioridade: deveria ter.
     \end{itemize}
 
-    US23 Eu, como funcionário, desejo ser capaz de excluir publicações no \textit{feed} de cada seção do bem-estar.
+    US21 Eu, como funcionário, desejo ser capaz de editar publicações no \textit{feed} de cada seção do bem-estar.
 
     \begin{itemize}
         \item Prioridade: deveria ter.
     \end{itemize}
 
-    \item \textbf{\textit{Feature} F017}: visualizar o \textit{feed}.
+    US22 Eu, como funcionário, desejo ser capaz de excluir publicações no \textit{feed} de cada seção do bem-estar.
 
-    US24 Eu, como usuário, desejo ser capaz de visualizar o \textit{feed} para cada seção do bem-estar.
+    \begin{itemize}
+        \item Prioridade: deveria ter.
+    \end{itemize}
+
+    \item \textbf{\textit{Feature} F17}: visualizar o \textit{feed}.
+
+    US23 Eu, como usuário, desejo ser capaz de visualizar o \textit{feed} para cada seção do bem-estar.
     
     \begin{itemize}
         \item Prioridade: deveria ter.
@@ -229,12 +229,13 @@ Sendo assim, os tópicos a seguir representam funcionalidades desenvolvidas usan
 
 \end{itemize}
 
-Sendo assim, com base nos requisitos elicitados pelo \textit{Lean Inception} com Personas e \textit{Brainstorming} de Funcionalidades, juntamente com os requisitos elicitados pelas Histórias de Usuário, priorizados por Revisão de Funcionalidades e MoSCoW, logo a tabela ~\ref{tab:requisitosfunc} representa os requisitos funcionais para o projeto proposto.
+Sendo assim, com base nos requisitos elicitados pelo \textit{Lean Inception} com Personas e \textit{Brainstorming} de Funcionalidades, juntamente com os requisitos elicitados pelas Histórias de Usuário, priorizados por Revisão de Funcionalidades e MoSCoW, logo o Quadro~\ref{quadro:requisitosfunc} representa os requisitos funcionais para o projeto proposto.
 
 
 \begin{center}
+\quadroLongtable
 \begin{longtable}{|>{\raggedright\arraybackslash}p{2cm}|p{13cm}|}
-\caption{Requisitos Funcionais} \label{tab:requisitosfunc} \\
+\caption{Requisitos funcionais}\label{quadro:requisitosfunc} \\
 \hline
 \textbf{ID} & \textbf{Descrição} \\
 \hline
@@ -289,11 +290,12 @@ Sendo assim, com base nos requisitos elicitados pelo \textit{Lean Inception} com
         \hline
         FUNC22 & \textit{Login} com Google (OAuth 2.0). \\
         \hline
-        FUNC23 & Geração de análises e estatísticas instituicionais. \\
+        FUNC23 & Geração de análises e estatísticas institucionais. \\
         \hline
         
 \multicolumn{2}{c}{\small Fonte: autoria própria.} \\
 \end{longtable}
+\fechaQuadroLongtable
 \end{center}
 
 
@@ -305,7 +307,7 @@ Requisitos não funcionais são aqueles que não são mapeados facilmente por me
 
 \subsubsection{FURPS+}
 
-FURPS é um modelo de classificação de requisitos de \textit{software} criado para o \textit{Rational Unified Process}, cujo principal objetivo é o conjunto de melhores práticas para organizar o processo de construção de \textit{software}. Sendo assim, no FURPS, os requisitos são divididos em cinco principais categorias: (F)unctionality, (U)sability, (R)eliability, (P)erformance, (S)upportability \cite{campos_2008}.
+FURPS é um modelo de classificação de atributos de qualidade de \textit{software} proposto por Robert B. Grady. O acrônimo representa \textit{Functionality}, \textit{Usability}, \textit{Reliability}, \textit{Performance} e \textit{Supportability} \cite{grady_1992}.
 
 Além disso, existe uma extensão conhecida como \textbf{FURPS+}, onde é implementado o FURPS convencional com um tipo extra de classificação de requisitos, podendo ser requisitos de interfaces, implementações e físicos, como restrições de \textit{hardware}, por exemplo \cite{sequeira2017usabilidade}.
 
@@ -329,11 +331,11 @@ Além disso, existe uma extensão conhecida como \textbf{FURPS+}, onde é implem
 Sendo assim, a partir das especificações de requisitos não funcionais propostas por \citeonline{sommerville_2011} e necessidades do sistema, é possível identificar os seguintes requisitos não funcionais para o projeto proposto:
 
 \renewcommand{\arraystretch}{1.5}
-\begin{table}[H]
+\begin{quadro}[H]
     \centering
-    \caption{Requisitos Não Funcionais Classificados Pelo FURPS+.}
-    \label{tab:requisitosnaofunc}
-    
+    \caption{Requisitos não funcionais classificados pelo FURPS+.}
+    \label{quadro:requisitosnaofunc}
+
     \begin{tabularx}{\textwidth}{|c|X|}
         \hline
         \textbf{ID} & \textbf{Descrição} \\
@@ -375,7 +377,7 @@ Sendo assim, a partir das especificações de requisitos não funcionais propost
         PLUS01 & O sistema deve oferecer suporte \textit{online}, dicas e manual acessível. \\
         \hline
     \end{tabularx}
-    
+
     \vspace{0.5em}
     \small Fonte: autoria própria.
-\end{table}
+\end{quadro}

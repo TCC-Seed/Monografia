@@ -6,6 +6,56 @@
 \newcommand{\cdu}[1]{\def\nomecdu{#1}}
 \newcommand{\dataDaAprovacao}[1]{\def\imprimirdatadaaprovacao{#1}}
 
+% Quadros (requisitos e relações de endpoints)
+\floatstyle{plaintop}
+\newfloat{quadro}{htbp}{loq}
+\floatname{quadro}{Quadro}
+\makeatletter
+\counterwithout{quadro}{chapter}
+\counterwithout{table}{chapter}
+\counterwithout{figure}{chapter}
+\newcommand{\quadroLongtable}{%
+  \begingroup
+  \let\c@table\c@quadro
+  \renewcommand{\thetable}{\thequadro}%
+  \renewcommand{\tablename}{Quadro}%
+  \def\fnum@table{Quadro~\thetable}%
+  \renewcommand{\theHtable}{quadro.\thequadro}%
+  \def\@captype{quadro}%
+  \def\ext@table{loq}%
+}
+\newcommand{\fechaQuadroLongtable}{\endgroup}
+\newcommand{\l@quadro}[2]{%
+  \begingroup
+  \def\numberline##1{Quadro~##1\space-\space}%
+  \@dottedtocline{1}{1.5em}{6em}{#1}{#2}%
+  \endgroup
+}
+\newcommand{\l@figura}[2]{%
+  \begingroup
+  \def\numberline##1{Figura~##1\space-\space}%
+  \@dottedtocline{1}{1.5em}{6em}{#1}{#2}%
+  \endgroup
+}
+\newcommand{\l@tabela}[2]{%
+  \begingroup
+  \def\numberline##1{Tabela~##1\space-\space}%
+  \@dottedtocline{1}{1.5em}{6em}{#1}{#2}%
+  \endgroup
+}
+\let\l@figure\l@figura
+\let\l@table\l@tabela
+\patchcmd{\LT@c@ption}
+  {\addcontentsline{\ext@table}{table}}
+  {\addcontentsline{\ext@table}{\@captype}}
+  {}{}
+\def\@captype{table}
+\makeatother
+\renewcommand{\thequadro}{\arabic{quadro}}
+\renewcommand{\thetable}{\arabic{table}}
+\renewcommand{\thefigure}{\arabic{figure}}
+\renewcommand{\ABNTEXcaptiondelim}{\space-\space}
+
 \newcommand{\membroConvidadoUm}[1]{\def\imprimirmembroconvidadoum{#1}}
 \newcommand{\membroConvidadoDois}[1]{\def\imprimirmembroconvidadodois{#1}}
 
@@ -41,7 +91,7 @@
     \vspace*{\fill}
     
 	\begin{flushright}
-    	\textbf{{\large{Autor: \imprimirautor}}}
+    \textbf{{\large{Autores: \imprimirautor}}}
 		\par
     	\textbf{{\large{Orientador: \imprimirorientador}}}
 	\end{flushright}

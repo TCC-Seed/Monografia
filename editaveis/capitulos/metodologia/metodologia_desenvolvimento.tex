@@ -1,8 +1,8 @@
 
 
-As metodologias de \textit{software} proporcionam um conjunto de práticas e plano de trabalho que se alinha com as demandas do projeto permitindo que impulsionem a produtividade e proporcione o desenvolvimento de um produto de maior valor \cite{kent_2004}. Sendo assim, a metodologia de desenvolvimento deste trabalho segue princípios de práticas ágeis e une características do \textit{Extreme Programming} (XP) ao \textit{Scrum}, \textit{Kanban} e \textit{Lean Inception}.
+As metodologias de desenvolvimento de \textit{software} reúnem práticas e formas de organização do trabalho. Neste projeto, adotaram-se princípios ágeis e combinaram-se práticas de \textit{Extreme Programming} (XP), \textit{Scrum}, \textit{Kanban} e \textit{Lean Inception} \cite{beck_andres_2004}.
 
-No que diz respeito a metodologias ágeis, os atributos de programação em pares, aplicação de testes automatizados com TDD e a refatoração foram aproveitados da metodologia XP \cite{highsmith_2000}. Já as características extraídas da metodologia \textit{Scrum} foram os conceitos de \textit{sprints} iterativas e incrementais, junto das reuniões diárias \cite{schwaber_scrum_2013}. Vale destacar que esta última metodologia coube adaptações no contexto de uma equipe reduzida.
+No que diz respeito às metodologias ágeis, foram adotadas do XP as práticas de programação em pares, testes automatizados com TDD e refatoração \cite{beck_andres_2004}. Do \textit{Scrum}, foram adotadas \textit{sprints} iterativas e incrementais e reuniões diárias \cite{schwaber_scrum_2013}. O processo foi adaptado ao contexto de uma equipe reduzida.
 
 O \textit{Kanban}, por sua vez, foi adotado como uma ferramenta de gestão visual para acompanhar o andamento das tarefas. Por fim, o \textit{Lean Inception} estruturou a definição e priorização do Mínimo Produto Viável (MVP), que possibilitou a conformidade entre os envolvidos sobre a ideia do produto final.
 
@@ -12,7 +12,7 @@ O \textit{Kanban}, por sua vez, foi adotado como uma ferramenta de gestão visua
 \subsection{Metodologia Ágil}
 
 
-As metodologias ágeis foram criadas no final dos anos 1990 e seu principal objetivo era solucionar as limitações dos métodos tradicionais de desenvolvimento de \textit{software}, que frequentemente resultavam em produtos inflexíveis e com longos ciclos de entrega \cite{kent_2004}.
+As metodologias ágeis ganharam destaque no final dos anos 1990 como resposta às limitações de processos tradicionais de desenvolvimento de \textit{software}, frequentemente associados a ciclos longos de entrega \cite{beck_andres_2004}.
 
 Dessa forma, o projeto proposto busca adotar metodologias ágeis como maneira de garantir maior flexibilidade, caso seja necessário a realização de ajustes, e proporcionar um processo mais produtivo, além de mitigar riscos ao longo do ciclo de vida do \textit{software}.
 
@@ -22,11 +22,11 @@ Dessa forma, o projeto proposto busca adotar metodologias ágeis como maneira de
 
 \subsection{\textit{Extreme Programming} (XP)}
 
-O objetivo do \textit{Extreme Programming} é o desenvolvimento de um \textit{software} robusto. Com o uso dessa metodologia de desenvolvimento, é possível desenvolver softwares com menos defeitos, com menor custo e com maior produtividade \cite{kent_2004}. Sendo assim, a utilidade dessa metodologia é justificada pela ênfase na qualidade do código e eficiência das práticas de programação.
+O \textit{Extreme Programming} (XP) busca apoiar o desenvolvimento de \textit{software} em equipes pequenas e diante de requisitos sujeitos a mudanças. Suas práticas enfatizam a qualidade do código e ciclos curtos de retorno \cite{beck_andres_2004}.
 
-O XP segue quatro valores fundamentais: a \textbf{comunicação}, onde o time deve ser capaz de expressar suas opiniões e se comunicar de maneira eficaz; \textbf{simplicidade}, priorizando soluções simples para atingir objetivos propostos; \textbf{coragem}, onde o desenvolvedor deve ter a disposição para refatorar e implementar sem receio; por fim, \textbf{\textit{feedback}}, a fim de receber retorno construtivo \cite{kent_2004}. Sendo assim, a junção desses valores favorece o desenvolvimento eficaz, abrindo espaço para inovação e novas soluções.
+O XP se organiza em torno de quatro valores: comunicação, simplicidade, coragem e \textit{feedback}. Esses valores orientam a colaboração da equipe, a busca por soluções simples, a adaptação do código e a incorporação de retorno frequente \cite{beck_andres_2004}.
 
-Segundo \citeonline{highsmith_2000}, o  \textit{Extreme Programming} possui 12 práticas desejaveis, sendo elas:
+Segundo Beck e Andres (2004), o \textit{Extreme Programming} reúne práticas que incluem:
 
 \begin{enumerate}
     \item Planejamento;
@@ -60,9 +60,9 @@ Com o intuito de promover o desenvolvimento e melhorar a qualidade do código, �
     \label{ttdcicle}
 \end{figure}
 
-Sendo assim, \citeonline{janzen_2005}, mostou que programadores que utilizam TDD poduzem código que passam em aproximadamente mais de 50\% dos testes caixa-preta, ademais, \citeonline{Maximilien_2003} descreveram redução em mais de 40\% de quantidade de defeitos. Além disso, ambos destacam o aumento da produtividade, devido a menor tempo debugando.
+\citeonline{janzen_2005} observaram que programadores que utilizam TDD produzem código que passa em mais de 50\% dos testes de caixa-preta. Além disso, \citeonline{Maximilien_2003} descreveram uma redução superior a 40\% na quantidade de defeitos. Os estudos também apontam aumento de produtividade, associado à redução do tempo de depuração.
 
-Entretanto, o TDD exige um esforço inical no ínicio do desenvolvimento, segundo \citeonline{nagappan_2006}, ocorre um aumento entre 15\% a 30\% de desenvolvimento na fase inicial, porém devido aos beneficios a longo prazo desse estilo de programação isso é aceitavel, portanto, a utilização dele se prova extremamente benéfica.
+O TDD pode exigir esforço adicional no início do desenvolvimento. \citeonline{nagappan_2006} observaram um aumento de 15\% a 30\% no tempo de desenvolvimento durante a fase inicial. Esse custo deve ser considerado ao avaliar a adoção da prática, junto aos benefícios potenciais ao longo do projeto.
 
 
 %--------------------------------------------------------------------------
@@ -175,7 +175,7 @@ Isto posto, foi avaliado na Figura ~\ref{q11} as funcionalidades que esse sistem
 \subsubsection{Análise de Confiabilidade}
 \label{subsec:confiabilidade}
 
-Um aspecto fundamental da avaliação do questionário proposto é a análise de sua confiabilidade. Para isso, foi calculado o coeficiente Alfa de Cronbach, cujo resultado foi de 0.6949, com intervalo de confiança de [0.519 0.828], indicando um nível aceitável de consistência interna para a utilização dos dados coletados.
+Um aspecto fundamental da avaliação do questionário proposto é a análise de sua confiabilidade. Para isso, foi calculado o coeficiente Alfa de Cronbach, cujo resultado foi de 0,6949, com intervalo de confiança de [0,519; 0,828]. Como o resultado está ligeiramente abaixo da referência de 0,7 e o intervalo de confiança inclui valores inferiores a esse limite, ele deve ser interpretado com cautela e não permite, isoladamente, afirmar que os dados são confiáveis para decisões institucionais.
 
 Além disso, foi realizada uma análise de correlação entre os itens do questionário, conforme apresentado na Figura~\ref{correlacao}, cujas perguntas utilizadas estão listadas a seguir:
 

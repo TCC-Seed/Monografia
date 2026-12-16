@@ -59,7 +59,7 @@ O PDF final é gerado em `main.pdf` (e também em `build/main.pdf`).
 
 ### Compilação rápida
 
-Útil durante a edição, quando não é necessário reprocessar bibliografia e índice:
+Atualiza também as páginas do sumário, das listas e das citações cruzadas:
 
 ```bash
 make quick

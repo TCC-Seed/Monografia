@@ -5,7 +5,7 @@ Esta seção retoma os cinco épicos definidos na Seção~\ref{sec:requisitos} e
 \subsection{Épico 1 -- Gerenciamento de Registro do Usuário}
 \label{subsec:epico1}
 
-Este épico reúne as funcionalidades de cadastro e manutenção dos dados de usuários e funcionários, previstas nas histórias US1 a US4. Para atendê-las, foram implementadas as rotas de cadastro, autenticação, consulta, edição e exclusão de contas, apresentadas na Tabela~\ref{tab:endpoints-autenticacao}. O cadastro e o \textit{login} são públicos; as demais rotas deste épico exigem autenticação. O \textit{login} é realizado por meio de \textit{POST} em \texttt{/auth/login} e retorna o \textit{token} JWT. O encerramento da sessão é feito por \textit{POST} em \texttt{/auth/logout}. Nas requisições autenticadas, o \textit{token} JWT carrega três informações:
+Este épico reúne as funcionalidades de cadastro e manutenção dos dados de usuários e funcionários, previstas nas histórias US1 a US4. Para atendê-las, foram implementadas as rotas de cadastro, autenticação, consulta, edição e exclusão de contas, apresentadas no Quadro~\ref{quadro:endpoints-autenticacao}. O cadastro e o \textit{login} são públicos; as demais rotas deste épico exigem autenticação. O \textit{login} é realizado por meio de \textit{POST} em \texttt{/auth/login} e retorna o \textit{token} JWT. O encerramento da sessão é feito por \textit{POST} em \texttt{/auth/logout}. Nas requisições autenticadas, o \textit{token} JWT carrega três informações:
 
 \begin{itemize}
     \item \texttt{UUID}: identificador único que permite localizar os dados pessoais do usuário;
@@ -15,14 +15,14 @@ Este épico reúne as funcionalidades de cadastro e manutenção dos dados de us
 
 Quando a operação envolve dados pessoais, o UUID indica quem é o titular e restringe consultas e alterações aos dados do próprio usuário, de modo que ninguém consiga mexer nas informações de outra pessoa. A cada requisição, o \textit{backend} confere se o \textit{token} ainda é válido e verifica se o UUID tem a permissão que aquela operação exige, no banco de dados, sendo assim, quem não tem a permissão registrada não consegue entrar no painel administrativo de uma IES. Já nas consultas e alterações de dados de uma IES, o \textit{backend} usa o UUID para descobrir a qual instituição o usuário está vinculado e limita a operação a ela, evitando que alguém acesse ou altere dados de outras IES.
 
-A Tabela~\ref{tab:endpoints-autenticacao} relaciona as histórias de usuário com as operações da API.
+O Quadro~\ref{quadro:endpoints-autenticacao} relaciona as histórias de usuário com as operações da API.
 
 \renewcommand{\arraystretch}{1.5}
 \setlength{\LTleft}{\fill}
 \setlength{\LTright}{\fill}
+\quadroLongtable
 \begin{longtable}{|>{\centering\arraybackslash}p{1.2cm}|>{\centering\arraybackslash}p{1.7cm}|>{\raggedright\arraybackslash}p{5.7cm}|>{\raggedright\arraybackslash}p{5.2cm}|}
-\caption{\textit{Endpoints} de autenticação.}\label{tab:endpoints-autenticacao}\\
-\hline
+\caption{\textit{Endpoints} de autenticação}\label{quadro:endpoints-autenticacao}\\
 \textbf{US} & \textbf{Método} & \textbf{Rota} & \textbf{Operação} \\
 \hline
 \endfirsthead
@@ -58,6 +58,7 @@ US4 & \textit{DELETE} & \texttt{/estudante} & Excluir a própria conta de estuda
 US4 & \textit{DELETE} & \texttt{/funcionario} & Excluir a própria conta de funcionário. \\
 \hline
 \end{longtable}
+\fechaQuadroLongtable
 
 Além da troca de senha autenticada, foi implementado o fluxo de recuperação por e-mail, relacionado à \textit{Feature} F11 e à US13. Nesse fluxo, a solicitação é iniciada por uma requisição \textit{POST} para \texttt{/auth/forgot-password}. O \textit{backend} utiliza o servidor SMTP do Gmail para enviar ao endereço cadastrado do usuário uma mensagem com o \textit{link} de redefinição. Após acessar o \textit{link}, o usuário conclui a operação por meio de uma requisição \textit{POST} para \texttt{/auth/reset-password}. Assim, a primeira rota solicita o envio do \textit{link} e a segunda efetiva a redefinição da senha. A Figura~\ref{fig:forgot-password} apresenta o e-mail enviado nesse processo.
 
@@ -74,13 +75,14 @@ Além da troca de senha autenticada, foi implementado o fluxo de recuperação p
 \subsection{Épico 2 -- Gerenciamento de Formulários}
 \label{subsec:epico2}
 
-Este épico abrange o registro diário das avaliações de bem-estar, a consulta das respostas, sua apresentação em estatísticas e o gerenciamento de formulários e anotações, conforme as histórias US5 a US11. Para essas funcionalidades, foram implementadas rotas de preenchimento e consulta dos formulários base, gerenciamento de formulários personalizados e acesso às respostas dos estudantes, relacionadas na Tabela~\ref{tab:endpoints-formularios}. Também é possível editar e excluir respostas próprias do formulário base e criar, editar e excluir tentativas de resposta de formulários personalizados.
+Este épico abrange o registro diário das avaliações de bem-estar, a consulta das respostas, sua apresentação em estatísticas e o gerenciamento de formulários e anotações, conforme as histórias US5 a US11. Para essas funcionalidades, foram implementadas rotas de preenchimento e consulta dos formulários base, gerenciamento de formulários personalizados e acesso às respostas dos estudantes, relacionadas no Quadro~\ref{quadro:endpoints-formularios}. Também é possível editar e excluir respostas próprias do formulário base e criar, editar e excluir tentativas de resposta de formulários personalizados.
 
 \renewcommand{\arraystretch}{1.5}
 \setlength{\LTleft}{\fill}
 \setlength{\LTright}{\fill}
+\quadroLongtable
 \begin{longtable}{|>{\centering\arraybackslash}p{1.2cm}|>{\centering\arraybackslash}p{1.7cm}|>{\raggedright\arraybackslash}p{5.7cm}|>{\raggedright\arraybackslash}p{5.2cm}|}
-\caption{\textit{Endpoints} de formulários.}\label{tab:endpoints-formularios}\\
+\caption{\textit{Endpoints} de formulários}\label{quadro:endpoints-formularios}\\
 \hline
 \textbf{US} & \textbf{Método} & \textbf{Rota} & \textbf{Operação} \\
 \hline
@@ -135,10 +137,11 @@ US10 & \textit{PUT} & \texttt{/funcionario/\allowbreak formularios-\allowbreak p
 US10 & \textit{DELETE} & \texttt{/funcionario/\allowbreak formularios-\allowbreak personalizados/\allowbreak \{id\}} & Excluir formulário personalizado. \\
 \hline
 \end{longtable}
+\fechaQuadroLongtable
 
 \subsubsection{Análise dos dados e possibilidades de visualização}
 
-A US8 prevê a visualização gráfica das estatísticas dos formulários respondidos. Para explorar essa possibilidade, os dados disponibilizados pelo Seed foram analisados no Power BI, ferramenta utilizada na construção de painéis interativos. Como a integração desses painéis à aplicação não foi concluída no período do projeto, a análise é realizada externamente: a rota \texttt{/exportacao-funcionario-controller} disponibiliza um arquivo CSV com os dados necessários à elaboração dos gráficos. Ademais, a exportação respeita os critérios de acesso definidos pela aplicação e pela Lei Geral de Proteção de Dados Pessoais (LGPD), no qual, cada funcionário pode consultar somente dados associados à instituição de ensino superior (IES) à qual está vinculado.
+A US8 prevê a visualização gráfica das estatísticas dos formulários respondidos. Para explorar essa possibilidade, os dados disponibilizados pelo Seed foram analisados no Power BI, ferramenta utilizada na construção de painéis interativos. Como a integração desses painéis à aplicação não foi concluída no período do projeto, a análise é realizada externamente: a rota \texttt{/exportacao-funcionario-controller} disponibiliza um arquivo CSV com os dados necessários à elaboração dos gráficos. Ademais, a exportação respeita os critérios de acesso definidos pela aplicação e pela Lei Geral de Proteção de Dados Pessoais (LGPD), de modo que cada funcionário pode consultar somente dados associados à instituição de ensino superior (IES) à qual está vinculado.
 
 O Apêndice~\ref{apendice:dados} apresenta exemplos de gráficos elaborados com esses dados, acompanhados de explicações sobre sua interpretação e possíveis aplicações no acompanhamento do bem-estar acadêmico. Os gráficos têm caráter exploratório: como o sistema não foi extensamente validado e não houve acompanhamento prolongado de usuários reais, os padrões eventualmente observados não podem ser generalizados para a comunidade acadêmica. A análise dos dados em condições de uso real e a avaliação de indicadores institucionais são, portanto, possibilidades para trabalhos futuros, conforme discutido na Seção~\ref{sec:trabalhos-futuros}.
 
@@ -147,13 +150,14 @@ O Apêndice~\ref{apendice:dados} apresenta exemplos de gráficos elaborados com 
 \subsection{Épico 3 -- Gerenciamento de Comunicação}
 \label{subsec:epico3}
 
-Este épico reúne as comunicações previstas nas histórias US12 a US15, como lembretes para preenchimento dos formulários, confirmação de troca de senha, avisos sobre o \textit{status} do sistema e avisos de eventos. Para viabilizá-las, foram implementadas rotas de recuperação e troca de senha e de envio de comunicados aos estudantes de uma IES, relacionadas na Tabela~\ref{tab:gatilhos-comunicacao}. O lembrete diário da US12 e os avisos de eventos da US15 não possuem rotas próprias e são acionados internamente. A operação da US14 permite que o funcionário envie um comunicado aos estudantes da instituição.
+Este épico reúne as comunicações previstas nas histórias US12 a US15, como lembretes para preenchimento dos formulários, confirmação de troca de senha, avisos sobre o \textit{status} do sistema e avisos de eventos. Para viabilizá-las, foram implementadas rotas de recuperação e troca de senha e de envio de comunicados aos estudantes de uma IES, relacionadas no Quadro~\ref{quadro:gatilhos-comunicacao}. O lembrete diário da US12 e os avisos de eventos da US15 não possuem rotas próprias e são acionados internamente. A operação da US14 permite que o funcionário envie um comunicado aos estudantes da instituição.
 
 \renewcommand{\arraystretch}{1.5}
 \setlength{\LTleft}{\fill}
 \setlength{\LTright}{\fill}
+\quadroLongtable
 \begin{longtable}{|>{\centering\arraybackslash}p{1.2cm}|>{\centering\arraybackslash}p{1.7cm}|>{\raggedright\arraybackslash}p{5.7cm}|>{\raggedright\arraybackslash}p{5.2cm}|}
-\caption{Rotas relacionadas à comunicação.}\label{tab:gatilhos-comunicacao}\\
+\caption{Rotas relacionadas à comunicação}\label{quadro:gatilhos-comunicacao}\\
 \hline
 \textbf{US} & \textbf{Método} & \textbf{Rota} & \textbf{Operação} \\
 \hline
@@ -178,6 +182,7 @@ US13 & \textit{PATCH} & \texttt{/funcionario/\allowbreak senha} & Trocar a próp
 US14 & \textit{POST} & \texttt{/comunicados} & Enviar comunicado aos estudantes da IES do funcionário. \\
 \hline
 \end{longtable}
+\fechaQuadroLongtable
 
 Além das rotas de recuperação de senha, o sistema também permite que o funcionário envie comunicados aos estudantes de sua instituição por meio de \textit{POST} em \texttt{/comunicados}. Após a chamada, o \textit{backend} distribui a mensagem em lotes para os estudantes vinculados à IES. A Figura~\ref{fig:comunicacao} apresenta um exemplo de e-mail enviado por esse fluxo: o assunto é “Teste de mensagem” e o corpo contém o texto do comunicado redigido pelo funcionário.
 
@@ -194,13 +199,14 @@ Além das rotas de recuperação de senha, o sistema também permite que o funci
 \subsection{Épico 4 -- Gerenciamento de Eventos}
 \label{subsec:epico4}
 
-Este épico compreende o gerenciamento de eventos do calendário pelo funcionário e a visualização desses eventos pelo usuário, conforme as histórias US17 a US20. Para essas operações, foram implementadas rotas de criação, edição, exclusão e consulta de eventos, apresentadas na Tabela~\ref{tab:endpoints-eventos} e disponíveis sob \texttt{/eventos}.
+Este épico compreende o gerenciamento de eventos do calendário pelo funcionário e a visualização desses eventos pelo usuário, conforme as histórias US16 a US19. Para essas operações, foram implementadas rotas de criação, edição, exclusão e consulta de eventos, apresentadas no Quadro~\ref{quadro:endpoints-eventos} e disponíveis sob \texttt{/eventos}.
 
 \renewcommand{\arraystretch}{1.5}
 \setlength{\LTleft}{\fill}
 \setlength{\LTright}{\fill}
+\quadroLongtable
 \begin{longtable}{|>{\centering\arraybackslash}p{1.2cm}|>{\centering\arraybackslash}p{1.7cm}|>{\raggedright\arraybackslash}p{5.7cm}|>{\raggedright\arraybackslash}p{5.2cm}|}
-\caption{\textit{Endpoints} de eventos.}\label{tab:endpoints-eventos}\\
+\caption{\textit{Endpoints} de eventos}\label{quadro:endpoints-eventos}\\
 \hline
 \textbf{US} & \textbf{Método} & \textbf{Rota} & \textbf{Operação} \\
 \hline
@@ -214,28 +220,30 @@ Este épico compreende o gerenciamento de eventos do calendário pelo funcionár
 \hline
 \multicolumn{4}{c}{\small Fonte: autoria própria.}\\
 \endlastfoot
-US17 & \textit{POST} & \texttt{/eventos} & Criar evento. \\
+US16 & \textit{POST} & \texttt{/eventos} & Criar evento. \\
 \hline
-US18 & \textit{PUT} & \texttt{/eventos/\allowbreak \{id\}} & Atualizar evento. \\
+US17 & \textit{PUT} & \texttt{/eventos/\allowbreak \{id\}} & Atualizar evento. \\
 \hline
-US19 & \textit{DELETE} & \texttt{/eventos/\allowbreak \{id\}} & Excluir evento. \\
+US18 & \textit{DELETE} & \texttt{/eventos/\allowbreak \{id\}} & Excluir evento. \\
 \hline
-US20 & \textit{GET} & \texttt{/eventos} & Listar eventos para consulta. \\
+US19 & \textit{GET} & \texttt{/eventos} & Listar eventos para consulta. \\
 \hline
-US20 & \textit{GET} & \texttt{/eventos/\allowbreak \{id\}} & Consultar evento por identificador. \\
+US19 & \textit{GET} & \texttt{/eventos/\allowbreak \{id\}} & Consultar evento por identificador. \\
 \hline
 \end{longtable}
+\fechaQuadroLongtable
 
 \subsection{Épico 5 -- Gerenciamento do \textit{Feed}}
 \label{subsec:epico5}
 
-Este épico prevê a publicação e a consulta de conteúdo no \textit{feed} de cada seção de bem-estar, conforme as histórias US21 a US24. Para atender a essas histórias, foram implementadas rotas de criação, edição, exclusão e consulta de publicações, apresentadas na Tabela~\ref{tab:endpoints-feed} e disponíveis sob \texttt{/publicacoes}.
+Este épico prevê a publicação e a consulta de conteúdo no \textit{feed} de cada seção de bem-estar, conforme as histórias US20 a US23. Para atender a essas histórias, foram implementadas rotas de criação, edição, exclusão e consulta de publicações, apresentadas no Quadro~\ref{quadro:endpoints-feed} e disponíveis sob \texttt{/publicacoes}.
 
 \renewcommand{\arraystretch}{1.5}
 \setlength{\LTleft}{\fill}
 \setlength{\LTright}{\fill}
+\quadroLongtable
 \begin{longtable}{|>{\centering\arraybackslash}p{1.2cm}|>{\centering\arraybackslash}p{1.7cm}|>{\raggedright\arraybackslash}p{5.7cm}|>{\raggedright\arraybackslash}p{5.2cm}|}
-\caption{\textit{Endpoints} do \textit{feed}.}\label{tab:endpoints-feed}\\
+\caption{\textit{Endpoints} do \textit{feed}}\label{quadro:endpoints-feed}\\
 \hline
 \textbf{US} & \textbf{Método} & \textbf{Rota} & \textbf{Operação} \\
 \hline
@@ -249,14 +257,15 @@ Este épico prevê a publicação e a consulta de conteúdo no \textit{feed} de 
 \hline
 \multicolumn{4}{c}{\small Fonte: autoria própria.}\\
 \endlastfoot
-US21 & \textit{POST} & \texttt{/publicacoes} & Criar publicação. \\
+US20 & \textit{POST} & \texttt{/publicacoes} & Criar publicação. \\
 \hline
-US22 & \textit{PUT} & \texttt{/publicacoes/\allowbreak \{id\}} & Atualizar publicação. \\
+US21 & \textit{PUT} & \texttt{/publicacoes/\allowbreak \{id\}} & Atualizar publicação. \\
 \hline
-US23 & \textit{DELETE} & \texttt{/publicacoes/\allowbreak \{id\}} & Excluir publicação. \\
+US22 & \textit{DELETE} & \texttt{/publicacoes/\allowbreak \{id\}} & Excluir publicação. \\
 \hline
-US24 & \textit{GET} & \texttt{/publicacoes} & Listar publicações para visualização do \textit{feed}. \\
+US23 & \textit{GET} & \texttt{/publicacoes} & Listar publicações para visualização do \textit{feed}. \\
 \hline
-US24 & \textit{GET} & \texttt{/publicacoes/\allowbreak \{id\}} & Consultar publicação por identificador. \\
+US23 & \textit{GET} & \texttt{/publicacoes/\allowbreak \{id\}} & Consultar publicação por identificador. \\
 \hline
 \end{longtable}
+\fechaQuadroLongtable

@@ -1,6 +1,6 @@
 
 
-A arquitetura segue o modelo Cliente-Servidor, sendo o \textit{frontend} o cliente e o \textit{backend} o servidor, a representação aquitetural a Figura~\ref{arqprojeto)} demonsta como é a interação entre essas camadas.
+A arquitetura segue o modelo Cliente-Servidor, sendo o \textit{frontend} o cliente e o \textit{backend} o servidor, A Figura~\ref{arqprojeto} representa a arquitetura e demonstra a interação entre essas camadas.
 
 \begin{figure}[H]
     \centering
@@ -9,7 +9,7 @@ A arquitetura segue o modelo Cliente-Servidor, sendo o \textit{frontend} o clien
     \par
     Fonte: autoria própria com base em \cite{weissmann2014vire}.
     \par
-    \label{arqprojeto)}
+    \label{arqprojeto}
 \end{figure}
 
 \subsection{MVC (\textit{Model}-\textit{View}-\textit{Controller})}
@@ -21,9 +21,9 @@ As funcionalidades das camadas podem ser descritas da seguinte maneira. A \texti
 
 \subsection{\textit{Backend}}
 
-O \textit{backend} representa o núcleo do sistema, sendo responsável por intemerdiar a comunicação entre o \textit{frontend} e o banco de dados. O mesmo, processa requisições, aplica regras de negócio, realiza validações e retorna a resposta para o usuário, garantindo operações de forma segura e autenticada no banco de dados.
+O \textit{backend} representa o núcleo do sistema e intermedeia a comunicação entre o \textit{frontend} e o banco de dados. Ele processa requisições, aplica regras de negócio, realiza validações e retorna respostas ao usuário, garantindo operações seguras e autenticadas.
 
-Ademais, para a organização de pastas, optou-se por adotar a separação entre camadas \textit{Controller}, \textit{Service}, \textit{Model} e \textit{Repository}, uma vez que, por convenção, projetos utilizando o \textit{Spring Framework} costumam seguir essa estrutura, facilitando a integração com rcursos como Beans e ORMs, além de favorecer a manutenção e coesão \cite{weissmann2014vire}.
+Para organizar os arquivos, adotou-se a separação em camadas \textit{Controller}, \textit{Service}, \textit{Model} e \textit{Repository}, comum em projetos que utilizam o \textit{Spring Framework}. Essa estrutura facilita a integração com recursos como \textit{Beans} e ORMs e favorece a manutenção e a coesão \cite{weissmann2014vire}.
 
 \begin{itemize}
     \item \textit{Controller} - Controle de requisições da API \textit{RESTful}.
@@ -34,9 +34,9 @@ Ademais, para a organização de pastas, optou-se por adotar a separação entre
 
 \subsubsection{API \textit{RESTful}}
 
-A comunicação do \textit{backend} com o \textit{frontend} será por meio das chamas \textit{Application Programming Interfaces Representational State Transfer} (APIs \textit{RESTful}), especificamente as APIs \textit{RESTful} utilizam o protocolo HTTP/1.1 como base para a comunicação entre cliente e servidor, utilizando o padrão de métodos \textit{get}, \textit{post}, \textit{delete} e \textit{put}, além disso, a troca de dados padrão envolve JSON (\textit{JavaScript Object Notation}).
+A comunicação do \textit{backend} com o \textit{frontend} será por meio das chamadas \textit{Application Programming Interfaces Representational State Transfer} (APIs \textit{RESTful}), especificamente as APIs \textit{RESTful} utilizam o protocolo HTTP/1.1 como base para a comunicação entre cliente e servidor, utilizando o padrão de métodos \textit{get}, \textit{post}, \textit{delete} e \textit{put}, além disso, a troca de dados padrão envolve JSON (\textit{JavaScript Object Notation}).
 
-Essa comunicação deve ser criptografada e autenticada, logo é importante a utilização do \textit{Transport Layer Security} (TSL) para criptografia e para a autorização é conveniente a utilização do \textit{Spring Security} com suporte ao OAuth 2.0, visto que o mesmo permite a integração com provedores de identidade externos como Google, Facebook, entre outros. Também, é necessário a utilização do \textit{JSON Web Token} (JWT) para transferir \textit{tokens}, de forma segura e compacta, contendo as informações de autorização e autenticação entre os sistemas \cite{nascimento_2017}.
+Essa comunicação deve ser criptografada e autenticada. Para isso, utiliza-se o \textit{Transport Layer Security} (TLS). Para a autorização, é conveniente utilizar o \textit{Spring Security} com suporte ao OAuth 2.0, que permite a integração com provedores de identidade externos, como Google e Facebook. Também é necessário utilizar o \textit{JSON Web Token} (JWT) para transferir, de forma segura e compacta, informações de autorização e autenticação entre os sistemas \cite{nascimento_2017}.
 
 \subsubsection{\textit{Hibernate}}
 
