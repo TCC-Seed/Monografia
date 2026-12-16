@@ -10,7 +10,7 @@ Os requisitos funcionais representam as funcionalidades que o sistema deve ofere
 
 \subsubsection{Histórias de Usuário}
 
-As histórias de usuário têm como principal objetivo descrever, de forma clara e concisa, funcionalidades necessárias do ponto de vista do usuário. Outro aspecto importante é a possibilidade de dividi-las em épicos, sendo grandes conjuntos de funcionalidades relacionadas que representam macro-requisitos do sistema, e \textit{features}, sendo funcionalidades específicas derivadas dos épicos, com escopo mais restrito e bem definido \cite{reinehr2020engenharia}.
+As histórias de usuário descrevem funcionalidades do ponto de vista de quem as utiliza e explicitam o benefício esperado. Neste trabalho, cada história segue o formato “Como [perfil], quero [funcionalidade], para [benefício]” e é acompanhada por critérios de aceitação observáveis. Os critérios apresentados nesta seção são a especificação para validação; sua inclusão não significa, por si só, que a funcionalidade tenha sido implementada ou testada. É possível organizá-las em épicos, conjuntos de funcionalidades relacionadas, e \textit{features}, funcionalidades específicas derivadas desses épicos \cite{reinehr2020engenharia}.
 
 Além disso, a fim de proporcionar maior controle sobre as funcionalidades criadas, é necessário um método de priorização. O método escolhido para este projeto foi o MoSCoW, que classifica os requisitos funcionais nas seguintes categorias \cite{carvalho2021moscow}:
 
@@ -21,7 +21,7 @@ Além disso, a fim de proporcionar maior controle sobre as funcionalidades criad
     \item \textbf{Won’t}: requisitos que, embora desejados, não serão implementados neste momento.
 \end{itemize}
 
-Sendo assim, os tópicos a seguir representam funcionalidades desenvolvidas usando histórias de usuário e priorizadas com MoSCoW. Cada funcionalidade é identificada por um código no formato \textbf{FX} para representar uma \textit{feature}, e \textbf{USX} para indicar a respectiva história de usuário associada.
+Os tópicos a seguir especificam funcionalidades organizadas em histórias de usuário e priorizadas com MoSCoW. Cada funcionalidade é identificada por um código no formato \textbf{FX} para representar uma \textit{feature}, e \textbf{USX} para indicar a respectiva história de usuário associada.
 
 \subsubsubsection{Épico - Gerenciamento de registro do usuário.}
 
@@ -29,34 +29,38 @@ Sendo assim, os tópicos a seguir representam funcionalidades desenvolvidas usan
 
     \item \textbf{\textit{Feature} F01}: registro do usuário.
     
-    US1 Eu, como usuário, desejo me cadastrar no sistema.
+    US1 Eu, como usuário, desejo me cadastrar no sistema para acessar os recursos de bem-estar.
 
     \begin{itemize}
-        \item Prioridade: deve ter.
+        \item Prioridade: Must (deve ter).
+        \item Critério de aceitação: o estudante preenche e envia o cadastro; com dados válidos, a conta é criada e pode ser usada para entrar no sistema.
     \end{itemize}
     
     \item \textbf{\textit{Feature} F02}: registro do funcionário.
 
-    US2 Eu, como funcionário, desejo me cadastrar no sistema.
+    US2 Eu, como funcionário, desejo me cadastrar no sistema para administrar recursos da instituição a que pertenço.
 
     \begin{itemize}
-        \item Prioridade: deve ter.
+        \item Prioridade: Must (deve ter).
+        \item Critério de aceitação: o funcionário informa seus dados e a instituição; com dados válidos, a conta é criada com perfil de funcionário.
     \end{itemize}
     
     \item \textbf{\textit{Feature} F03}: edição de dados do usuário ou funcionário.
 
-    US3 Eu, como usuário ou funcionário, desejo editar meus dados no sistema.
+    US3 Eu, como usuário ou funcionário, desejo editar meus dados no sistema para manter meu cadastro atualizado.
 
     \begin{itemize}
-        \item Prioridade: deve ter.
+        \item Prioridade: Must (deve ter).
+        \item Critério de aceitação: o usuário consulta e atualiza os próprios dados; após salvar, a consulta apresenta os dados atualizados.
     \end{itemize}
 
     \item \textbf{\textit{Feature} F04}: exclusão de dados do usuário ou funcionário.
 
-    US4 Eu, como usuário ou funcionário, desejo deletar os meus dados do sistema.
+    US4 Eu, como usuário ou funcionário, desejo excluir minha conta para deixar de usar o sistema e solicitar a remoção dos meus dados conforme as regras institucionais.
 
     \begin{itemize}
-        \item Prioridade: deve ter.
+        \item Prioridade: Must (deve ter).
+        \item Critério de aceitação: após confirmar a exclusão, o usuário não consegue mais entrar com a conta excluída.
     \end{itemize}
     
 \end{itemize}
@@ -72,13 +76,15 @@ Sendo assim, os tópicos a seguir representam funcionalidades desenvolvidas usan
     US5 Eu, como usuário, desejo registrar diariamente minha avaliação do meu estado em cada seção do bem-estar, inclusive quando estiver sem conexão, para que a resposta seja enviada quando a conexão retornar.
 
     \begin{itemize}
-        \item Prioridade: deve ter.
+        \item Prioridade: Must (deve ter).
+        \item Critério de aceitação: o usuário registra uma avaliação por seção, mesmo sem conexão; a resposta fica salva no dispositivo e é enviada uma única vez quando a conexão retornar.
     \end{itemize}
     
     US6 Eu, como funcionário, desejo visualizar os dados registrados pelos usuários.
 
     \begin{itemize}
-        \item Prioridade: deve ter.
+        \item Prioridade: Must (deve ter).
+        \item Critério de aceitação: o funcionário consulta as respostas dos estudantes da própria instituição, sem visualizar dados de outras instituições.
     \end{itemize}
     
     \item \textbf{\textit{Feature} F06}: visualização de dados do formulário.
@@ -86,7 +92,8 @@ Sendo assim, os tópicos a seguir representam funcionalidades desenvolvidas usan
     US7 Eu, como usuário, desejo visualizar meus formulários respondidos a qualquer momento.
 
     \begin{itemize}
-        \item Prioridade: deveria ter.
+        \item Prioridade: Should (deveria ter).
+        \item Critério de aceitação: o usuário consulta suas respostas anteriores e consegue abrir cada resposta sem acessar respostas de outras contas.
     \end{itemize}
     
     \item \textbf{\textit{Feature} F07}: estatísticas de formulários respondidos.
@@ -94,7 +101,14 @@ Sendo assim, os tópicos a seguir representam funcionalidades desenvolvidas usan
     US8 Eu, como usuário, desejo visualizar as estatísticas dos formulários respondidos em forma de gráfico a qualquer momento.
 
     \begin{itemize}
-        \item Prioridade: deveria ter.
+        \item Prioridade: Should (deveria ter).
+        \item Critério de aceitação: o usuário visualiza em gráficos as estatísticas calculadas a partir de suas respostas.
+    \end{itemize}
+
+    US24 Eu, como funcionário, desejo exportar respostas em CSV para analisar os dados fora da plataforma.
+    \begin{itemize}
+        \item Prioridade: Could (poderia ter).
+        \item Critério de aceitação: o funcionário exporta as respostas da própria instituição em um arquivo CSV que pode ser aberto em uma ferramenta de planilhas.
     \end{itemize}
     
     \item \textbf{\textit{Feature} F08}: gerenciamento de formulários.
@@ -102,13 +116,15 @@ Sendo assim, os tópicos a seguir representam funcionalidades desenvolvidas usan
     US9 Eu, como funcionário, desejo criar formulários personalizados.
 
     \begin{itemize}
-        \item Prioridade: poderia ter.
+        \item Prioridade: Could (poderia ter).
+        \item Critério de aceitação: o funcionário cria um formulário personalizado com perguntas e o disponibiliza aos estudantes da instituição.
     \end{itemize}
 
     US10 Eu, como funcionário, desejo editar formulários à medida que analiso as perguntas.
 
     \begin{itemize}
-        \item Prioridade: deveria ter.
+        \item Prioridade: Should (deveria ter).
+        \item Critério de aceitação: o funcionário edita um formulário existente e, após salvar, o formulário apresenta as perguntas atualizadas.
     \end{itemize}
 
     \item \textbf{\textit{Feature} F09}: bloco de anotações.
@@ -116,7 +132,8 @@ Sendo assim, os tópicos a seguir representam funcionalidades desenvolvidas usan
     US11 Eu, como usuário, desejo adicionar anotações livres para os formulários respondidos.
 
     \begin{itemize}
-        \item Prioridade: poderia ter.
+        \item Prioridade: Could (poderia ter).
+        \item Critério de aceitação: o usuário adiciona uma anotação a uma resposta e consegue consultá-la junto dessa resposta.
     \end{itemize}
 
 \end{itemize}
@@ -128,34 +145,38 @@ Sendo assim, os tópicos a seguir representam funcionalidades desenvolvidas usan
 \begin{itemize}
     \item \textbf{\textit{Feature} F10}: geração de notificações.
 
-    US12 Eu, como usuário, gostaria de receber notificações para preenchimento dos formulários diários.
+    US12 Eu, como usuário, gostaria de receber lembretes de preenchimento diário para não esquecer de registrar minha avaliação.
 
     \begin{itemize}
-        \item Prioridade: poderia ter.
+        \item Prioridade: Could (poderia ter).
+        \item Critério de aceitação: o usuário recebe um lembrete diário para preencher o formulário.
     \end{itemize}
     
     \item \textbf{\textit{Feature} F11}: troca de senha.
 
-    US13 Eu, como usuário, desejo receber a confirmação de troca de senha por e-mail.
+    US13 Eu, como usuário, desejo receber a confirmação da troca de senha por e-mail para saber que a alteração foi concluída.
 
     \begin{itemize}
-        \item Prioridade: deveria ter.
+        \item Prioridade: Should (deveria ter).
+        \item Critério de aceitação: após solicitar a troca ou recuperação de senha, o usuário recebe por e-mail a confirmação ou o link necessário para concluir a operação.
     \end{itemize}
     
     \item \textbf{\textit{Feature} F12}: gerenciamento de avisos.
 
-    US14 Eu, como usuário, gostaria de receber avisos sobre o \textit{status} do sistema por e-mail.
+    US14 Eu, como funcionário, gostaria de enviar avisos sobre o \textit{status} do sistema por e-mail para manter os usuários informados.
     
     \begin{itemize}
-        \item Prioridade: poderia ter.
+        \item Prioridade: Could (poderia ter).
+        \item Critério de aceitação: o funcionário envia um aviso por e-mail e os usuários selecionados recebem o conteúdo informado.
     \end{itemize}
     
     \item \textbf{\textit{Feature} F13}: avisos de eventos.
 
-    US15 Eu, como usuário, gostaria de receber avisos sobre possíveis eventos dentro do calendário do sistema.
+    US15 Eu, como usuário, gostaria de receber avisos sobre eventos do calendário para acompanhar atividades relevantes.
     
     \begin{itemize}
-        \item Prioridade: poderia ter.
+        \item Prioridade: Could (poderia ter).
+        \item Critério de aceitação: quando um evento é publicado, o usuário recebe um aviso com as informações do evento.
     \end{itemize}
 \end{itemize}
 
@@ -166,30 +187,34 @@ Sendo assim, os tópicos a seguir representam funcionalidades desenvolvidas usan
 \begin{itemize}
     \item \textbf{\textit{Feature} F14}: gerenciar evento.
 
-    US16 Eu, como funcionário, desejo ser capaz de registrar eventos no calendário do sistema.
+    US16 Eu, como funcionário, desejo registrar eventos no calendário para divulgar atividades da instituição.
 
     \begin{itemize}
-        \item Prioridade: deveria ter.
+        \item Prioridade: Should (deveria ter).
+        \item Critério de aceitação: o funcionário registra um evento com suas informações e ele aparece no calendário.
     \end{itemize}
     
-    US17 Eu, como funcionário, desejo ser capaz de editar informações de eventos no calendário do sistema.
+    US17 Eu, como funcionário, desejo editar eventos do calendário para corrigir informações divulgadas.
 
     \begin{itemize}
-        \item Prioridade: deveria ter.
+        \item Prioridade: Should (deveria ter).
+        \item Critério de aceitação: o funcionário edita um evento e o calendário passa a apresentar as informações atualizadas.
     \end{itemize}
     
-    US18 Eu, como funcionário, desejo ser capaz de excluir eventos do calendário do sistema.
+    US18 Eu, como funcionário, desejo excluir eventos do calendário para remover atividades canceladas ou incorretas.
 
     \begin{itemize}
-        \item Prioridade: deveria ter.
+        \item Prioridade: Should (deveria ter).
+        \item Critério de aceitação: após a exclusão pelo funcionário, o evento deixa de aparecer no calendário.
     \end{itemize}
     
     \item \textbf{\textit{Feature} F15}: visualizar evento.
 
-    US19 Eu, como usuário, desejo visualizar eventos no calendário do sistema.
+    US19 Eu, como usuário, desejo visualizar eventos no calendário para conhecer atividades disponíveis.
 
     \begin{itemize}
-        \item Prioridade: deveria ter.
+        \item Prioridade: Should (deveria ter).
+        \item Critério de aceitação: o usuário visualiza os eventos disponíveis no calendário e seus detalhes.
     \end{itemize}
 
 \end{itemize}
@@ -201,103 +226,106 @@ Sendo assim, os tópicos a seguir representam funcionalidades desenvolvidas usan
 \begin{itemize}
     \item \textbf{\textit{Feature} F16}: gerenciar \textit{feed}.
 
-    US20 Eu, como funcionário, desejo ser capaz de registrar publicações no \textit{feed} de cada seção do bem-estar.
+    US20 Eu, como funcionário, desejo publicar conteúdo no \textit{feed} de cada seção para compartilhar orientações de bem-estar.
 
     \begin{itemize}
-        \item Prioridade: deveria ter.
+        \item Prioridade: Should (deveria ter).
+        \item Critério de aceitação: o funcionário publica um conteúdo em uma seção e ele aparece no \textit{feed} correspondente.
     \end{itemize}
 
-    US21 Eu, como funcionário, desejo ser capaz de editar publicações no \textit{feed} de cada seção do bem-estar.
+    US21 Eu, como funcionário, desejo editar publicações no \textit{feed} para corrigir ou atualizar o conteúdo compartilhado.
 
     \begin{itemize}
-        \item Prioridade: deveria ter.
+        \item Prioridade: Should (deveria ter).
+        \item Critério de aceitação: o funcionário edita uma publicação e o \textit{feed} passa a apresentar o conteúdo atualizado.
     \end{itemize}
 
-    US22 Eu, como funcionário, desejo ser capaz de excluir publicações no \textit{feed} de cada seção do bem-estar.
+    US22 Eu, como funcionário, desejo excluir publicações do \textit{feed} para retirar conteúdo desatualizado.
 
     \begin{itemize}
-        \item Prioridade: deveria ter.
+        \item Prioridade: Should (deveria ter).
+        \item Critério de aceitação: após a exclusão pelo funcionário, a publicação deixa de aparecer no \textit{feed}.
     \end{itemize}
 
     \item \textbf{\textit{Feature} F17}: visualizar o \textit{feed}.
 
-    US23 Eu, como usuário, desejo ser capaz de visualizar o \textit{feed} para cada seção do bem-estar.
+    US23 Eu, como usuário, desejo visualizar o \textit{feed} de cada seção para consultar conteúdos relacionados ao bem-estar.
     
     \begin{itemize}
-        \item Prioridade: deveria ter.
+        \item Prioridade: Should (deveria ter).
+        \item Critério de aceitação: o usuário visualiza as publicações organizadas por seção do bem-estar.
     \end{itemize}
 
 \end{itemize}
 
-Sendo assim, com base nos requisitos elicitados pelo \textit{Lean Inception} com Personas e \textit{Brainstorming} de Funcionalidades, juntamente com os requisitos elicitados pelas Histórias de Usuário, priorizados por Revisão de Funcionalidades e MoSCoW, logo o Quadro~\ref{quadro:requisitosfunc} representa os requisitos funcionais para o projeto proposto.
+As prioridades das histórias seguem o método MoSCoW. O Quadro~\ref{quadro:requisitosfunc} apresenta os requisitos funcionais e suas prioridades.
 
 
 \begin{center}
 \quadroLongtable
-\begin{longtable}{|>{\raggedright\arraybackslash}p{2cm}|p{13cm}|}
-\caption{Requisitos funcionais}\label{quadro:requisitosfunc} \\
+\begin{longtable}{|>{\raggedright\arraybackslash}p{1.5cm}|p{10.5cm}|>{\centering\arraybackslash}p{2.5cm}|}
+\caption{Requisitos funcionais e prioridade}\label{quadro:requisitosfunc} \\
 \hline
-\textbf{ID} & \textbf{Descrição} \\
+\textbf{ID} & \textbf{Descrição} & \textbf{Prioridade} \\
 \hline
 \endfirsthead
 
 \hline
-\textbf{ID} & \textbf{Descrição} \\
+\textbf{ID} & \textbf{Descrição} & \textbf{Prioridade} \\
 \hline
 \endhead
 
-        FUNC01 & Cadastro de usuário no sistema. \\
+        FUNC01 & Cadastro de usuário no sistema. & Must \\
         \hline
-        FUNC02 & Cadastro de funcionário no sistema. \\
+        FUNC02 & Cadastro de funcionário no sistema. & Must \\
         \hline
-        FUNC03 & Edição dos dados cadastrais de usuários e funcionários. \\
+        FUNC03 & Edição dos dados cadastrais de usuários e funcionários. & Must \\
         \hline
-        FUNC04 & Exclusão dos dados de usuários e funcionários. \\
+        FUNC04 & Exclusão dos dados de usuários e funcionários. & Must \\
         \hline
-        FUNC05 & Registro diário de formulários pelos usuários. \\
+        FUNC05 & Registro diário de formulários pelos usuários, inclusive offline com sincronização posterior. & Must \\
         \hline
-        FUNC06 & Visualização de dados registrados por usuários (funcionário). \\
+        FUNC06 & Visualização de dados registrados por usuários (funcionário). & Must \\
         \hline
-        FUNC07 & Visualização dos formulários respondidos (usuário). \\
+        FUNC07 & Visualização dos formulários respondidos (usuário). & Should \\
         \hline
-        FUNC08 & Geração de estatísticas dos formulários respondidos. \\
+        FUNC08 & Geração de estatísticas dos formulários respondidos. & Should \\
         \hline
-        FUNC09 & Criação e edição de formulários personalizados (funcionário). \\
+        FUNC09 & Criação e edição de formulários personalizados (funcionário). & Could/Should \\
         \hline
-        FUNC10 & Inclusão de anotações livres associadas aos formulários. \\
+        FUNC10 & Inclusão de anotações livres associadas aos formulários. & Could \\
         \hline
-        FUNC11 & Envio de notificações para preenchimento dos formulários. \\
+        FUNC11 & Envio de notificações para preenchimento dos formulários. & Could \\
         \hline
-        FUNC12 & Confirmação de troca de senha via e-mail. \\
+        FUNC12 & Confirmação de troca de senha via e-mail. & Should \\
         \hline
-        FUNC13 & Envio de avisos sobre o \textit{status} do sistema por e-mail. \\
+        FUNC13 & Envio de avisos sobre o \textit{status} do sistema por e-mail. & Could \\
         \hline
-        FUNC14 & Envio de avisos sobre eventos no calendário do sistema. \\
+        FUNC14 & Envio de avisos sobre eventos no calendário do sistema. & Could \\
         \hline
-        FUNC15 & Registro de eventos no calendário (funcionário). \\
+        FUNC15 & Registro de eventos no calendário (funcionário). & Should \\
         \hline
-        FUNC16 & Edição e exclusão de eventos do calendário (funcionário). \\
+        FUNC16 & Edição e exclusão de eventos do calendário (funcionário). & Should \\
         \hline
-        FUNC17 & Visualização dos eventos no calendário (usuário). \\
+        FUNC17 & Visualização dos eventos no calendário (usuário). & Should \\
         \hline
-        FUNC18 & Registro de publicações no \textit{feed} por seção do bem-estar. \\
+        FUNC18 & Registro de publicações no \textit{feed} por seção do bem-estar. & Should \\
         \hline
-        FUNC19 & Edição e exclusão de publicações no \textit{feed} (funcionário). \\
+        FUNC19 & Edição e exclusão de publicações no \textit{feed} (funcionário). & Should \\
         \hline
-        FUNC20 & Visualização do \textit{feed} por seção do bem-estar (usuário). \\
+        FUNC20 & Visualização do \textit{feed} por seção do bem-estar (usuário). & Should \\
         \hline
-        FUNC21 & Exportação dos dados dos formulários via CSV. \\
+        FUNC21 & Exportação dos dados dos formulários via CSV. & Could \\
         \hline
-        FUNC22 & \textit{Login} com Google (OAuth 2.0). \\
+        FUNC22 & \textit{Login} com Google (OAuth 2.0). & Could \\
         \hline
-        FUNC23 & Geração de análises e estatísticas institucionais. \\
+        FUNC23 & Geração de análises e estatísticas institucionais. & Could \\
         \hline
         
-\multicolumn{2}{c}{\small Fonte: autoria própria.} \\
+\multicolumn{3}{c}{\small Fonte: autoria própria.} \\
 \end{longtable}
 \fechaQuadroLongtable
 \end{center}
-
 
 %--------------------------------------------------------------------------
 
@@ -331,53 +359,57 @@ Além disso, existe uma extensão conhecida como \textbf{FURPS+}, onde é implem
 Sendo assim, a partir das especificações de requisitos não funcionais propostas por \citeonline{sommerville_2011} e necessidades do sistema, é possível identificar os seguintes requisitos não funcionais para o projeto proposto:
 
 \renewcommand{\arraystretch}{1.5}
-\begin{quadro}[H]
-    \centering
+\begin{center}
+\quadroLongtable
+\begin{longtable}{|>{\raggedright\arraybackslash}p{1.7cm}|p{12.3cm}|}
     \caption{Requisitos não funcionais classificados pelo FURPS+.}
-    \label{quadro:requisitosnaofunc}
+    \label{quadro:requisitosnaofunc} \\
+    \hline
+    \textbf{ID} & \textbf{Descrição} \\
+    \hline
+    \endfirsthead
 
-    \begin{tabularx}{\textwidth}{|c|X|}
+    \hline
+    \textbf{ID} & \textbf{Descrição} \\
+    \hline
+    \endhead
+        USAB01 & Idiomas suportados nesta versão: português brasileiro. A interface multilíngue não foi implementada nem verificada. \\
         \hline
-        \textbf{ID} & \textbf{Descrição} \\
+        USAB02 & Meta proposta: em teste com carga definida e ambiente documentado, ao menos 95\% das ações comuns devem apresentar resposta visual inicial em até 200 ms; esta meta ainda não foi medida. \\
         \hline
-        USAB01 & O sistema deve oferecer suporte a vários idiomas.  \\
+        USAB03 & Critério proposto: em teste de usabilidade, ao menos 80\% dos participantes devem concluir as tarefas definidas sem ajuda; o teste não foi realizado. \\
         \hline
-        USAB02 & O sistema deve responder imediatamente às ações do usuário, mesmo com carregamentos. \\
+        USAB04 & Ações de envio, salvamento e erro devem apresentar indicação visual de estado; verificação manual descrita na Seção~\ref{subsec:testes-usuarios}. \\
         \hline
-        USAB03 & O sistema deve seguir um padrão simples para facilitar o aprendizado. \\
-        \hline
-        USAB04 & As interações devem ter \textit{feedback} visual ou sonoro para orientar o usuário. \\
-        \hline
-        USAB05 & O sistema deve mostrar mensagens claras em caso de erro, sem atrapalhar o uso. \\
-        \hline
-        CONF01 & O usuário pode alterar seus dados pessoais. \\
+        USAB05 & Erros de validação devem ser apresentados junto ao campo ou ação correspondente, preservando os dados já informados; verificação manual descrita na Seção~\ref{subsec:testes-usuarios}. \\
         \hline
         CONF02 & O sistema deve seguir a Lei Geral de Proteção de Dados (LGPD). \\
         \hline
-        CONF03 & O sistema deve funcionar 24 horas por dia, 7 dias por semana. \\
+        CONF03 & Meta de disponibilidade proposta: 99\% mensal, excluídas janelas de manutenção anunciadas. A disponibilidade não foi monitorada por período suficiente para verificação. \\
         \hline
-        CONF04 & Deve existir um plano de \textit{backup} para recuperação em caso de falhas. \\
+        CONF04 & A implantação deve documentar frequência, retenção e procedimento de restauração de cópias de segurança; este trabalho não apresenta plano nem ensaio de restauração. \\
         \hline
-        CONF05 & A PWA deve disponibilizar, sem conexão, os recursos armazenados em \textit{cache} e permitir o registro local das respostas pendentes até a sincronização. \\
+        CONF05 & A PWA deve disponibilizar, sem conexão, os recursos armazenados em \textit{cache} e permitir o registro local das respostas pendentes até a sincronização; a documentação não apresenta ensaio que comprove esse comportamento. \\
         \hline
-        PERF01 & O sistema deve suportar acessos simultâneos de diferentes usuários. \\
+        PERF01 & A capacidade concorrente deve ser informada como resultado de teste de carga com ambiente, duração e perfil de requisições documentados; não há resultado de teste neste trabalho. \\
         \hline
-        PERF02 & O sistema deve realizar autenticação no tempo médio de 10 segundos. \\
+        PERF02 & Sob o perfil de carga documentado, ao menos 95\% das autenticações válidas devem concluir em até 2 s; não verificado. \\
         \hline
-        PERF03 & O tempo de resposta deve ser inferior a 2 segundos. \\
+        PERF03 & Sob o perfil de carga documentado, ao menos 95\% das requisições de leitura comuns devem responder em até 2 s; não verificado. \\
         \hline
-        PERF04 & O sistema deve aguentar um aumento de 20\% no número de usuários. \\
+        PERF04 & Após estabelecer a carga de referência, repetir o teste com 20\% mais usuários simultâneos e verificar PERF03; não verificado porque a carga de referência não foi estabelecida. \\
         \hline
-        SUPO01 & O sistema deve ser acessível nos principais navegadores (Chrome, Safari, Firefox e Edge) e instalável em Android e iOS, com interface semelhante. \\
+        SUPO01 & Critério: verificar acesso nos navegadores Chrome, Safari, Firefox e Edge e instalação em Android e iOS. A cobertura desses ambientes não foi demonstrada neste trabalho. \\
         \hline
-        SUPO02 & A interface do sistema deve ser responsiva e adaptar-se a diferentes tamanhos de tela. \\
+        SUPO02 & A interface deve adaptar-se a diferentes tamanhos de tela; verificação manual em tamanhos distintos descrita na Seção~\ref{subsec:testes-usuarios}. \\
         \hline
-        SUPO03 & O sistema deve seguir padrões de segurança reconhecidos, como ISO 27001. \\
+        SUPO03 & Requisito do produto: controles de acesso e proteção de dados devem ser documentados e verificados por análise de código e testes de segurança. A ISO/IEC 27001 certifica um sistema de gestão organizacional, não o software; a verificação de segurança realizada é descrita na Seção~\ref{subsec:testes-impl}. \\
         \hline
         PLUS01 & O sistema deve oferecer suporte \textit{online}, dicas e manual acessível. \\
         \hline
-    \end{tabularx}
+    \multicolumn{2}{c}{\small Fonte: autoria própria.} \\
+\end{longtable}
+\fechaQuadroLongtable
+\end{center}
 
-    \vspace{0.5em}
-    \small Fonte: autoria própria.
-\end{quadro}
+Os valores de desempenho e disponibilidade apresentados constituem metas para orientar o desenvolvimento. Não integra o escopo de validação deste trabalho a verificação do funcionamento offline, do desempenho sob carga concorrente, da disponibilidade contínua, da restauração de cópias de segurança, do suporte a múltiplos idiomas ou da compatibilidade sistemática entre navegadores e dispositivos. Do mesmo modo, os requisitos de usabilidade e de segurança são adotados como referências de boas práticas, de modo que seu atendimento integral não constitui, por si só, critério para determinar se o software é funcional.
