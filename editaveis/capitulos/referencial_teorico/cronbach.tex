@@ -1,14 +1,14 @@
 
 
-O Alpha de Cronbach, proposto por \citeonline{cronbach_1951}, é um coeficiente de consistência interna que indica o quanto os itens de um instrumento estão correlacionados entre si e, portanto, medem de forma coerente um mesmo construto. Ele é calculado pela Equação~\ref{eq:cronbach}:
+O Alfa de Cronbach, proposto por \citeonline{cronbach_1951}, é um coeficiente de consistência interna que estima em que medida os itens de um instrumento variam conjuntamente quando combinados em um escore. Para $k$ itens, é calculado pela Equação~\ref{eq:cronbach}:
 
 \begin{equation}
-    \alpha = \frac{N}{N-1}\left(1 - \frac{\sum_{i=1}^{N}\sigma^{2}_{Y_i}}{\sigma^{2}_{X}}\right)
+    \alpha = \frac{k}{k-1}\left(1 - \frac{\sum_{i=1}^{k}\sigma^{2}_{Y_i}}{\sigma^{2}_{X}}\right)
     \label{eq:cronbach}
 \end{equation}
 
-Além de indicar a confiabilidade dos dados coletados, o Alpha de Cronbach também permite verificar a concordância entre as perguntas. Isso é útil para avaliar se o conjunto de questões está bem estruturado e se mede de forma coerente o mesmo conceito \cite{cronbach_1951}.
+em que $k$ é o número de itens, $\sigma^{2}_{Y_i}$ é a variância do item $i$ e $\sigma^{2}_{X}$ é a variância do escore total. O coeficiente estima a consistência interna; não demonstra, por si só, que os itens medem um único construto. Um valor elevado pode decorrer de muitos itens ou de itens redundantes, e um valor baixo pode refletir heterogeneidade do conjunto, não necessariamente baixa qualidade do instrumento, conforme discutem \cite{cortina_1993,sijtsma_2009}. Por isso, a estrutura dimensional deve ser examinada previamente por análise fatorial (Subseção~\ref{sec:afe}), e o alfa deve ser calculado sobre os itens que compõem um mesmo fator.
 
-O coeficiente é interpretado no intervalo de 0 a 1, quanto mais próximo de 1, maior a consistência entre os itens. Valores iguais ou superiores a 0,7 são geralmente considerados aceitáveis, e valores entre 0,6 e 0,7 são tolerados em pesquisas exploratórias \cite{cronbach_1951}.
+Na prática, o coeficiente costuma variar entre 0 e 1. Valores a partir de 0,70 são frequentemente tomados como adequados em pesquisas iniciais, enquanto valores entre 0,60 e 0,70 podem ser aceitos em estudos exploratórios, conforme \cite{nunnally_bernstein_1994,hair_2019}. Como se trata de uma estimativa obtida de uma amostra, recomenda-se apresentá-la acompanhada de intervalo de confiança.
 
-No Seed, o coeficiente é usado para verificar se o questionário aplicado à comunidade acadêmica produz dados confiáveis para subsidiar o levantamento de requisitos e os formulários de bem-estar e as análises institucionais. Seu resultado indica se as perguntas precisam ser revisadas antes de embasar decisões da IES.
+No Seed, o coeficiente é usado para avaliar a consistência interna dos itens do questionário exploratório (Subseção~\ref{subsec:questionario}). Esse indicador não equivale à validação do instrumento, que exigiria amostra maior e outras evidências de validade.
