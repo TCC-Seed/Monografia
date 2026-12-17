@@ -82,6 +82,18 @@ No \textit{frontend}, as histórias US1 e US2 foram implementadas no fluxo de ca
     \label{fig:telas-cadastro}
 \end{figure}
 
+As histórias US3 e US4 foram implementadas nas telas da conta, apresentadas na Figura~\ref{fig:telas-conta}. Na tela de dados pessoais, mostrada na Figura~\ref{fig:telas-conta}(a), o usuário consulta e altera os próprios dados, que são enviados por meio de \textit{PATCH} para \texttt{/estudante} ou \texttt{/funcionario}, conforme o perfil. A IES é apenas exibida, sem possibilidade de alteração. A exclusão de conta, mostrada na Figura~\ref{fig:telas-conta}(b), exige a senha atual e é enviada por meio de \textit{DELETE}. Quando o funcionário é o único vinculado à IES, o Seed avisa que a instituição também será apagada e solicita que o nome dela seja digitado para confirmar a operação.
+
+\begin{figure}[H]
+    \centering
+    \caption{Telas de dados pessoais e de exclusão de conta}
+    \includegraphics[width=0.53\textwidth]{figuras/telas/telas-conta.png}
+    \par
+    Fonte: autoria própria.
+    \par
+    \label{fig:telas-conta}
+\end{figure}
+
 \subsection{Épico 2 -- Gerenciamento de Formulários}
 \label{subsec:epico2}
 
