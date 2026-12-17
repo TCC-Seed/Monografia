@@ -1,3 +1,5 @@
+\raggedbottom % só nesta seção: a página termina onde o conteúdo termina, sem esticar espaços
+
 Esta seção retoma os cinco épicos definidos na Seção~\ref{sec:requisitos} e relaciona suas funcionalidades às histórias de usuário especificadas no Capítulo~\ref{cap:metodologia}. Para cada épico, são apresentados as regras de negócio e os \textit{endpoints} implementados no \textit{backend}, seguidos das principais telas do \textit{frontend} que os utilizam. As telas foram desenvolvidas com base no protótipo apresentado no Apêndice~\ref{apendice:prototipo} e as capturas correspondem à versão em produção, disponível no endereço \url{https://www.seeds.software/}.
 
 \subsection{Épico 1 -- Gerenciamento de Registro do Usuário}
@@ -30,8 +32,6 @@ O Quadro~\ref{quadro:endpoints-autenticacao} relaciona as histórias de usuário
 \endhead
 \hline
 \endfoot
-\hline
-\multicolumn{4}{c}{\small Fonte: autoria própria.}\\
 \endlastfoot
 US1 & \textit{POST} & \texttt{/auth/\allowbreak cadastro/\allowbreak estudante} & Cadastrar estudante. \\
 \hline
@@ -53,8 +53,9 @@ US3 & \textit{PATCH} & \texttt{/funcionario} & Editar os próprios dados de func
 \hline
 US4 & \textit{DELETE} & \texttt{/estudante} & Excluir a própria conta de estudante. \\
 \hline
-US4 & \textit{DELETE} & \texttt{/funcionario} & Excluir a própria conta de funcionário. \\
-\hline
+US4 & \textit{DELETE} & \texttt{/funcionario} & Excluir a própria conta de funcionário. \\*
+\noalign{\nobreak\hrule height \arrayrulewidth\nobreak} % mantém a fonte junto da última linha
+\multicolumn{4}{c}{\small Fonte: autoria própria.}\\
 \end{longtable}
 \fechaQuadroLongtable
 
@@ -115,8 +116,6 @@ Este épico abrange o registro diário das avaliações de bem-estar, a consulta
 \endhead
 \hline
 \endfoot
-\hline
-\multicolumn{4}{c}{\small Fonte: autoria própria.}\\
 \endlastfoot
 US5 & \textit{POST} & \texttt{/estudante/\allowbreak formularios-\allowbreak base/\allowbreak respostas} & Preencher o formulário base. \\
 \hline
@@ -156,8 +155,9 @@ US10 & \textit{GET} & \texttt{/funcionario/\allowbreak formularios-\allowbreak p
 \hline
 US10 & \textit{PUT} & \texttt{/funcionario/\allowbreak formularios-\allowbreak personalizados/\allowbreak \{id\}} & Editar formulário personalizado. \\
 \hline
-US10 & \textit{DELETE} & \texttt{/funcionario/\allowbreak formularios-\allowbreak personalizados/\allowbreak \{id\}} & Excluir formulário personalizado. \\
-\hline
+US10 & \textit{DELETE} & \texttt{/funcionario/\allowbreak formularios-\allowbreak personalizados/\allowbreak \{id\}} & Excluir formulário personalizado. \\*
+\noalign{\nobreak\hrule height \arrayrulewidth\nobreak} % mantém a fonte junto da última linha
+\multicolumn{4}{c}{\small Fonte: autoria própria.}\\
 \end{longtable}
 \fechaQuadroLongtable
 
@@ -190,8 +190,6 @@ Este épico reúne as comunicações previstas nas histórias US12 a US15, como 
 \endhead
 \hline
 \endfoot
-\hline
-\multicolumn{4}{c}{\small Fonte: autoria própria.}\\
 \endlastfoot
 US13 & \textit{POST} & \texttt{/auth/\allowbreak forgot-\allowbreak password} & Solicitar recuperação de senha. \\
 \hline
@@ -201,8 +199,9 @@ US13 & \textit{PATCH} & \texttt{/estudante/\allowbreak senha} & Trocar a própri
 \hline
 US13 & \textit{PATCH} & \texttt{/funcionario/\allowbreak senha} & Trocar a própria senha de funcionário. \\
 \hline
-US14 & \textit{POST} & \texttt{/comunicados} & Enviar comunicado aos estudantes da IES do funcionário. \\
-\hline
+US14 & \textit{POST} & \texttt{/comunicados} & Enviar comunicado aos estudantes da IES do funcionário. \\*
+\noalign{\nobreak\hrule height \arrayrulewidth\nobreak} % mantém a fonte junto da última linha
+\multicolumn{4}{c}{\small Fonte: autoria própria.}\\
 \end{longtable}
 \fechaQuadroLongtable
 
@@ -239,8 +238,6 @@ Este épico compreende o gerenciamento de eventos do calendário pelo funcionár
 \endhead
 \hline
 \endfoot
-\hline
-\multicolumn{4}{c}{\small Fonte: autoria própria.}\\
 \endlastfoot
 US16 & \textit{POST} & \texttt{/eventos} & Criar evento. \\
 \hline
@@ -250,10 +247,23 @@ US18 & \textit{DELETE} & \texttt{/eventos/\allowbreak \{id\}} & Excluir evento. 
 \hline
 US19 & \textit{GET} & \texttt{/eventos} & Listar eventos para consulta. \\
 \hline
-US19 & \textit{GET} & \texttt{/eventos/\allowbreak \{id\}} & Consultar evento por identificador. \\
-\hline
+US19 & \textit{GET} & \texttt{/eventos/\allowbreak \{id\}} & Consultar evento por identificador. \\*
+\noalign{\nobreak\hrule height \arrayrulewidth\nobreak} % mantém a fonte junto da última linha
+\multicolumn{4}{c}{\small Fonte: autoria própria.}\\
 \end{longtable}
 \fechaQuadroLongtable
+
+No \textit{frontend}, as histórias US16 a US19 foram implementadas nas telas de eventos, apresentadas na Figura~\ref{fig:telas-eventos}. O funcionário cadastra um evento na tela mostrada na Figura~\ref{fig:telas-eventos}(a), informando título, data de início, as seções de bem-estar relacionadas e, opcionalmente, data de fim, horário, \textit{link} e descrição. Os dados são enviados por meio de \textit{POST} para \texttt{/eventos}. Na tela de detalhes do evento, mostrada na Figura~\ref{fig:telas-eventos}(b), o funcionário dispõe das opções de editar e excluir, que utilizam, respectivamente, \textit{PUT} e \textit{DELETE} em \texttt{/eventos/\allowbreak \{id\}}. Já o estudante consulta os eventos no calendário, conforme a Figura~\ref{fig:telas-eventos}(c), que destaca os dias com eventos, permite filtrá-los por seção e lista os eventos do dia selecionado e os próximos eventos.
+
+\begin{figure}[H]
+    \centering
+    \caption{Telas de criação, detalhes e calendário de eventos}
+    \includegraphics[width=0.8\textwidth]{figuras/telas/telas-eventos.png}
+    \par
+    Fonte: autoria própria.
+    \par
+    \label{fig:telas-eventos}
+\end{figure}
 
 \subsection{Épico 5 -- Gerenciamento do \textit{Feed}}
 \label{subsec:epico5}
@@ -276,8 +286,6 @@ Este épico prevê a publicação e a consulta de conteúdo no \textit{feed} de 
 \endhead
 \hline
 \endfoot
-\hline
-\multicolumn{4}{c}{\small Fonte: autoria própria.}\\
 \endlastfoot
 US20 & \textit{POST} & \texttt{/publicacoes} & Criar publicação. \\
 \hline
@@ -287,8 +295,9 @@ US22 & \textit{DELETE} & \texttt{/publicacoes/\allowbreak \{id\}} & Excluir publ
 \hline
 US23 & \textit{GET} & \texttt{/publicacoes} & Listar publicações para visualização do \textit{feed}. \\
 \hline
-US23 & \textit{GET} & \texttt{/publicacoes/\allowbreak \{id\}} & Consultar publicação por identificador. \\
-\hline
+US23 & \textit{GET} & \texttt{/publicacoes/\allowbreak \{id\}} & Consultar publicação por identificador. \\*
+\noalign{\nobreak\hrule height \arrayrulewidth\nobreak} % mantém a fonte junto da última linha
+\multicolumn{4}{c}{\small Fonte: autoria própria.}\\
 \end{longtable}
 \fechaQuadroLongtable
 
@@ -303,3 +312,5 @@ No \textit{frontend}, as histórias US20 a US23 foram implementadas nas telas do
     \par
     \label{fig:telas-feed}
 \end{figure}
+
+\flushbottom % volta ao padrão do restante do documento
