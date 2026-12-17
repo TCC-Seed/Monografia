@@ -1,6 +1,4 @@
-
-
-Esta seção retoma os cinco épicos definidos na Seção~\ref{sec:requisitos} e relaciona suas funcionalidades às histórias de usuário especificadas no Capítulo~\ref{cap:metodologia}. A descrição técnica concentra-se nas regras de negócio e nos \textit{endpoints} do \textit{backend}. O \textit{frontend} foi desenvolvido com base no protótipo apresentado no Apêndice~\ref{apendice:prototipo} e está disponível em produção no endereço \url{https://www.seeds.software/}.
+Esta seção retoma os cinco épicos definidos na Seção~\ref{sec:requisitos} e relaciona suas funcionalidades às histórias de usuário especificadas no Capítulo~\ref{cap:metodologia}. Para cada épico, são apresentados as regras de negócio e os \textit{endpoints} implementados no \textit{backend}, seguidos das principais telas do \textit{frontend} que os utilizam. As telas foram desenvolvidas com base no protótipo apresentado no Apêndice~\ref{apendice:prototipo} e as capturas correspondem à versão em produção, disponível no endereço \url{https://www.seeds.software/}.
 
 \subsection{Épico 1 -- Gerenciamento de Registro do Usuário}
 \label{subsec:epico1}
@@ -70,6 +68,18 @@ Além da troca de senha autenticada, foi implementado o fluxo de recuperação p
     Fonte: autoria própria.
     \par
     \label{fig:forgot-password}
+\end{figure}
+
+No \textit{frontend}, as histórias US1 e US2 foram implementadas no fluxo de cadastro apresentado na Figura~\ref{fig:telas-cadastro}. Inicialmente, o usuário indica se utilizará o Seed como estudante ou como funcionário da IES, conforme a Figura~\ref{fig:telas-cadastro}(a). Em seguida, é exibido o formulário correspondente ao perfil escolhido. O cadastro de estudante, mostrado na Figura~\ref{fig:telas-cadastro}(b), solicita nome, e-mail, matrícula, data de nascimento, país de origem e a IES à qual o estudante está vinculado, selecionada entre as instituições retornadas pela rota \texttt{/IES}. Os dados são então enviados por meio de \textit{POST} para \texttt{/auth/\allowbreak cadastro/\allowbreak estudante}. Já o cadastro de funcionário, mostrado na Figura~\ref{fig:telas-cadastro}(c), solicita nome, e-mail e formação e permite cadastrar uma nova IES ou vincular-se a uma instituição já existente no Seed, sendo enviado para \texttt{/auth/\allowbreak cadastro/\allowbreak funcionario}.
+
+\begin{figure}[H]
+    \centering
+    \caption{Fluxo de cadastro de estudante e de funcionário}
+    \includegraphics[width=0.65\textheight]{figuras/telas/telas-cadastro.png}
+    \par
+    Fonte: autoria própria.
+    \par
+    \label{fig:telas-cadastro}
 \end{figure}
 
 \subsection{Épico 2 -- Gerenciamento de Formulários}
