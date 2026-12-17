@@ -291,3 +291,15 @@ US23 & \textit{GET} & \texttt{/publicacoes/\allowbreak \{id\}} & Consultar publi
 \hline
 \end{longtable}
 \fechaQuadroLongtable
+
+No \textit{frontend}, as histórias US20 a US23 foram implementadas nas telas do \textit{feed}, apresentadas na Figura~\ref{fig:telas-feed}. O funcionário cria uma publicação na tela mostrada na Figura~\ref{fig:telas-feed}(a), informando título, descrição, as seções de bem-estar relacionadas e, opcionalmente, uma foto. Os dados são enviados por meio de \textit{POST} para \texttt{/publicacoes}, e a foto, quando informada, é enviada em seguida em uma requisição própria. No \textit{feed} do funcionário, mostrado na Figura~\ref{fig:telas-feed}(b), cada publicação apresenta as opções de editar e excluir, que utilizam, respectivamente, \textit{PUT} e \textit{DELETE} em \texttt{/publicacoes/\allowbreak \{id\}}. Já o estudante, conforme a Figura~\ref{fig:telas-feed}(c), apenas visualiza as publicações, ordenadas da mais recente para a mais antiga, e pode filtrá-las por seção.
+
+\begin{figure}[H]
+    \centering
+    \caption{Telas de criação de publicação e do \textit{feed}}
+    \includegraphics[width=0.76\textwidth]{figuras/telas/telas-feed.png}
+    \par
+    Fonte: autoria própria.
+    \par
+    \label{fig:telas-feed}
+\end{figure}
