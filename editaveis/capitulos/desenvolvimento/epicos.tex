@@ -217,6 +217,30 @@ Além das rotas de recuperação de senha, o sistema também permite que o funci
     \label{fig:comunicacao}
 \end{figure}
 
+No \textit{frontend}, as histórias US12 e US13 aparecem nas telas da Figura~\ref{fig:telas-lembrete-senha}. O lembrete diário pode ser ligado ou desligado pelo estudante no menu da conta, conforme a Figura~\ref{fig:telas-lembrete-senha}(a). A preferência é salva por meio de \textit{PATCH} para \texttt{/estudante} e vem ligada por padrão. Quando ativado, o lembrete é enviado por e-mail ao meio-dia, no horário de Brasília, apenas ao estudante que ainda não fez o registro do dia. Já a Figura~\ref{fig:telas-lembrete-senha}(b) mostra a tela de \textit{login} exibida após a redefinição de senha pelo \textit{link} recebido por e-mail, que confirma a operação e solicita a entrada com a nova senha.
+
+\begin{figure}[H]
+    \centering
+    \caption{Telas de lembrete diário e de confirmação da redefinição de senha}
+    \includegraphics[width=0.6\textwidth]{figuras/telas/telas-lembrete-senha.png}
+    \par
+    Fonte: autoria própria.
+    \par
+    \label{fig:telas-lembrete-senha}
+\end{figure}
+
+As histórias US14 e US15 aparecem nas telas da Figura~\ref{fig:telas-comunicado-evento}. Na tela de envio de comunicado, mostrada na Figura~\ref{fig:telas-comunicado-evento}(a), o funcionário informa o assunto e a mensagem, que são enviados por meio de \textit{POST} para \texttt{/comunicados}. Cada estudante da IES recebe um e-mail individual, sem acesso ao endereço dos demais. Já a Figura~\ref{fig:telas-comunicado-evento}(b) mostra o aviso de evento recebido pelo estudante. Quando um funcionário cria um evento, os demais usuários da IES recebem um e-mail com título, data, horário e descrição do evento, além de um botão de acesso ao calendário do Seed.
+
+\begin{figure}[H]
+    \centering
+    \caption{Telas de envio de comunicado e de aviso de novo evento}
+    \includegraphics[width=0.6\textwidth]{figuras/telas/telas-comunicado-evento.png}
+    \par
+    Fonte: autoria própria.
+    \par
+    \label{fig:telas-comunicado-evento}
+\end{figure}
+
 \subsection{Épico 4 -- Gerenciamento de Eventos}
 \label{subsec:epico4}
 
