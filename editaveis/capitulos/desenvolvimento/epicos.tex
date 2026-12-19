@@ -22,7 +22,7 @@ O Quadro~\ref{quadro:endpoints-autenticacao} relaciona as histórias de usuário
 \setlength{\LTright}{\fill}
 \quadroLongtable
 \begin{longtable}{|>{\centering\arraybackslash}p{1.2cm}|>{\centering\arraybackslash}p{1.7cm}|>{\raggedright\arraybackslash}p{5.7cm}|>{\raggedright\arraybackslash}p{5.2cm}|}
-\caption{\textit{Endpoints} de autenticação}\label{quadro:endpoints-autenticacao}\\
+\caption{Rotas da API para contas e autenticação.}\label{quadro:endpoints-autenticacao}\\
 \textbf{US} & \textbf{Método} & \textbf{Rota} & \textbf{Operação} \\
 \hline
 \endfirsthead
@@ -63,7 +63,7 @@ Além da troca de senha autenticada, foi implementado o fluxo de recuperação p
 
 \begin{figure}[H]
     \centering
-    \caption{E-mail de redefinição de senha}
+    \caption{Mensagem de e-mail com o link para redefinição de senha.}
     \includegraphics[width=0.65\textheight]{figuras/forgot-password.png}
     \par
     Fonte: autoria própria.
@@ -75,7 +75,7 @@ No \textit{frontend}, as histórias US1 e US2 foram implementadas no fluxo de ca
 
 \begin{figure}[H]
     \centering
-    \caption{Fluxo de cadastro de estudante e de funcionário}
+    \caption{Etapas de cadastro de estudantes e funcionários no Seed.}
     \includegraphics[width=0.8\textwidth]{figuras/telas/telas-cadastro.png}
     \par
     Fonte: autoria própria.
@@ -87,7 +87,7 @@ As histórias US3 e US4 foram implementadas nas telas da conta, apresentadas na 
 
 \begin{figure}[H]
     \centering
-    \caption{Telas de dados pessoais e de exclusão de conta}
+    \caption{Telas de consulta de dados pessoais e solicitação de exclusão da conta.}
     \includegraphics[width=0.53\textwidth]{figuras/telas/telas-conta.png}
     \par
     Fonte: autoria própria.
@@ -105,7 +105,7 @@ Este épico abrange o registro diário das avaliações de bem-estar, a consulta
 \setlength{\LTright}{\fill}
 \quadroLongtable
 \begin{longtable}{|>{\centering\arraybackslash}p{1.2cm}|>{\centering\arraybackslash}p{1.7cm}|>{\raggedright\arraybackslash}p{5.7cm}|>{\raggedright\arraybackslash}p{5.2cm}|}
-\caption{\textit{Endpoints} de formulários}\label{quadro:endpoints-formularios}\\
+\caption{Rotas da API para registro e gerenciamento de formulários e respostas.}\label{quadro:endpoints-formularios}\\
 \hline
 \textbf{US} & \textbf{Método} & \textbf{Rota} & \textbf{Operação} \\
 \hline
@@ -165,7 +165,7 @@ No \textit{frontend}, as histórias US5 e US7 foram implementadas nas telas do e
 
 \begin{figure}[H]
     \centering
-    \caption{Telas de registro diário e de formulários personalizados do estudante}
+    \caption{Telas do estudante para registro diário de bem-estar e resposta a formulários institucionais.}
     \includegraphics[width=0.8\textwidth]{figuras/telas/telas-registro-formularios.png}
     \par
     Fonte: autoria própria.
@@ -179,7 +179,7 @@ Por fim, o painel do funcionário, apresentado na Figura~\ref{fig:telas-painel},
 
 \begin{figure}[H]
     \centering
-    \caption{Telas de criação e de edição de formulário personalizado}
+    \caption{Telas de criação e edição de formulários personalizados pelo funcionário.}
     \includegraphics[width=0.55\textwidth]{figuras/telas/telas-gerenciar-formularios.png}
     \par
     Fonte: autoria própria.
@@ -189,7 +189,7 @@ Por fim, o painel do funcionário, apresentado na Figura~\ref{fig:telas-painel},
 
 \begin{figure}[H]
     \centering
-    \caption{Telas do painel do funcionário}
+    \caption{Painel do funcionário com indicadores de bem-estar e anotações dos estudantes.}
     \includegraphics[width=0.55\textwidth]{figuras/telas/telas-painel.png}
     \par
     Fonte: autoria própria.
@@ -215,7 +215,7 @@ Este épico reúne as comunicações previstas nas histórias US12 a US15, como 
 \setlength{\LTright}{\fill}
 \quadroLongtable
 \begin{longtable}{|>{\centering\arraybackslash}p{1.2cm}|>{\centering\arraybackslash}p{1.7cm}|>{\raggedright\arraybackslash}p{5.7cm}|>{\raggedright\arraybackslash}p{5.2cm}|}
-\caption{Rotas relacionadas à comunicação}\label{quadro:gatilhos-comunicacao}\\
+\caption{Rotas e operações para envio de comunicados e credenciais.}\label{quadro:gatilhos-comunicacao}\\
 \hline
 \textbf{US} & \textbf{Método} & \textbf{Rota} & \textbf{Operação} \\
 \hline
@@ -245,7 +245,7 @@ Além das rotas de recuperação de senha, o sistema também permite que o funci
 
 \begin{figure}[H]
     \centering
-    \caption{E-mail de notificação}
+    \caption{Exemplo de e-mail de comunicado enviado aos estudantes da instituição.}
     \includegraphics[width=0.65\textheight]{figuras/comunicacao.png}
     \par
     Fonte: autoria própria.
@@ -257,7 +257,7 @@ No \textit{frontend}, as histórias US12 e US13 aparecem nas telas da Figura~\re
 
 \begin{figure}[H]
     \centering
-    \caption{Telas de lembrete diário e de confirmação da redefinição de senha}
+    \caption{Telas de configuração do lembrete diário e de acesso após redefinição de senha.}
     \includegraphics[width=0.6\textwidth]{figuras/telas/telas-lembrete-senha.png}
     \par
     Fonte: autoria própria.
@@ -269,7 +269,7 @@ As histórias US14 e US15 aparecem nas telas da Figura~\ref{fig:telas-comunicado
 
 \begin{figure}[H]
     \centering
-    \caption{Telas de envio de comunicado e de aviso de novo evento}
+    \caption{Telas de envio de comunicado institucional e aviso de novo evento.}
     \includegraphics[width=0.6\textwidth]{figuras/telas/telas-comunicado-evento.png}
     \par
     Fonte: autoria própria.
@@ -287,7 +287,7 @@ Este épico compreende o gerenciamento de eventos do calendário pelo funcionár
 \setlength{\LTright}{\fill}
 \quadroLongtable
 \begin{longtable}{|>{\centering\arraybackslash}p{1.2cm}|>{\centering\arraybackslash}p{1.7cm}|>{\raggedright\arraybackslash}p{5.7cm}|>{\raggedright\arraybackslash}p{5.2cm}|}
-\caption{\textit{Endpoints} de eventos}\label{quadro:endpoints-eventos}\\
+\caption{Rotas da API para criação e consulta de eventos.}\label{quadro:endpoints-eventos}\\
 \hline
 \textbf{US} & \textbf{Método} & \textbf{Rota} & \textbf{Operação} \\
 \hline
@@ -317,7 +317,7 @@ No \textit{frontend}, as histórias US16 a US19 foram implementadas nas telas de
 
 \begin{figure}[H]
     \centering
-    \caption{Telas de criação, detalhes e calendário de eventos}
+    \caption{Telas de gerenciamento de eventos pelo funcionário e consulta no calendário do estudante.}
     \includegraphics[width=0.8\textwidth]{figuras/telas/telas-eventos.png}
     \par
     Fonte: autoria própria.
@@ -335,7 +335,7 @@ Este épico prevê a publicação e a consulta de conteúdo no \textit{feed} de 
 \setlength{\LTright}{\fill}
 \quadroLongtable
 \begin{longtable}{|>{\centering\arraybackslash}p{1.2cm}|>{\centering\arraybackslash}p{1.7cm}|>{\raggedright\arraybackslash}p{5.7cm}|>{\raggedright\arraybackslash}p{5.2cm}|}
-\caption{\textit{Endpoints} do \textit{feed}}\label{quadro:endpoints-feed}\\
+\caption{Rotas da API para criação e gerenciamento de publicações no \textit{feed}.}\label{quadro:endpoints-feed}\\
 \hline
 \textbf{US} & \textbf{Método} & \textbf{Rota} & \textbf{Operação} \\
 \hline
@@ -365,7 +365,7 @@ No \textit{frontend}, as histórias US20 a US23 foram implementadas nas telas do
 
 \begin{figure}[H]
     \centering
-    \caption{Telas de criação de publicação e do \textit{feed}}
+    \caption{Telas de criação e gerenciamento de publicações no \textit{feed} institucional.}
     \includegraphics[width=0.76\textwidth]{figuras/telas/telas-feed.png}
     \par
     Fonte: autoria própria.
