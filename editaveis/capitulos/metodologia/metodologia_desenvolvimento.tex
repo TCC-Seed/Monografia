@@ -108,5 +108,89 @@ Ao final da metodologia, é elaborado o Canvas MVP, que consolida as principais 
 
 As abordagens adotadas atuaram em níveis complementares. Primeiro, a \textit{Lean Inception} apoiou a definição do produto e a priorização do MVP. Em seguida, as funcionalidades priorizadas orientaram a organização do trabalho em sprints, enquanto as reuniões diárias e o quadro Kanban apoiaram a comunicação e o acompanhamento das tarefas. Durante a implementação, programação em pares, TDD e refatoração foram as práticas de engenharia selecionadas de XP. Além disso, o SDD com apoio de IA orientou o processo de implementação e está descrito na Seção~\ref{sec:dev-ia}. Assim, a Lean Inception atuou na concepção do produto e na definição do escopo prioritário, enquanto Scrum e Kanban apoiaram a condução do trabalho a partir desse escopo.
 
-% O questionário foi retirado desta seção por ser instrumento da metodologia
-% de pesquisa. Realocar seu conteúdo e preservar referências e figuras.
+
+\subsection{Questionário}
+\label{subsec:questionario}
+
+O questionário é uma ferramenta eficiente para a obtenção de dados quantitativos e qualitativos de um público-alvo extenso \cite{vazquez2016engenharia}. Com o intuito de complementar o escopo do produto com base na perspectiva dos possíveis usuários, foi elaborado pelos autores o questionário apresentado no Apêndice~\ref{apendice:questionario}. Os itens de autoavaliação foram selecionados para contemplar diferentes aspectos de saúde e autocuidado considerados pertinentes ao escopo do Seed; sua fundamentação específica requer confirmação. O formulário aplicado está disponível em \url{https://forms.cloud.microsoft/r/uEDqVFwRvb}. Ele foi aplicado pelo Microsoft Forms entre 12 e 24 de julho de 2025, com respostas anônimas. Antes das perguntas, o formulário apresentava informações sobre os objetivos da pesquisa, a participação voluntária, o anonimato, a confidencialidade e o direito de retirar o consentimento. O texto informava que, ao avançar no formulário, a pessoa declarava ter lido as informações e aceitava participar voluntariamente. Assim, o aceite era solicitado antes do início das perguntas.
+
+A primeira pergunta, vista na Figura~\ref{q2}, filtra o público-alvo, pois apenas quem declarou estar inserido na comunidade universitária respondeu às questões seguintes. Das 44 respostas recebidas, 9 foram de pessoas fora da comunidade, o que resultou em 35 respondentes válidos, todos estudantes.
+
+As duas perguntas seguintes, observadas nas Figuras~\ref{q3} e \ref{q4}, caracterizam os participantes. Quanto ao tempo na universidade, 2 estão há menos de 1 ano, 16 entre 1 e 3 anos, 9 entre 4 e 6 anos e 8 há mais de 6 anos. Quanto ao campus, 25 são da FCTE (Gama), 9 do Darcy Ribeiro e 1 não está vinculado à UnB.
+
+A segunda seção do formulário, representada nas Figuras~\ref{q5}, \ref{q6} e \ref{q7}, reúne autoavaliações de determinantes da saúde considerados passíveis de ação pela universidade. Oito aspectos foram avaliados em uma escala de qualidade (de Péssimo a Excelente) e seis em uma escala de frequência (de Nunca a Diariamente). Também foi pedida uma avaliação geral da saúde, de 1 a 5 estrelas. A saúde geral teve média de 3,4, e a saúde mental, média de 2,8. Quatorze participantes (40\%) avaliaram a saúde mental como Ruim ou Péssima. Nas respostas qualitativas, também surgiram outros temas, como acessibilidade na instituição, vida financeira, acesso à cultura e vida amorosa. Esses resultados estão ilustrados nas Figuras~\ref{q8} e \ref{qa}.
+
+Na terceira seção, 20 participantes (57\%) responderam que sua instituição não oferece serviços de apoio à saúde mental ou de fomento a bons hábitos de vida (Figura~\ref{q9}). Outros 13 (37\%) consideram que oferece, mas poderia melhorar, e 2 (6\%) que oferece. Como 34 dos 35 respondentes estão vinculados à UnB, o dado é relevante para uma universidade que se propõe promotora da saúde.
+
+A Figura~\ref{q10} mostra que 21 participantes (60\%) usariam um aplicativo institucional voltado à saúde mental e à manutenção de hábitos de vida. Esse resultado, junto com a avaliação mediana da saúde geral e a avaliação baixa da saúde mental, indica demanda por uma alternativa tecnológica de promoção da saúde. As funcionalidades sugeridas pelos participantes (Figuras~\ref{q11} e \ref{qb}) foram adaptadas ao escopo inicial do projeto.
+
+\subsubsection{Estrutura Fatorial e Confiabilidade}
+\label{sec:estrutura-fatorial}
+
+O questionário reúne perguntas de caracterização, autoavaliações de diferentes áreas da vida e opiniões sobre a instituição, portanto não foi construído para medir um único construto. Antes de calcular o Alfa de Cronbach, foi verificado quais perguntas formam um escore único por meio da Análise Fatorial Exploratória descrita na Subseção~\ref{sec:afe}. As perguntas listadas a seguir compõem o questionário.
+
+\begin{itemize}
+    \item \textbf{P1} – Há quanto tempo você faz parte da comunidade universitária?
+    \item \textbf{P2} – Caso você esteja inserido na instituição da UnB, de qual campus você faz parte?
+    \item \textbf{P3 a P10} – Avaliações em escala de Péssimo a Excelente para Alimentação (P3), Hidratação (P4), Autoconhecimento (P5), Vida Acadêmica (P6), Mobilidade (P7), Saúde Mental (P8), Acesso à saúde (P9) e Condição de moradia (P10)
+    \item \textbf{P11 a P16} – Frequência, de Nunca a Diariamente, de Convívio Social (P11), Exercício físico (P12), Realização de hobbies (P13), Uso de Redes Sociais (P14), Uso de substâncias (P15) e Prática de algum vício (P16)
+    \item \textbf{P17} – No geral, como você avalia a sua saúde? (1 a 5 estrelas)
+    \item \textbf{P18} – Você acredita que a sua instituição oferece serviços de apoio à saúde mental ou de fomentação de bons hábitos de vida?
+    \item \textbf{P19} – Você usaria um aplicativo da sua instituição universitária para o acompanhamento da sua saúde mental e a manutenção de hábitos de vida?
+\end{itemize}
+
+A pergunta P19 emprega o termo ``aplicativo'' por corresponder à forma como o usuário percebe a solução, que é instalada e utilizada como uma PWA.
+
+As perguntas P1, P2, P18 e P19 foram excluídas da análise por não serem autoavaliações de saúde. P2 também é nominal, pois atribuir números aos campi não produz uma escala. As 15 perguntas restantes (P3 a P17) foram codificadas de 1 a 5 e analisadas com $n = 35$.
+
+O conjunto inicial apresentou KMO de 0,59 e teste de Bartlett significativo ($\chi^2(105) = 170{,}9$; $p < 0{,}001$). A análise paralela indicou um fator. O primeiro autovalor foi 4,31 e o valor esperado ao acaso foi 2,65. Em seguida, foi extraído um fator por fatoração de eixos principais. Foram removidos, um de cada vez, os itens com carga em valor absoluto inferior a 0,40, nesta ordem: P15 ($-0{,}04$), P14 (0,08), P11 (0,23), P13 (0,26), P7 (0,29), P16 ($-0{,}35$) e P10 (0,39). Mesmo invertida, a carga de P16 teria valor absoluto de 0,35 e continuaria abaixo do corte. A seleção dos itens também foi conferida com a correlação de Spearman.
+
+Os oito itens retidos compõem, nesta amostra, uma estrutura exploratória preliminar denominada Saúde e autocuidado percebidos, que reúne a avaliação da própria saúde e de práticas de cuidado consigo mesmo. O conjunto final apresentou KMO de 0,86, teste de Bartlett significativo ($\chi^2(28) = 81{,}6$; $p < 0{,}001$), um único fator na análise paralela e 40,5\% da variância explicada. A Figura~\ref{correlacao} apresenta a matriz de correlação e as cargas fatoriais desses itens, e a Tabela~\ref{tab:itens-fator-saude} apresenta os indicadores de cada item.
+
+\begin{figure}[H]
+    \centering
+    \caption{Correlação e cargas fatoriais dos itens de saúde e autocuidado.}
+    % TODO: substituir a imagem atual pela matriz dos 8 itens retidos.
+    \includegraphics[width=1\textwidth]{figuras/correlacao1.png}
+    \par
+    Fonte: autoria própria.
+    \label{correlacao}
+\end{figure}
+
+\renewcommand{\arraystretch}{1.5}
+\begin{table}[H]
+    \centering
+    \caption{Indicadores dos itens de Saúde e autocuidado percebidos na amostra.}
+    \label{tab:itens-fator-saude}
+    \begin{tabularx}{\textwidth}{|c|X|>{\centering\arraybackslash}p{1.8cm}|>{\centering\arraybackslash}p{2.2cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.1cm}|>{\centering\arraybackslash}p{0.8cm}|}
+        \hline
+        \textbf{Item} & \textbf{Aspecto} & \textbf{Carga fatorial} & \textbf{Correlação item-total corrigida} & \textbf{\shortstack{$\alpha$ sem\\o item}} & \textbf{Média} & \textbf{DP} \\
+        \hline
+        P17 & Saúde geral & 0,82 & 0,73 & 0,780 & 3,37 & 0,97 \\
+        \hline
+        P3 & Alimentação & 0,77 & 0,70 & 0,795 & 3,20 & 0,68 \\
+        \hline
+        P8 & Saúde mental & 0,70 & 0,63 & 0,793 & 2,80 & 1,16 \\
+        \hline
+        P9 & Acesso à saúde & 0,67 & 0,59 & 0,801 & 3,51 & 1,25 \\
+        \hline
+        P6 & Vida acadêmica & 0,56 & 0,51 & 0,810 & 2,83 & 0,95 \\
+        \hline
+        P4 & Hidratação & 0,54 & 0,48 & 0,814 & 3,46 & 1,04 \\
+        \hline
+        P5 & Autoconhecimento & 0,48 & 0,44 & 0,819 & 3,34 & 0,68 \\
+        \hline
+        P12 & Exercício físico & 0,46 & 0,43 & 0,823 & 2,83 & 1,07 \\
+        \hline
+    \end{tabularx}
+    \vspace{0.5em}
+    \small Fonte: autoria própria.
+\end{table}
+
+\paragraph{Procedimento de cálculo do Alfa de Cronbach}
+
+Para preparar os dados, a exportação do Microsoft Forms foi organizada em uma tabela com a biblioteca pandas, em Python. Foram removidos identificadores, dados pessoais, horários, respostas abertas e as perguntas P1, P2, P18 e P19. A análise manteve apenas P3 a P17. As respostas de qualidade foram convertidas de Péssimo a Excelente para valores de 1 a 5. As respostas de frequência foram convertidas de Nunca a Diariamente na mesma faixa, e as estrelas mantiveram seus valores de 1 a 5. Essa conversão apenas transformou os rótulos em números, sem padronização estatística. Respostas com valores nulos foram removidas por exclusão listwise e os valores restantes foram conferidos para garantir que estivessem entre 1 e 5. Após a análise fatorial, o alfa bruto foi calculado para os oito itens retidos com a Equação~\ref{eq:cronbach}. O resultado foi 0,83, com intervalo de confiança de 95\% entre 0,69 e 0,90, estimado por \textit{bootstrap} com 5.000 reamostragens dos respondentes. Sem P17, o alfa foi 0,78, com intervalo entre 0,63 e 0,87. Na Tabela~\ref{tab:itens-fator-saude}, a carga fatorial vem da solução de um fator, a correlação item-total corrigida corresponde à correlação entre cada item e a soma dos demais, e o alfa sem o item foi calculado após sua retirada do conjunto.
+
+Os itens excluídos do fator não perdem valor informativo e foram analisados apenas de forma descritiva. Convívio social, hobbies, moradia e mobilidade representam dimensões do bem-estar distintas da saúde percebida, e uso de substâncias e vícios descrevem comportamentos de risco, que se relacionam com o fator em sentido inverso ou não se relacionam.
+
+Os resultados devem ser interpretados com cautela por três razões. Primeiro, a amostra é pequena (4,4 respondentes por item) e concentrada em estudantes da FCTE, o que impede generalizar as conclusões para a comunidade universitária. Segundo, o limite inferior do intervalo de confiança (0,69) fica próximo do valor de referência de 0,70. Terceiro, a presença da vida acadêmica no fator sugere que ele pode refletir, em parte, uma tendência geral de avaliar a própria vida de forma mais positiva ou negativa, comum quando todos os itens usam a mesma escala de autoavaliação. A análise caracteriza a amostra e orienta o desenho dos formulários do Seed, mas não constitui validação do instrumento.

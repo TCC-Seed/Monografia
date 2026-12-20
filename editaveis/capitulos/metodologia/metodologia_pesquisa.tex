@@ -31,23 +31,11 @@ Adicionalmente, no contexto de desenvolvimento de \textit{software}, a produçã
 
 \subsection{Processo Metodológico}
 
-De acordo com as diretrizes da Universidade de Brasília (UnB), o Trabalho de Conclusão de Curso (TCC) é cursado em duas disciplinas. Sendo assim, neste trabalho, o processo foi conduzido de forma contínua e organizado em duas etapas: a Etapa de Concepção e Planejamento, na qual se propõe um projeto viável e se constrói a base teórica que o fundamenta, e a Etapa de Implementação e Validação, na qual a proposta é implementada e verificada conforme a definição realizada anteriormente. Nesse sentido, as decisões tomadas na primeira etapa orientaram a segunda, e a experiência obtida durante a implementação permitiu revisar a proposta inicial.
-
-O fluxo completo de atividades está representado em BPMN na Figura~\ref{fig:bpmn-processo}, enquanto o cronograma correspondente está consolidado na Tabela~\ref{tab:cronograma}.
-
-\begin{figure}[H]
-    \centering
-    \caption{Fluxo metodológico do TCC.}
-    \includegraphics[width=0.9\textwidth]{figuras/bpmn_tcc12.png}
-    \par
-    Fonte: autoria própria.
-    \par
-    \label{fig:bpmn-processo}
-\end{figure}
+De acordo com as diretrizes da Universidade de Brasília (UnB), o Trabalho de Conclusão de Curso (TCC) é cursado em duas disciplinas. Neste trabalho, o processo foi conduzido de forma contínua e organizado em duas etapas: a Etapa de Concepção e Planejamento, na qual foram definidos a proposta e seus fundamentos, e a Etapa de Implementação e Verificação Técnica, na qual a solução foi desenvolvida e verificada por meio de testes automatizados, análise estática de segurança (SAST) e verificação manual de responsividade. As decisões da primeira etapa orientaram a segunda, e a experiência de implementação permitiu revisar a proposta inicial. O cronograma correspondente está consolidado na Tabela~\ref{tab:cronograma}.
 
 A Etapa de Concepção e Planejamento foi organizada em dez atividades, executadas entre abril e julho de 2025. Inicialmente, foram definidos o tema e a metodologia, seguidos da pesquisa bibliográfica e da elaboração da proposta de solução. Em seguida, realizaram-se o levantamento de requisitos, a definição da arquitetura, as modelagens e a prototipação. Por fim, a etapa foi encerrada com a revisão geral e a apresentação da proposta.
 
-A Etapa de Implementação e Validação, por sua vez, foi planejada para o período de setembro a dezembro de 2026 e compreendeu a revisão da proposta de solução, o desenvolvimento e o teste do \textit{software}, a realização de correções e a apresentação final do trabalho. Em razão do intervalo de aproximadamente um ano entre as duas etapas, a revisão da proposta foi posicionada no início da segunda, com o propósito de atualizar o escopo antes da implementação. Além disso, o cronograma original precisou ser ajustado, pois a adoção de um desenvolvimento orientado por Inteligência Artificial (IA) exigiu um período adicional dedicado ao estudo e à compreensão da metodologia, não previsto no planejamento inicial. Esse investimento representou uma troca deliberada, visto que o tempo dedicado ao aprendizado das técnicas de IA foi compensado pela redução do tempo de codificação nas etapas seguintes, o que tornou o desenvolvimento mais ágil.
+A Etapa de Implementação e Verificação Técnica, por sua vez, foi planejada para o período de setembro a dezembro de 2026 e compreendeu a revisão da proposta de solução, o desenvolvimento e a verificação técnica do \textit{software} por meio de testes automatizados, análise estática de segurança (SAST) e verificação manual de responsividade, além da realização de correções e da apresentação final do trabalho. Em razão do intervalo de aproximadamente um ano entre as duas etapas, a revisão da proposta foi posicionada no início da segunda, com o propósito de atualizar o escopo antes da implementação. Além disso, o cronograma original precisou ser ajustado, pois a adoção de um desenvolvimento orientado por Inteligência Artificial (IA) exigiu um período adicional dedicado ao estudo e à compreensão da metodologia, não previsto no planejamento inicial. Esse investimento representou uma troca deliberada, visto que o tempo dedicado ao aprendizado das técnicas de IA foi compensado pela redução do tempo de codificação nas etapas seguintes, o que tornou o desenvolvimento mais ágil.
 
 \begin{table}[H]
     \centering
@@ -69,10 +57,10 @@ A Etapa de Implementação e Validação, por sua vez, foi planejada para o per�
         Realizar prototipação                 &   &   & X &   &   &   &   &   \\ \hline
         Revisão geral                         &   &   &   & X &   &   &   &   \\ \hline
         Apresentação da proposta              &   &   &   & X &   &   &   &   \\ \hline
-        \multicolumn{9}{|l|}{\textit{Etapa de Implementação e Validação}} \\ \hline
+        \multicolumn{9}{|l|}{\textit{Etapa de Implementação e Verificação Técnica}} \\ \hline
         Revisão da proposta de solução        &   &   &   &   & X &   &   &   \\ \hline
         Desenvolvimento do \textit{software}           &   &   &   &   & X & X & X & X \\ \hline
-        Teste do \textit{software}                     &   &   &   &   &   & X & X & X \\ \hline
+        Verificação técnica do \textit{software}        &   &   &   &   &   & X & X & X \\ \hline
         Realização de correções               &   &   &   &   &   &   & X & X \\ \hline
         Apresentação final do trabalho        &   &   &   &   &   &   &   & X \\ \hline
     \end{tabularx}
@@ -80,4 +68,3 @@ A Etapa de Implementação e Validação, por sua vez, foi planejada para o per�
     \vspace{0.5em}
     \small Fonte: autoria própria.
 \end{table}
-
