@@ -1,0 +1,39 @@
+
+
+O desenvolvimento do Seed gerou especificações versionadas no repositório do \textit{backend}, reunidas no diretório de decisões arquiteturais e especificações do projeto Service\footnote{Disponível em: \url{https://github.com/TCC-Seed/Service/tree/main/docs/adr}.}. O diretório contém 33 arquivos Markdown, que registram decisões e regras relacionadas à autenticação, ao cadastro, aos formulários e às exportações de dados.
+
+Entre esses artefatos, a especificação \href{https://github.com/TCC-Seed/Service/blob/main/docs/adr/0004-argon2-para-senhas.md}{\texttt{0004-argon2-para-senhas.md}} registra a adoção do Argon2 para as senhas persistidas. O trecho a seguir apresenta a regra e as operações por ela abrangidas.
+
+\begin{quote}\small
+    \textbf{Argon2 para senhas.} Embora \texttt{SecurityConfig} já configurasse BCrypt, o requisito explícito escolheu Argon2 para as senhas persistidas. Além disso, o encoder existente foi substituído para alinhar a implementação à decisão do produto. Dessa forma, cadastro, troca autenticada e redefinição de senha usam o mesmo \texttt{PasswordEncoder}.
+\end{quote}
+
+O trecho evidencia uma decisão de produto e sua aplicação às operações de senha. Trata-se de uma decisão arquitetural de responsabilidade do engenheiro, e não da IA, a escolha do Argon2 partiu dos autores, que optaram por ele pela familiaridade com o \textit{framework} Spring Security, critério adotado também nas demais decisões arquiteturais do projeto.
+
+Além das especificações, o repositório Service disponibiliza, no diretório \texttt{hooks}\footnote{Disponível em: \url{https://github.com/TCC-Seed/Service/tree/main/hooks}.}, rotinas de apoio ao agente de IA. Esses \textit{scripts} também são artefatos verificáveis do fluxo de desenvolvimento.
+
+O fluxo descrito na Seção~\ref{sec:dev-ia} prevê sessões de esclarecimento, denominadas \textit{grilling}, anteriores à elaboração ou atualização das especificações. A Figura~\ref{fig:grilling-exportacao} registra uma sessão real sobre a exportação de dados da IES em arquivos CSV reunidos em um arquivo ZIP. Na Figura~\ref{fig:grilling-exportacao}(a), o agente questiona decisões sobre consistência dos dados, organização das respostas, proteção contra injeção em CSV, formato de saída e data no nome do arquivo. Na Figura~\ref{fig:grilling-exportacao}(b), as perguntas tratam da identificação e da organização das respostas e do tratamento de tentativas incompletas. A Figura~\ref{fig:grilling-exportacao}(c) mostra as respostas do autor, com os campos solicitados para os arquivos e as decisões sobre identificadores, ordenação e geração de arquivos temporários.
+
+\begin{figure}[H]
+    \centering
+    \caption{Sessão de \textit{grilling} para esclarecer requisitos da exportação de dados da IES em arquivos CSV}
+    \label{fig:grilling-exportacao}
+    \begin{minipage}[t]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figuras/grilling-exportacao-1.png}
+        \par\small (a) Perguntas iniciais sobre consistência, estrutura e formato
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figuras/grilling-exportacao-2.png}
+        \par\small (b) Esclarecimento sobre respostas e tentativas incompletas
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figuras/grilling-exportacao-3.png}
+        \par\small (c) Decisões do autor sobre os dados e arquivos exportados
+    \end{minipage}
+    \par\small Fonte: elaborado pelos autores (sessão de desenvolvimento com IA realizada em 6 de dezembro de 2026)
+\end{figure}
+
+Os artefatos apresentados evidenciam que o fluxo de desenvolvimento com IA descrito na Seção~\ref{sec:dev-ia} foi seguido no Seed. As sessões de \textit{grilling} esclareceram os requisitos antes de cada especificação, as especificações registraram as decisões e regras de negócio no repositório, e o caso da especificação 0004 mostra a rastreabilidade entre a decisão arquitetural, os testes automatizados e o código resultante. As decisões de projeto permaneceram sob responsabilidade dos autores, e a IA atuou como apoio à elaboração e à implementação dessas definições.
